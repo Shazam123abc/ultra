@@ -7,6 +7,7 @@ import compression from "compression";
 import { server as wisp } from "@mercuryworkshop/wisp-js/server";
 import { scramjetPath } from "@mercuryworkshop/scramjet/path";
 import { controllerPath } from "@mercuryworkshop/scramjet-controller/path";
+import { registerManga } from "./manga.js";
 
 // Epoxy ships a single browser bundle; its folder is the folder of the entry file.
 const epoxyPath = dirname(
@@ -17,6 +18,9 @@ const app = express();
 
 // Gzip or brotli every text reply.
 app.use(compression());
+
+// JSON bodies for the manga library.
+app.use(express.json({ limit: "64kb" }));
 
 // Our own files must never be stale. Vendor files change only on a deploy.
 const freshPolicy = {
@@ -32,6 +36,18 @@ const cachePolicy = {
 };
 
 app.get("/healthz", (req, res) => res.type("text").send("ok"));
+
+// Manga search, chapters, reader pages and the library.
+registerManga(app);
+
+// The Minecraft game page is 85 MB and lives at the repo root.
+app.get("/26.3-fixed.html", (req, res) => {
+	res.type("html");
+	res.setHeader("Cache-Control", "public, max-age=3600");
+	res.sendFile(fileURLToPath(new URL("./26.3-fixed.html", import.meta.url)), (err) => {
+		if (err && !res.headersSent) res.status(404).send("The game file is not on this server.");
+	});
+});
 
 // Proxy entry page: /go?url=https://example.com
 app.get(["/go", "/go/"], (req, res) => {
@@ -68,6 +84,7 @@ const host = process.env.HOST || "0.0.0.0";
 
 server.on("listening", () => {
 	console.log(`My Browser proxy listening on http://${host}:${port}`);
+	console.log(`manga store: ${process.env.MONGODB_URI ? "MongoDB" : "data/manga.json"}`);
 	console.log(`host: ${hostname()}`);
 });
 

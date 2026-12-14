@@ -17,6 +17,7 @@
     "@mercuryworkshop/scramjet-controller": "^0.1.0",
     "@mercuryworkshop/wisp-js": "^0.5.4",
     "compression": "^1.8.2",
-    "express": "5.2.1"
+    "express": "5.2.1",
+    "mongodb": "^6.22.0"
   }
 }

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manga - My Browser</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/manga.css">
+</head>
+<body>
+<div class="md">
+  <aside class="side">
+    <a class="brand" href="#/">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5A2.5 2.5 0 0 0 20 18.5z"/></svg></span>
+      <b>Manga</b>
+    </a>
+    <nav class="nav" id="nav">
+      <button data-route="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+      <button data-route="browse"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="8.5"/></svg><span>Latest updates</span></button>
+      <button data-route="popular"><svg viewBox="0 0 24 24"><path d="M4 17l5-6 4 3 5-7 2 2"/><path d="M3 20h18"/></svg><span>Popular</span></button>
+      <button data-route="library"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6z"/><path d="M13 4h4v16h-4z"/><path d="M19.5 4.5l2 15"/></svg><span>Library</span></button>
+    </nav>
+    <div class="side-block">
+      <span class="sub">Read online</span>
+      <p>Chapters open inside My Browser. Nothing is downloaded.</p>
+      <p class="credit">Titles and pages come from <a href="https://mangadex.org" target="_blank" rel="noopener">MangaDex</a> and its scanlation groups.</p>
+    </div>
+    <div class="side-foot"><span class="dot" id="storeDot"></span><span id="storeTxt">Checking the store...</span></div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <form class="search" id="searchForm" role="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        <input id="q" type="search" placeholder="Search manga by title" autocomplete="off" aria-label="Search manga">
+        <button type="submit">Search</button>
+      </form>
+      <div class="top-side"><span class="tag">MangaDex catalogue</span></div>
+    </header>
+    <div class="content" id="content"></div>
+    <div id="toast" class="toast" hidden></div>
+  </div>
+</div>
+<script src="/manga.js"></script>
+</body>
+</html>

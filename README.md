@@ -36,8 +36,29 @@ Set these env vars on the host:
 | --- | --- | --- |
 | `PORT` | `8080` | Port to listen on. The host sets this. |
 | `HOST` | `0.0.0.0` | Bind address. Leave it for containers. |
+| `MONGODB_URI` | none | MongoDB connection string for the manga library. Without it the library goes to `data/manga.json`. |
+| `MONGODB_DB` | `mybrowser` | Name of the MongoDB database. |
 
 The health check path is `/healthz`.
+
+## Manga
+
+`/manga.html` is the manga site. My Browser shows it when you pick **Manga** in
+the sidebar. The page has a home view with latest and popular titles, a search
+box, a title page with a chapter list and a reader with stacked pages.
+
+- Search, titles, chapters and pages come from the MangaDex API.
+- Images go through `/api/manga/img`, because browsers can block images from
+  another site.
+- The library is saved in MongoDB when `MONGODB_URI` is set. Without it the
+  server writes `data/manga.json`.
+- Some titles are published by partners only. The chapter list tells you when a
+  chapter opens on MangaDex instead.
+
+## Minecraft
+
+The Minecraft app has one **Launch Game** button. It opens `/26.3-fixed.html` in
+a window. That route serves the Eaglercraft client at the repo root.
 
 ## Files
 
@@ -47,6 +68,9 @@ The health check path is `/healthz`.
 | `public/index.html` | My Browser UI (address bar sends pages to `/go`) |
 | `public/go.html`, `public/go.js` | Proxy entry page |
 | `public/sw.js` | Scramjet service worker |
+| `manga.js` | MangaDex proxy, image proxy and library routes |
+| `public/manga.html`, `public/manga.css`, `public/manga.js` | Manga site |
+| `26.3-fixed.html` | Minecraft game page (85 MB, repo root) |
 | `Dockerfile` | Image for the host |
 
 ## Note
