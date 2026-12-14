@@ -539,33 +539,41 @@ body:not(.ready) :is(.side,.top,.stage,.hero,.date,.sbox,.wc,.rn,.nv){animation-
 .sgo:hover{transform:scale(1.06);filter:brightness(1.06)}
 </style>
 <style id="mc-look">
-.mc{display:flex;height:100%;min-height:0;overflow:hidden;background:#0a0c11;color:#e6ecf5}
+.mc{display:flex;height:100%;min-height:0;overflow-y:auto;background:#131313;color:#ececec;font-size:13px}
 .mc[hidden]{display:none}
-.mc-rail{flex:none;width:54px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;background:#101319;border-right:1px solid rgba(255,255,255,.07)}
-.mc-rail button{width:38px;height:34px;display:grid;place-items:center;border:0;border-radius:9px;background:none;color:#7f8ca1;font-size:15px;cursor:pointer;transition:background .15s,color .15s}
-.mc-rail button:hover{background:rgba(255,255,255,.07);color:#fff}
-.mc-rail button.on{background:rgba(62,224,106,.16);color:#3ee06a}
-.mc-main{flex:1;min-width:0;display:flex;flex-direction:column;overflow-y:auto}
-.mc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px 4px;font-size:13px;color:#9fadc0}
-.mc-top b{color:#fff}
-.mc-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(62,224,106,.16);color:#3ee06a;font-size:11px;font-weight:700}
+.mc-main{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;padding:18px 20px 16px;background:radial-gradient(90% 120% at 100% 0,rgba(60,133,39,.22),transparent 58%),radial-gradient(70% 100% at 0 100%,rgba(60,133,39,.08),transparent 60%)}
+.mc-head{display:flex;align-items:center;gap:11px}
+.mc-mark{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:9px;background:linear-gradient(160deg,#6aab4a,#346d23);color:#fff;font-size:15px;box-shadow:0 8px 18px -10px rgba(60,133,39,.95)}
+.mc-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.2px}
+.mc-head small{display:block;font-size:11px;color:#8f8f8f}
+.mc-chip{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:5px 11px;border-radius:999px;border:1px solid rgba(106,171,74,.45);background:rgba(60,133,39,.16);color:#8fd16b;font-size:11px;font-weight:700}
 .mc-chip .ic{font-size:6px}
-.mc-hero{position:relative;margin:10px 18px 0;min-height:190px;border-radius:14px;display:grid;place-content:center;justify-items:center;gap:10px;padding:26px 18px;border:1px solid rgba(255,255,255,.09);background:radial-gradient(120% 130% at 18% 0%,rgba(62,224,106,.2),transparent 62%),radial-gradient(120% 130% at 88% 100%,rgba(122,86,255,.24),transparent 62%),linear-gradient(158deg,#151b25,#0b0e14)}
-.mc-launch{display:grid;justify-items:center;gap:2px;min-width:230px;padding:14px 26px;border:0;border-radius:2px;background:linear-gradient(180deg,#43e878,#22bb52);color:#06210f;cursor:pointer;font:inherit;box-shadow:0 12px 28px -10px rgba(62,224,106,.75);transition:transform .15s,filter .15s}
-.mc-launch:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.mc-launch b{font-size:17px;font-weight:800;letter-spacing:.06em}
-.mc-launch small{font-size:11px;font-weight:600;opacity:.72}
-.mc-note{font-size:11px;color:#8d9bb0}
-.mc-sec{display:flex;align-items:baseline;gap:10px;padding:18px 18px 8px}
-.mc-sec h3{margin:0;font-size:13.5px;font-weight:700}
-.mc-sec span{font-size:11.5px;color:#7f8ca1}
-.mc-news{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px;padding:0 18px 16px}
-.mc-card{min-height:104px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(150deg,#1b2430,#10151d);color:#eef4fb}
-.mc-card b{font-size:12.5px;font-weight:700}
-.mc-card small{font-size:11px;line-height:1.35;color:#9fadc0}
-.mc-card.c0{background:linear-gradient(150deg,rgba(62,224,106,.24),#10151d 65%)}
-.mc-card.c1{background:linear-gradient(150deg,rgba(122,86,255,.26),#10151d 65%)}
-.mc-card.c2{background:linear-gradient(150deg,rgba(255,120,80,.24),#10151d 65%)}
+.mc-cols{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:14px;align-items:stretch;flex:1;min-height:0}
+.mc-hero{position:relative;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:22px;border-radius:14px;border:1px solid #2f4a26;overflow:hidden;background:radial-gradient(120% 130% at 12% 0,rgba(92,184,60,.46),transparent 58%),radial-gradient(90% 110% at 100% 100%,rgba(60,133,39,.22),transparent 62%),linear-gradient(160deg,#1c2b18,#111411 72%)}
+.mc-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(80% 80% at 20% 20%,#000,transparent 75%)}
+.mc-hero>*{position:relative;z-index:1}
+.mc-hero-body{margin:auto 0;max-width:560px}
+.mc-facts{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:13px;border-top:1px solid rgba(255,255,255,.09);font-size:11.5px;color:#a3b79a}
+.mc-facts span{display:inline-flex;align-items:center;gap:7px}
+.mc-facts i{font-size:10px;color:#7fc25a}
+.mc-kick{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9bd877}
+.mc-hero h1{margin:6px 0 0;font-size:40px;line-height:1;font-weight:800;letter-spacing:-1px;color:#fff}
+.mc-hero h1 b{display:block;margin-top:7px;font-size:12px;font-weight:800;letter-spacing:.14em;color:#9bd877}
+.mc-hero p{margin:8px 0 0;max-width:420px;font-size:12.5px;line-height:1.45;color:#b6c7ae}
+.mc-side{display:flex;flex-direction:column;gap:9px;min-height:0;padding:15px;border-radius:12px;border:1px solid #2c2c2c;background:linear-gradient(165deg,#1e1e1e,#171717)}
+.mc-vrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:#969696}
+.mc-vrow b{color:#ececec;font-size:12px;font-weight:700}
+.mc-vrow .vpill{padding:3px 9px;border-radius:6px;border:1px solid #353535;background:#222;color:#dcdcdc;font-size:11.5px;font-weight:700}
+.mc-launch{display:flex;align-items:center;justify-content:center;gap:10px;width:240px;height:52px;margin-top:16px;border:0;border-radius:8px;background:linear-gradient(180deg,#5cb83c,#3c8527);color:#fff;font:inherit;font-size:16px;font-weight:800;letter-spacing:.05em;cursor:pointer;box-shadow:0 12px 26px -14px rgba(92,184,60,.95),inset 0 1px 0 rgba(255,255,255,.22);transition:filter .15s,transform .15s}
+.mc-launch:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.mc-launch:active{transform:translateY(0)}
+.mc-acct{display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:10px;border-top:1px solid #2b2b2b}
+.mc-av{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:6px;background:#2f6b1f;color:#d9f7c6;font-size:12px;font-weight:800}
+.mc-acct b{display:block;font-size:12px;font-weight:700}
+.mc-acct small{display:block;font-size:10.5px;color:#8f8f8f}
+.mc-note{margin:0;font-size:11px;color:#8a8a8a}
+.mc-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid #262626;font-size:11px;color:#8a8a8a}
+.mc-foot .dot{width:6px;height:6px;border-radius:50%;background:#5cb83c}
 .mc-game{position:absolute;inset:0;display:flex;flex-direction:column;background:#000}
 .mc-game-bar{flex:none;display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;background:#0f1218;border-bottom:1px solid rgba(255,255,255,.08);color:#c9d4e2;font-size:12px}
 .mc-back{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border:1px solid rgba(255,255,255,.16);border-radius:7px;background:rgba(255,255,255,.06);color:#eef4fb;font:inherit;font-size:11.5px;cursor:pointer}
@@ -2707,8 +2715,7 @@ const MC_GAME_URL="/26.3-fixed.html"; /* the game page the Launch button opens *
 function openMinecraft(app){
   const el=h("section",{className:"win"}), n=wins.size;
   el.setAttribute("aria-label",app.name);
-  const rail=[["fa-gamepad","Play"]];
-  const cards=[["Press Launch","The green button starts the game page."],["Plays in the window","The game runs here, not in a new tab."],["No install","Nothing goes on your computer."]];
+  const blurb="The newest game page is ready. Press Play and give it a minute to load. The game opens in this window, and nothing goes on your computer.";
   el.innerHTML=`
     <div class="tb">
       <div class="wb">
@@ -2721,24 +2728,39 @@ function openMinecraft(app){
     </div>
     <div class="wbody">
       <div class="mc">
-        <nav class="mc-rail" aria-label="Launcher sections">
-          ${rail.map(([f,l])=>`<button type="button" class="on" title="${l}" aria-label="${l}"><i class="ic fa-solid ${f}"></i></button>`).join("")}
-        </nav>
         <div class="mc-main">
-          <div class="mc-top"><span>Ready to play, <b>Player</b></span><span class="mc-chip"><i class="ic fa-solid fa-circle"></i>Online</span></div>
-          <section class="mc-hero">
-            <button type="button" class="mc-launch" id="mcLaunch"><b>LAUNCH GAME</b><small>Minecraft 26.3</small></button>
-            <span class="mc-note">Runs inside My Browser</span>
-          </section>
-          <div class="mc-sec"><h3>Get started</h3><span>Three simple steps</span></div>
-          <div class="mc-news">
-            ${cards.map(([t,d],i)=>`<article class="mc-card c${i}"><b>${t}</b><small>${d}</small></article>`).join("")}
+          <header class="mc-head">
+            <span class="mc-mark"><i class="ic fa-solid fa-cube"></i></span>
+            <div><h2>Minecraft</h2><small>My Browser launcher</small></div>
+            <span class="mc-chip"><i class="ic fa-solid fa-circle"></i>Online</span>
+          </header>
+          <div class="mc-cols">
+            <section class="mc-hero">
+              <div class="mc-hero-body">
+                <span class="mc-kick">This is the launcher</span>
+                <h1>Minecraft<b>VERSION 26.3</b></h1>
+                <p>${blurb}</p>
+                <button type="button" class="mc-launch" id="mcLaunch"><i class="ic fa-solid fa-play"></i>PLAY</button>
+              </div>
+              <div class="mc-facts">
+                <span><i class="ic fa-solid fa-cube"></i>Runs in this window</span>
+                <span><i class="ic fa-solid fa-wifi"></i>Needs a connection</span>
+                <span><i class="ic fa-solid fa-hard-drive"></i>Nothing to install</span>
+              </div>
+            </section>
+            <aside class="mc-side">
+              <div class="mc-vrow"><span>Version</span><b class="vpill">26.3</b></div>
+              <div class="mc-vrow"><span>Type</span><b>Latest release</b></div>
+              <div class="mc-vrow"><span>Where</span><b>In this window</b></div>
+              <div class="mc-vrow"><span>Load time</span><b>About 1 minute</b></div>
+              <div class="mc-acct"><span class="mc-av">P</span><div><b>Player</b><small>Ready to play</small></div></div>
+            </aside>
           </div>
         </div>
       </div>
     </div>
     <i class="rs"></i>`;
-  const W=Math.min(1040,Math.round(desk.clientWidth*0.94)), H=Math.min(680,Math.round(desk.clientHeight*0.92));
+  const W=Math.min(880,Math.round(desk.clientWidth*0.9)), H=Math.min(400,Math.round(desk.clientHeight*0.82));
   Object.assign(el.style,{width:W+"px",height:H+"px",left:Math.max(12,Math.round((desk.clientWidth-W)/2)+n*18)+"px",top:Math.max(44,48+n*18)+"px"});
   el.querySelector("#mcLaunch").onclick=()=>{
     const url=MC_GAME_URL||ls.get("fern.mc.url","");
@@ -2804,13 +2826,12 @@ function createWin(app) {
   `;
   el.querySelector(".tt").innerHTML = ico(app.icon) + "<b>" + app.name + "</b>";
   const isChat = app.native === "chat";
-  const isLauncher = app.native === "launcher";
   const areaW = Math.max(320, desk.clientWidth);
   const areaH = Math.max(260, desk.clientHeight);
-  const W = Math.min(isChat ? 1320 : isLauncher ? 1180 : 980, Math.round(areaW * (isChat ? 0.84 : isLauncher ? 0.88 : 0.74)));
-  const H = Math.min(isChat ? 820 : isLauncher ? 820 : 640, Math.round(areaH * (isChat ? 0.84 : isLauncher ? 0.84 : 0.72)));
-  const left = (isChat || isLauncher) ? Math.round((areaW - W) / 2) : Math.max(8, Math.round((areaW - W) / 2) + n * 24 - 24);
-  const top = (isChat || isLauncher) ? Math.max(8, Math.round((areaH - H) / 2)) : Math.max(42, 58 + n * 24);
+  const W = Math.min(isChat ? 1320 : 980, Math.round(areaW * (isChat ? 0.84 : 0.74)));
+  const H = Math.min(isChat ? 820 : 640, Math.round(areaH * (isChat ? 0.84 : 0.72)));
+  const left = isChat ? Math.round((areaW - W) / 2) : Math.max(8, Math.round((areaW - W) / 2) + n * 24 - 24);
+  const top = isChat ? Math.max(8, Math.round((areaH - H) / 2)) : Math.max(42, 58 + n * 24);
   Object.assign(el.style, { width: W + "px", height: H + "px", left: left + "px", top: top + "px" });
   const frame = h("iframe", { title: app.name });
   frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-fullscreen");
@@ -2820,8 +2841,8 @@ function createWin(app) {
   w.load = async fresh => {
     ph.hidden = false; ph.replaceChildren(h("div", { className: "spin" }), h("span", { textContent: "Loading " + app.name + "…" }));
     try {
-      const html = app.native === "chat" ? CHAT_APP_HTML : app.native === "launcher" ? LAUNCHER_APP_HTML : await getPage(app.file, fresh);
-      frame.srcdoc = html + ((app.native === "chat" || app.native === "launcher") ? "" : FWD);
+      const html = app.native === "chat" ? CHAT_APP_HTML : await getPage(app.file, fresh);
+      frame.srcdoc = html + (app.native === "chat" ? "" : FWD);
     }
     catch { ph.replaceChildren(h("span", { textContent: "Couldn't load " + app.name + "." }), h("button", { className: "ib primary", textContent: "Retry", onclick: () => w.load(true) })); }
   };
@@ -3222,7 +3243,7 @@ activate('home');
 
 /* ===== My Browser apps in the sidebar ===== */
 function addAppBtn(a,box){const b=h('button',{className:'nv'});b.dataset.app=a.key;b.title=a.name;b.innerHTML='<span class="fi">'+ico(a.icon)+'</span><span class="lab"></span>';b.querySelector('.lab').textContent=a.name;b.onclick=()=>openApp(a.key);$(box).appendChild(b)}
-[{key:'chat',name:'Chat',icon:'chat',native:'chat'},{key:'minecraft',name:'Minecraft',icon:'cube',native:'minecraft'},{key:'launcher',name:'Launcher',icon:'gamepad',native:'launcher'},...['paint:Paint','clock:Clock'].map(s=>{const[k,n]=s.split(':');return {key:k,name:n,icon:k,native:k}})].forEach(a=>{apps.set(a.key,a);addAppBtn(a,'napps')});
+[{key:'chat',name:'Chat',icon:'chat',native:'chat'},{key:'minecraft',name:'Minecraft',icon:'cube',native:'minecraft'},...['paint:Paint','clock:Clock'].map(s=>{const[k,n]=s.split(':');return {key:k,name:n,icon:k,native:k}})].forEach(a=>{apps.set(a.key,a);addAppBtn(a,'napps')});
 (async()=>{let list=[];try{const r=await fetch(BASE+'pages.json');if(r.ok)list=await r.json()}catch{}
  if(!list.length)list=[{file:'ai.html',name:'AI',icon:'robot'}];
  list.forEach(p=>{const k=slugOf(p),label=String(p.name||'').trim();if(['home','index','games','calculator','notes','terminal','weather'].includes(k)||apps.has(k)||/chat|launcher|weather/i.test(k+' '+label)||/^(calculator|notes|terminal|weather)$/i.test(label))return;const a={key:k,name:label||k,icon:p.icon||k,file:p.file};apps.set(k,a);addAppBtn(a,'fapps')});
