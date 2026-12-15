@@ -592,9 +592,10 @@ body:not(.ready) :is(.side,.top,.stage,.hero,.date,.sbox,.wc,.rn,.nv){animation-
 .mc-back{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border:1px solid rgba(255,255,255,.16);border-radius:7px;background:rgba(255,255,255,.06);color:#eef4fb;font:inherit;font-size:11.5px;cursor:pointer}
 .mc-back:hover{background:rgba(62,224,106,.22);border-color:rgba(62,224,106,.5)}
 .mc-frame{flex:1;width:100%;border:0;background:#000}
-.manga,.movies,.music{position:absolute;inset:0}
+.manga,.movies,.music,.anime{position:absolute;inset:0}
 #mangaFrame{display:block;width:100%;height:100%;border:0;background:#141414}
 #moviesFrame{display:block;width:100%;height:100%;border:0;background:#0b0c0d}
+#animeFrame{display:block;width:100%;height:100%;border:0;background:#0b0c0d}
 #musicFrame{display:block;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
 </style>
 </head>
@@ -617,6 +618,7 @@ body:not(.ready) :is(.side,.top,.stage,.hero,.date,.sbox,.wc,.rn,.nv){animation-
     <button class="nv" data-view="music"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="lab">Music</span></button>
     <button class="nv" data-view="manga"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5A2.5 2.5 0 0 0 20 18.5z"/></svg><span class="lab">Manga</span></button>
     <button class="nv" data-view="movies"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 9.5h5M3 14.5h5M16 9.5h5M16 14.5h5"/></svg><span class="lab">Movies</span></button>
+    <button class="nv" data-view="anime"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.3v7.4l6-3.7z"/></svg><span class="lab">Anime</span></button>
     <nav class="apps" id="apps"><div class="sub">My Browser apps</div><div id="fapps"></div><div id="napps"></div></nav>
     <button class="col-btn" id="collapse" aria-label="Collapse sidebar"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </aside>
@@ -705,6 +707,7 @@ body:not(.ready) :is(.side,.top,.stage,.hero,.date,.sbox,.wc,.rn,.nv){animation-
       <section class="games view-off" id="games"><iframe id="arcade" title="Sift Arcade" allow="autoplay; fullscreen; pointer-lock; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe></section>
       <section class="manga view-off" id="manga"><iframe id="mangaFrame" title="Manga" src="/manga.html" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section>
       <section class="movies view-off" id="movies"><iframe id="moviesFrame" title="Movies" src="/movies.html" allow="autoplay; fullscreen; clipboard-read; clipboard-write"></iframe></section>
+      <section class="anime view-off" id="anime"><iframe id="animeFrame" title="Anime" allow="autoplay; fullscreen; clipboard-read; clipboard-write; picture-in-picture" allowfullscreen></iframe></section>
       <section class="music view-off" id="music"><iframe id="musicFrame" title="Music" src="/music.html?v=2" allow="autoplay; fullscreen; clipboard-read; clipboard-write"></iframe></section>
     </div>
   </div>
@@ -2901,7 +2904,8 @@ function openAppRaw(key, toggle) {
 
 /* ===== Browser tabs ===== */
 const FERNIC='<svg class="i" viewBox="0 0 64 64" style="stroke:none"><use href="#fern"/></svg>';
-const VIEWS={home:['New tab',FERNIC],games:['Games','<i class="fa-solid fa-gamepad"></i>'],music:['Music','<i class="fa-solid fa-music"></i>'],manga:['Manga','<i class="fa-solid fa-book-open"></i>'],movies:['Movies','<i class="fa-solid fa-film"></i>'],web:['Web','<i class="fa-solid fa-globe"></i>']};
+const VIEWS={home:['New tab',FERNIC],games:['Games','<i class="fa-solid fa-gamepad"></i>'],music:['Music','<i class="fa-solid fa-music"></i>'],manga:['Manga','<i class="fa-solid fa-book-open"></i>'],movies:['Movies','<i class="fa-solid fa-film"></i>'],anime:['Anime','<i class="fa-solid fa-tv"></i>'],web:['Web','<i class="fa-solid fa-globe"></i>']};
+const ANIME_SITE='/go?url='+encodeURIComponent('https://anicult.vercel.app/');
 const TABS=[{key:'home',title:VIEWS.home[0],icon:VIEWS.home[1]},{key:'games',title:VIEWS.games[0],icon:VIEWS.games[1]}];
 let curTab='home';
 function renderTabs(){const box=$('tabs');box.innerHTML='';
@@ -2914,7 +2918,8 @@ function renderTabs(){const box=$('tabs');box.innerHTML='';
   box.appendChild(b)});
  const pl=h('button',{className:'tab-plus',title:'New tab'});pl.innerHTML='<i class="fa-solid fa-plus"></i>';pl.onclick=()=>newTab();box.appendChild(pl)}
 function activate(key){curTab=key;
- ['home','games','music','manga','movies'].forEach(v=>$(v).classList.toggle('view-off',key!==v));
+ ['home','games','music','manga','movies','anime'].forEach(v=>$(v).classList.toggle('view-off',key!==v));
+ if(key==='anime'){const af=$('animeFrame');if(af&&!af.getAttribute('src'))af.src=ANIME_SITE}
  document.querySelectorAll('.web').forEach(s=>s.classList.toggle('view-off',s.dataset.tab!==key));
  if(key==='games'&&window.loadArcade)loadArcade();
  wins.forEach((w,k)=>w.el.classList.toggle('active',k===key));
@@ -3299,7 +3304,7 @@ function addAppBtn(a,box){const b=h('button',{className:'nv'});b.dataset.app=a.k
  if(!list.length)list=[{file:'ai.html',name:'AI',icon:'robot'}];
  list.forEach(p=>{const k=slugOf(p),label=String(p.name||'').trim();if(['home','index','games','calculator','notes','terminal','weather'].includes(k)||apps.has(k)||/chat|launcher|weather/i.test(k+' '+label)||/^(calculator|notes|terminal|weather)$/i.test(label)||k==='code'||k==='codeediter'||/^code$/i.test(label)||/codeedit/i.test(p.file||''))return;const a={key:k,name:label||k,icon:p.icon||k,file:p.file};apps.set(k,a);addAppBtn(a,'fapps')});
  // AI opens our own page, so the key stays on the relay server.
- const aiApp=apps.get('ai');if(aiApp){aiApp.url='/ai.html?v=5';aiApp.file=null;aiApp.name='AI';aiApp.clear=true}
+ const aiApp=apps.get('ai');if(aiApp){aiApp.url='/ai.html?v=6';aiApp.file=null;aiApp.name='AI';aiApp.clear=true}
  // The old Code app is gone. This playground takes its place.
  const pgApp={key:'playground',name:'Playground',icon:'fa-solid fa-code',url:'/playground.html?v=1',clear:true};
  apps.set(pgApp.key,pgApp);addAppBtn(pgApp,'fapps');

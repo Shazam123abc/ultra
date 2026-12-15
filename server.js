@@ -11,6 +11,7 @@ import { controllerPath } from "@mercuryworkshop/scramjet-controller/path";
 import { registerManga } from "./manga.js";
 import { registerMovies } from "./movies/routes.js";
 import { registerMusic } from "./music.js";
+import { mountRelay } from "./relay/server.js";
 
 // Epoxy ships a single browser bundle; its folder is the folder of the entry file.
 const epoxyPath = dirname(
@@ -21,6 +22,11 @@ const app = express();
 
 // Gzip or brotli every text reply.
 app.use(compression());
+
+// AI relay on this server: /api/ai/health and /api/ai/chat.
+// It reads OPENROUTER_API_KEY from the host environment. Mount it before the
+// small JSON limit below, because chat messages with images are larger.
+mountRelay(app, "/api/ai");
 
 // JSON bodies for the manga library.
 app.use(express.json({ limit: "64kb" }));

@@ -43,9 +43,9 @@ Set these env vars on the host:
 | `MONGODB_URI` | none | MongoDB connection string for the manga library. Without it the library goes to `data/manga.json`. |
 | `MONGODB_DB` | `mybrowser` | Name of the MongoDB database. |
 | `TMDB_API_KEY` | a built-in key | TMDB key for the Movies app. The built-in key is used when this is empty. |
-
-The AI app talks to the relay in `relay/`. That relay has its own settings
-(`OPENROUTER_API_KEY`, `MODEL`, `ALLOWED_ORIGIN`). See the AI section.
+| `OPENROUTER_API_KEY` | none | Key for the AI app. The AI relay reads it from the host environment. Never put it in a file. |
+| `MODEL` | `meta/muse-ember-1.1:free` | Optional. The free vision model the AI relay uses. |
+| `ALLOWED_ORIGIN` | `*` | Optional. Limit AI relay calls to one site, e.g. `https://fern.enzonic.dev`. |
 
 The health check path is `/healthz`.
 
@@ -85,6 +85,14 @@ top list, search, a title page with seasons and episodes, and a player.
   server's settings. Keep no private keys on this host if that is a worry.
 - "My list" and "Continue watching" stay in the browser, on this device.
 
+## Anime
+
+The **Anime** button in the sidebar opens AniCult
+(https://github.com/aluukill/AniCult) through the Scramjet proxy at
+`/go?url=https://anicult.vercel.app/`. The page loads only when you pick Anime.
+The catalog comes from AniList, and playback uses public embed players. This app
+has no key and no server route.
+
 ## Music
 
 `/music.html` is the music app. My Browser shows it when you pick **Music** in
@@ -107,14 +115,17 @@ window. It has streamed chat, an image attach button, screen sharing, saved
 chats and a status box. The page is clear, so the forest shows through its glass
 panels. It shows a dark background when opened on its own.
 
-The AI page does not hold an API key. It sends chat requests to a small relay
-server in `relay/`, which holds the key in its environment.
+The AI page does not hold an API key. It sends chat requests to the relay in
+`relay/server.js`, which holds the key in its environment.
 
-- Paste the relay address at the top of `public/ai.js` in `RELAY_URL`.
-- Run the relay with `npm install && npm start` in `relay/`. It needs
-  `OPENROUTER_API_KEY`, and takes `MODEL` (default `meta/muse-ember-1.1:free`),
-  `ALLOWED_ORIGIN`, `PORT` and `RATE_LIMIT` (default 20 requests a minute per IP).
-- The relay has `POST /chat` (streaming) and `GET /health`.
+- By default the relay runs inside this server at `/api/ai/chat` and
+  `/api/ai/health`. Set `OPENROUTER_API_KEY` in the host environment and the AI
+  works on every device with no address to paste.
+- `RELAY_URL` at the top of `public/ai.js` is empty for that. To use a relay on
+  another host, paste its address there (no slash at the end).
+- The relay folder can also run on its own: `npm install && npm start` in
+  `relay/`. It takes `OPENROUTER_API_KEY`, `MODEL`, `ALLOWED_ORIGIN`, `PORT` and
+  `RATE_LIMIT` (default 20 requests a minute per IP).
 - Image making is not part of this app any more. The image button attaches a
   picture to your question instead.
 - Chats stay in the browser, on this device.
@@ -133,7 +144,7 @@ server in `relay/`, which holds the key in its environment.
 | `public/movies.html`, `public/movies.css`, `public/movies.js` | Movies app |
 | `music.js` | Tidal search, artwork proxy and preview routes |
 | `public/music.html`, `public/music.css`, `public/music.js` | Music app |
-| `relay/` | Small AI relay server (Express, one file). Host it on its own. |
+| `relay/` | Small AI relay (Express, one file). Runs inside `server.js` at `/api/ai`, or on its own. |
 | `public/ai.html`, `public/ai.css`, `public/ai.js` | AI app (clear glass page, forest shows through) |
 | `public/playground.html`, `public/playground.css`, `public/playground.js` | HTML playground: edit HTML, CSS and JS, live preview. Replaces the old Code app. |
 | `26.3-fixed.html` | Minecraft game page (85 MB, repo root) |

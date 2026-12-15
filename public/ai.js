@@ -1,9 +1,11 @@
-/* My Browser AI. Talks only to your relay server (see relay/server.js).
+/* My Browser AI. Talks to the AI relay in relay/server.js.
    The relay holds the API key, so no key is in this page. */
 
 /* ---------- config ---------- */
-/* Paste your relay address here, with no slash at the end. */
-const RELAY_URL = "https://YOUR-RELAY-ADDRESS-HERE";
+/* Relay address. Empty means this site's own server (/api/ai).
+   For a relay on another host, paste its address here with no slash at the end,
+   for example "https://my-relay.example.com". */
+const RELAY_URL = "";
 /* Name shown in the model box. The relay chooses the real model. */
 const MODEL_LABEL = "Standard";
 /* ---------- end config ---------- */
@@ -58,8 +60,15 @@ const esc = (s) =>
 	String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const uid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 
+function relayBase() {
+	const u = String(RELAY_URL || "").trim().replace(/\/+$/, "");
+	return u || "/api/ai";
+}
+
 function relayReady() {
-	return /^https?:\/\//i.test(RELAY_URL) && !/YOUR-RELAY/i.test(RELAY_URL);
+	const u = String(RELAY_URL || "").trim();
+	if (!u) return true; // this site's own server
+	return /^https?:\/\//i.test(u) && !/YOUR-RELAY/i.test(u);
 }
 
 function currentChat() {
@@ -355,7 +364,7 @@ async function requestChat(apiMessages, userSignal) {
 		}, 25_000);
 
 		try {
-			const res = await fetch(RELAY_URL + "/chat", {
+			const res = await fetch(relayBase() + "/chat", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ messages: apiMessages, stream: true }),
@@ -594,12 +603,16 @@ async function checkRelay() {
 	const ctrl = new AbortController();
 	const timer = setTimeout(() => ctrl.abort(), 15_000);
 	try {
-		const res = await fetch(RELAY_URL + "/health", { signal: ctrl.signal });
+		const res = await fetch(relayBase() + "/health", { signal: ctrl.signal });
 		const data = await res.json().catch(() => ({}));
-		if (res.ok && data.ok) {
+		if (res.ok && data.ok && data.key === false) {
+			badge.textContent = "OFFLINE";
+			badge.classList.add("off");
+			foot.textContent = "The server has no AI key yet";
+		} else if (res.ok && data.ok) {
 			badge.textContent = "READY";
 			badge.classList.remove("off");
-			foot.textContent = "Connected to your relay";
+			foot.textContent = "Connected";
 		} else throw new Error("bad health");
 	} catch {
 		badge.textContent = "OFFLINE";
