@@ -11,6 +11,8 @@
   --lime:#b6f26b;
   --teal:#3fd0b4;
   --grad:linear-gradient(135deg,#b6f26b,#3fd0b4);
+  --glass:linear-gradient(160deg,rgba(16,32,26,.60),rgba(7,16,13,.46));
+  --glass-line:rgba(255,255,255,.13);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -21,6 +23,11 @@ body{
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size:14px;
   overflow:hidden;
+  background:transparent;
+}
+/* Dark page background only when the page is opened on its own.
+   Inside My Browser the page is clear, so the forest shows through. */
+html.solo body{
   background:
     radial-gradient(45% 40% at 78% 6%,rgba(182,242,107,.10),transparent 70%),
     radial-gradient(40% 45% at 8% 60%,rgba(63,208,180,.09),transparent 70%),
@@ -36,7 +43,7 @@ input,textarea,select{font:inherit;color:inherit}
 .app.collapsed .side{display:none}
 
 /* ---------- sidebar ---------- */
-.side{display:flex;flex-direction:column;gap:8px;padding:14px 12px 12px;background:linear-gradient(180deg,rgba(6,24,17,.9),rgba(4,18,13,.92));border-right:1px solid var(--line);min-height:0}
+.side{display:flex;flex-direction:column;gap:8px;padding:14px 12px 12px;background:linear-gradient(180deg,rgba(12,28,22,.56),rgba(6,15,12,.48));border-right:1px solid var(--glass-line);min-height:0;box-shadow:inset 1px 0 0 rgba(255,255,255,.05)}
 .side-head{display:flex;align-items:center;gap:9px;padding:2px 4px 10px}
 .side-head b{font-size:15px;letter-spacing:-.1px;font-weight:700}
 .side-head b i{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -46,10 +53,10 @@ input,textarea,select{font:inherit;color:inherit}
 .icon-btn{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;color:var(--mut);transition:.15s}
 .icon-btn:hover{background:var(--panel-2);color:#fff}
 
-.new{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;color:var(--txt);font-weight:600;font-size:13.5px;background:var(--panel-2);border:1px solid var(--line-2);transition:.15s}
+.new{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;color:var(--txt);font-weight:600;font-size:13.5px;background:rgba(255,255,255,.06);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:.15s}
 .new:hover{background:rgba(182,242,107,.10);border-color:rgba(182,242,107,.3)}
 
-.search{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:11px;color:var(--dim);background:rgba(255,255,255,.035);border:1px solid transparent}
+.search{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:11px;color:var(--dim);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
 .search:focus-within{border-color:var(--line);color:var(--lime)}
 .search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--txt);font-size:13px}
 .search input::placeholder{color:var(--dim)}
@@ -63,7 +70,7 @@ input,textarea,select{font:inherit;color:inherit}
 .chat span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .chats .none{padding:14px 8px;color:var(--dim);font-size:12.5px}
 
-.usage{padding:12px 12px 10px;border-radius:13px;background:var(--panel-2);border:1px solid var(--line-2)}
+.usage{padding:12px 12px 10px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .u-head{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:9px}
 .u-head em{font-style:normal;font-size:10px;letter-spacing:.08em;padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--lime);background:rgba(182,242,107,.08)}
 .u-head em.off{color:#ffb4b4;border-color:rgba(255,180,180,.3);background:rgba(255,120,120,.08)}
@@ -76,7 +83,8 @@ input,textarea,select{font:inherit;color:inherit}
 .main{display:flex;flex-direction:column;min-width:0;min-height:0}
 .top{display:flex;align-items:center;gap:10px;padding:12px 18px}
 .top .title{font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.top #model{margin-left:auto;max-width:190px;padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--mut);font-size:12px;outline:none}
+.top #model{margin-left:auto;max-width:190px;padding:6px 10px;border-radius:9px;border:1px solid var(--glass-line);background:rgba(12,26,21,.42);color:var(--mut);font-size:12px;outline:none}
+.top #model option{background:#0a2118;color:#eaf7f0}
 .top #model:hover{color:#fff;border-color:var(--line)}
 .top .icon-btn{margin-left:0}
 .top .title + #model{margin-left:auto}
@@ -87,7 +95,7 @@ input,textarea,select{font:inherit;color:inherit}
 .hero{margin:auto;text-align:center;padding:20px 0 30px;max-width:620px}
 .hero h1{margin:0 0 26px;font-size:31px;line-height:1.22;letter-spacing:-.6px;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:540px;margin:0 auto}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line-2);color:var(--mut);font-size:13px;transition:.15s}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:11px;background:rgba(12,26,21,.42);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);color:var(--mut);font-size:13px;transition:.15s}
 .chip span{color:var(--lime);font-size:13px}
 .chip:hover{background:rgba(182,242,107,.08);border-color:rgba(182,242,107,.3);color:#fff;transform:translateY(-1px)}
 
@@ -98,7 +106,7 @@ input,textarea,select{font:inherit;color:inherit}
 .msg.bot .who{background:var(--grad);color:#052012}
 .msg .body{min-width:0;flex:1;padding-top:2px}
 .msg.user{justify-content:flex-end}
-.msg.user .body{flex:0 1 auto;max-width:82%;padding:10px 14px;border-radius:14px 14px 4px 14px;background:rgba(182,242,107,.10);border:1px solid rgba(182,242,107,.16);white-space:pre-wrap;word-break:break-word}
+.msg.user .body{flex:0 1 auto;max-width:82%;padding:10px 14px;border-radius:14px 14px 4px 14px;background:rgba(182,242,107,.14);border:1px solid rgba(182,242,107,.24);box-shadow:0 10px 30px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.06);white-space:pre-wrap;word-break:break-word}
 .msg .body p{margin:0 0 10px}
 .msg .body p:last-child{margin-bottom:0}
 .msg .body pre{background:rgba(0,0,0,.42);border:1px solid var(--line-2);padding:11px 13px;border-radius:10px;overflow:auto;font-size:12.5px;margin:8px 0}
@@ -114,7 +122,7 @@ input,textarea,select{font:inherit;color:inherit}
 .err{color:#ffb4b4}
 
 .composer{display:flex;align-items:flex-end;gap:9px;width:100%;max-width:800px;margin:0 auto;padding-top:8px}
-.composer .box{flex:1;display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line-2);transition:.15s}
+.composer .box{flex:1;display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-line);box-shadow:0 14px 40px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07);transition:.15s}
 .composer .box:focus-within{border-color:rgba(182,242,107,.35);box-shadow:0 0 0 3px rgba(182,242,107,.07)}
 .composer textarea{flex:1;resize:none;max-height:160px;padding:6px 0;background:none;border:0;outline:none;color:var(--txt);line-height:1.5;font-size:14px}
 .composer textarea::placeholder{color:var(--dim)}
@@ -126,7 +134,7 @@ input,textarea,select{font:inherit;color:inherit}
 .send:disabled{opacity:.45;cursor:default}
 .note{margin:10px auto 12px;color:var(--dim);font-size:11.5px;text-align:center}
 
-.screen-box{position:absolute;right:26px;bottom:110px;width:264px;padding:12px 13px;border-radius:14px;background:linear-gradient(160deg,rgba(12,38,28,.97),rgba(6,20,14,.97));border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.5);z-index:20}
+.screen-box{position:absolute;right:26px;bottom:110px;width:264px;padding:12px 13px;border-radius:14px;background:linear-gradient(160deg,rgba(14,34,26,.90),rgba(7,18,14,.88));border:1px solid var(--glass-line);box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);z-index:20}
 .sb-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .sb-head b{font-size:13px;font-weight:700}
 .sb-head button{width:24px;height:24px;border-radius:7px;color:var(--mut);font-size:12px;line-height:1}

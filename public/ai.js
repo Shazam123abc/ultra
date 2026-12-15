@@ -10,6 +10,10 @@ const MODEL_LABEL = "Standard";
 
 const WAKE_MSG = "AI is waking up, try again in a few seconds.";
 
+/* Dark page background only when the page is opened on its own.
+   Inside My Browser the page is clear, so the forest shows through. */
+if (window.top === window) document.documentElement.classList.add("solo");
+
 const $ = (s, r = document) => r.querySelector(s);
 const msgsEl = $("#msgs");
 const scrollEl = $("#scroll");

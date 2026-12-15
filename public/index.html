@@ -299,6 +299,9 @@ i.ic{width:auto;height:auto;display:inline-block;overflow:visible;border-radius:
 .win.active{visibility:visible;pointer-events:auto}
 .win .tb,.win .rs{display:none}
 .win:has(iframe){background:rgba(6,22,18,.96)}
+/* Apps whose page is clear, so the forest shows through (AI, Playground). */
+.win.clear,.win.clear:has(iframe),.win.clear .wbody{background:transparent}
+.win.clear iframe{background:transparent;color-scheme:normal}
 .nv.cur{background:var(--glass2);color:var(--ink)}
 .tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 1 190px;min-width:96px;padding:0 8px 0 12px;cursor:pointer}
@@ -2831,7 +2834,7 @@ const toggleMax = w => {
 };
 
 function createWin(app) {
-  const el = h("section", { className: "win" }), n = wins.size;
+  const el = h("section", { className: "win" + (app.clear ? " clear" : "") }), n = wins.size;
   el.setAttribute("aria-label", app.name);
   el.innerHTML = `
     <div class="tb">
@@ -3294,9 +3297,12 @@ function addAppBtn(a,box){const b=h('button',{className:'nv'});b.dataset.app=a.k
 [{key:'chat',name:'Chat',icon:'chat',native:'chat'},{key:'minecraft',name:'Minecraft',icon:'cube',native:'minecraft'},...['paint:Paint','clock:Clock'].map(s=>{const[k,n]=s.split(':');return {key:k,name:n,icon:k,native:k}})].forEach(a=>{apps.set(a.key,a);addAppBtn(a,'napps')});
 (async()=>{let list=[];try{const r=await fetch(BASE+'pages.json');if(r.ok)list=await r.json()}catch{}
  if(!list.length)list=[{file:'ai.html',name:'AI',icon:'robot'}];
- list.forEach(p=>{const k=slugOf(p),label=String(p.name||'').trim();if(['home','index','games','calculator','notes','terminal','weather'].includes(k)||apps.has(k)||/chat|launcher|weather/i.test(k+' '+label)||/^(calculator|notes|terminal|weather)$/i.test(label))return;const a={key:k,name:label||k,icon:p.icon||k,file:p.file};apps.set(k,a);addAppBtn(a,'fapps')});
- // AI opens our own page, so the API key stays on this server.
- const aiApp=apps.get('ai');if(aiApp){aiApp.url='/ai.html?v=4';aiApp.file=null;aiApp.name='AI'}
+ list.forEach(p=>{const k=slugOf(p),label=String(p.name||'').trim();if(['home','index','games','calculator','notes','terminal','weather'].includes(k)||apps.has(k)||/chat|launcher|weather/i.test(k+' '+label)||/^(calculator|notes|terminal|weather)$/i.test(label)||k==='code'||k==='codeediter'||/^code$/i.test(label)||/codeedit/i.test(p.file||''))return;const a={key:k,name:label||k,icon:p.icon||k,file:p.file};apps.set(k,a);addAppBtn(a,'fapps')});
+ // AI opens our own page, so the key stays on the relay server.
+ const aiApp=apps.get('ai');if(aiApp){aiApp.url='/ai.html?v=5';aiApp.file=null;aiApp.name='AI';aiApp.clear=true}
+ // The old Code app is gone. This playground takes its place.
+ const pgApp={key:'playground',name:'Playground',icon:'fa-solid fa-code',url:'/playground.html?v=1',clear:true};
+ apps.set(pgApp.key,pgApp);addAppBtn(pgApp,'fapps');
  document.querySelectorAll('#napps [data-app=chat]').forEach((b,i)=>{if(i>0)b.remove()});
  document.querySelectorAll('#fapps [data-app]').forEach(b=>{if(/chat/i.test((b.textContent||'')+' '+(b.title||'')))b.remove()})})();
 

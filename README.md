@@ -103,8 +103,9 @@ shows through.
 ## AI
 
 `/ai.html` is the AI app. The **AI** button under My Browser apps opens it in a
-window. It has streamed chat, an image attach button, saved chats and a status
-box.
+window. It has streamed chat, an image attach button, screen sharing, saved
+chats and a status box. The page is clear, so the forest shows through its glass
+panels. It shows a dark background when opened on its own.
 
 The AI page does not hold an API key. It sends chat requests to a small relay
 server in `relay/`, which holds the key in its environment.
@@ -133,7 +134,8 @@ server in `relay/`, which holds the key in its environment.
 | `music.js` | Tidal search, artwork proxy and preview routes |
 | `public/music.html`, `public/music.css`, `public/music.js` | Music app |
 | `relay/` | Small AI relay server (Express, one file). Host it on its own. |
-| `public/ai.html`, `public/ai.css`, `public/ai.js` | AI app |
+| `public/ai.html`, `public/ai.css`, `public/ai.js` | AI app (clear glass page, forest shows through) |
+| `public/playground.html`, `public/playground.css`, `public/playground.js` | HTML playground: edit HTML, CSS and JS, live preview. Replaces the old Code app. |
 | `26.3-fixed.html` | Minecraft game page (85 MB, repo root) |
 | `Dockerfile` | Image for the host |
 

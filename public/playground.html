@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground</title>
+<link rel="stylesheet" href="/playground.css?v=1">
+</head>
+<body>
+  <div class="app">
+    <header class="bar glass">
+      <div class="brand">
+        <span class="logo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+        <div><b>Playground</b><small>HTML · CSS · JS</small></div>
+      </div>
+      <div class="acts">
+        <button type="button" class="btn" id="btnCopy" title="Copy the full page">Copy</button>
+        <button type="button" class="btn" id="btnReset" title="Back to the starter example">Reset</button>
+        <button type="button" class="btn primary" id="btnRun" title="Run (Ctrl+Enter)">Run</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="editor glass">
+        <div class="tabs" role="tablist" aria-label="Code type">
+          <button type="button" class="tab on" data-lang="html" role="tab" aria-selected="true">HTML</button>
+          <button type="button" class="tab" data-lang="css" role="tab" aria-selected="false">CSS</button>
+          <button type="button" class="tab" data-lang="js" role="tab" aria-selected="false">JS</button>
+          <span class="grow"></span>
+          <span class="hint">Ctrl + Enter runs</span>
+        </div>
+        <div class="edit">
+          <div class="gutter" id="gutter" aria-hidden="true">1</div>
+          <textarea id="code" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off" aria-label="Code"></textarea>
+        </div>
+      </section>
+
+      <section class="preview glass">
+        <div class="phead">
+          <span class="dot"></span><b>Preview</b>
+          <span class="grow"></span>
+          <button type="button" class="mini" id="btnOpen" title="Open the preview in a new tab" aria-label="Open the preview in a new tab">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
+          </button>
+        </div>
+        <iframe id="view" title="Preview" sandbox="allow-scripts allow-modals allow-popups allow-forms"></iframe>
+      </section>
+    </main>
+  </div>
+  <script src="/playground.js?v=1"></script>
+</body>
+</html>
