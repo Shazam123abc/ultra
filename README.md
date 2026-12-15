@@ -130,12 +130,22 @@ The AI page does not hold an API key. It sends chat requests to the relay in
   picture to your question instead.
 - Chats stay in the browser, on this device.
 
+## Themes
+
+Settings > Appearance has a **Theme** card. It changes the whole look: the
+background, glow, mist, glass and accent color. The themes are Forest
+(default), Black & Red, Black & Pink, Black & Violet, Black & Gold, Black &
+Blue and Black & White. The AI and Playground pages use the same accent colors.
+
+The **Anime** button opens `https://www.aniraku.tech/` in an app view through
+the `/go` proxy.
+
 ## Files
 
 | Path | What it does |
 | --- | --- |
 | `server.js` | Express server, Scramjet routes, Wisp websocket |
-| `public/index.html` | My Browser UI (address bar sends pages to `/go`) |
+| `public/index.html` | My Browser UI, themes (address bar sends pages to `/go`) |
 | `public/go.html`, `public/go.js` | Proxy entry page |
 | `public/sw.js` | Scramjet service worker |
 | `manga.js` | MangaDex proxy, image proxy and library routes |
