@@ -2948,19 +2948,55 @@ function activate(key){curTab=key;
  wins.forEach((w,k)=>w.el.classList.toggle('active',k===key));
  document.querySelectorAll('.nv[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===key));
  document.querySelectorAll('[data-app]').forEach(b=>b.classList.toggle('cur',b.dataset.app===key));
- renderTabs();const t=$('tabs').querySelector('.tab.on');if(t)t.scrollIntoView({block:'nearest',inline:'nearest'})}
+ renderTabs();setAddr(key);const t=$('tabs').querySelector('.tab.on');if(t)t.scrollIntoView({block:'nearest',inline:'nearest'})}
 function openView(key){const v=VIEWS[key];if(!v)return;if(!TABS.some(t=>t.key===key))TABS.push({key,title:v[0],icon:v[1]});activate(key)}
 
 /* ===== In-app web view ===== */
 function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,'')||'Web'}catch(e){return 'Web'}}
 function activeWeb(){const s=document.querySelector('.web[data-tab="'+curTab+'"]');return s||null}
+/* Address bar: show the address of the open web page (not for the built-in apps). */
+function setAddr(key){
+ const aq=$('aq');if(!aq)return;
+ const t=TABS.find(t=>t.key===key);
+ if(key&&key.indexOf('web:')===0&&t&&t.url)aq.value=t.url;else aq.value='';
+}
+/* Scramjet puts the real address encoded in the frame path: /~/sj/<id>/<id>/<encoded url> */
+function decodeSjUrl(href){
+ try{
+  const x=new URL(href,location.href);
+  const m=/^\/~\/sj\/[^/]+\/[^/]+\/(.+)$/.exec(x.pathname);if(!m)return '';
+  let u=decodeURIComponent(m[1]);
+  if(x.hash&&u.indexOf('#')<0)u+=x.hash;
+  return u;
+ }catch(e){return ''}
+}
+function pollWebUrl(){
+ if(!curTab||curTab.indexOf('web:')!==0)return;
+ const sec=activeWeb();if(!sec)return;
+ const go=sec.querySelector('iframe');if(!go)return;
+ let u='';
+ try{
+  const inner=go.contentDocument&&go.contentDocument.getElementById('frame');
+  if(inner&&inner.contentWindow)u=decodeSjUrl(inner.contentWindow.location.href);
+ }catch(e){}
+ if(!u)return;
+ const t=TABS.find(t=>t.key===curTab);if(!t)return;
+ if(t.url!==u){
+  t.url=u;
+  const hn=hostOf(u);
+  if(t.title!==hn){t.title=hn;renderTabs()}
+ }
+ const aq=$('aq');
+ if(aq&&document.activeElement!==aq&&aq.value!==t.url)aq.value=t.url;
+}
+setInterval(pollWebUrl,500);
 function openWeb(u,fresh){
  if(!u)return;u=String(u);
  const side=$('side');if(side)side.classList.add('c');
  const cur=fresh?null:activeWeb();
  if(cur){
   const f=cur.querySelector('iframe');if(f)f.src='/go?url='+encodeURIComponent(u);
-  const t=TABS.find(t=>t.key===cur.dataset.tab);if(t)t.title=hostOf(u);
+  const t=TABS.find(t=>t.key===cur.dataset.tab);if(t){t.title=hostOf(u);t.url=u}
   activate(cur.dataset.tab);return;
  }
  const stage=document.querySelector('.stage');if(!stage)return;
@@ -2970,7 +3006,7 @@ function openWeb(u,fresh){
  f.setAttribute('allow','clipboard-read; clipboard-write; fullscreen');
  f.src='/go?url='+encodeURIComponent(u);
  sec.append(f);stage.append(sec);
- TABS.push({key,title:hostOf(u),icon:VIEWS.web[1]});
+ TABS.push({key,title:hostOf(u),icon:VIEWS.web[1],url:u});
  activate(key);
 }
 window.openWeb=openWeb;
@@ -3459,7 +3495,8 @@ function go(q){
   if(window.openWeb)openWeb(u);
   else window.open('https://fern.enzonic.dev/go?url='+encodeURIComponent(u),'_blank','noopener');
 }
-$('addr').onsubmit=e=>{e.preventDefault();go($('aq').value);$('aq').value=''};
+$('addr').onsubmit=e=>{e.preventDefault();const v=$('aq').value;go(v);$('aq').blur()};
+$('aq').addEventListener('focus',()=>{try{$('aq').select()}catch(e){}});
 $('sform').onsubmit=e=>{e.preventDefault();go($('sq').value);$('sq').value=''};
 
 // Preset sites on the home page

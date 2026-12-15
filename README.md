@@ -145,7 +145,7 @@ the `/go` proxy.
 | Path | What it does |
 | --- | --- |
 | `server.js` | Express server, Scramjet routes, Wisp websocket |
-| `public/index.html` | My Browser UI, themes (address bar sends pages to `/go`) |
+| `public/index.html` | My Browser UI, themes; the address bar shows the open page address and sends new addresses to `/go` |
 | `public/go.html`, `public/go.js` | Proxy entry page |
 | `public/sw.js` | Scramjet service worker |
 | `manga.js` | MangaDex proxy, image proxy and library routes |
