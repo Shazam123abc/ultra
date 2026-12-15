@@ -1,8 +1,12 @@
 const BASE = process.env.TMDB_BASE || "https://api.themoviedb.org/3";
 
+// The site key. It is used when TMDB_API_KEY is not set, so every visitor gets
+// titles. This repo is public, so the key is public too.
+export const TMDB_KEY =
+  process.env.TMDB_API_KEY || "f8efbe8d6d2264c20330ff5d69e3bc48";
+
 export async function tmdb(path, params = {}) {
-  const key = process.env.TMDB_API_KEY;
-  if (!key) throw new Error("TMDB_API_KEY not set");
+  const key = TMDB_KEY;
 
   const url = new URL(BASE + path);
   url.searchParams.set("api_key", key);

@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { Readable } from "node:stream";
-import { tmdb } from "./tmdb.js";
+import { TMDB_KEY, tmdb } from "./tmdb.js";
 import { PROVIDERS, childUrl, scrapeAll, upstreamHeaders } from "./providers.js";
 
 /* Movie and TV routes, taken from x8rr/movies and changed to run on Node.
@@ -40,7 +40,7 @@ function fail(res, err) {
 
 router.get("/config", (_req, res) => {
 	res.json({
-		tmdb: Boolean(process.env.TMDB_API_KEY),
+		tmdb: Boolean(TMDB_KEY),
 		providers: PROVIDERS.map(({ id, name }) => ({ id, name })),
 	});
 });

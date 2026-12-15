@@ -42,7 +42,7 @@ Set these env vars on the host:
 | `HOST` | `0.0.0.0` | Bind address. Leave it for containers. |
 | `MONGODB_URI` | none | MongoDB connection string for the manga library. Without it the library goes to `data/manga.json`. |
 | `MONGODB_DB` | `mybrowser` | Name of the MongoDB database. |
-| `TMDB_API_KEY` | none | Free key from themoviedb.org. The Movies app needs it for titles and posters. |
+| `TMDB_API_KEY` | a built-in key | TMDB key for the Movies app. The built-in key is used when this is empty. |
 
 The health check path is `/healthz`.
 
@@ -71,8 +71,10 @@ a window. That route serves the Eaglercraft client at the repo root.
 in the sidebar. The page has a home row of trending shows and films, a ranked
 top list, search, a title page with seasons and episodes, and a player.
 
-- Titles and posters come from TMDB. Set `TMDB_API_KEY`, or the app shows a
-  setup message and no titles.
+- Titles and posters come from TMDB. A key is built into `movies/tmdb.js`, so
+  the app works for every visitor. Set `TMDB_API_KEY` to use a different key.
+  **The repo is public, so the built-in key is public.** Anyone can read it and
+  use up its rate limit. Make a new key if that happens.
 - Streams come from the scrapers in `movies/` (from [x8rr/movies](https://github.com/x8rr/movies)).
   The p-stream sources need Bun, so they are left out.
 - **Risk:** like the original repo, some scrapers run JavaScript from streaming
