@@ -8,6 +8,7 @@ import { server as wisp } from "@mercuryworkshop/wisp-js/server";
 import { scramjetPath } from "@mercuryworkshop/scramjet/path";
 import { controllerPath } from "@mercuryworkshop/scramjet-controller/path";
 import { registerManga } from "./manga.js";
+import { registerMovies } from "./movies/routes.js";
 
 // Epoxy ships a single browser bundle; its folder is the folder of the entry file.
 const epoxyPath = dirname(
@@ -39,6 +40,9 @@ app.get("/healthz", (req, res) => res.type("text").send("ok"));
 
 // Manga search, chapters, reader pages and the library.
 registerManga(app);
+
+// Movies and TV: TMDB details, stream lookup and the playback proxy.
+registerMovies(app);
 
 // The Minecraft game page is 85 MB and lives at the repo root.
 app.get("/26.3-fixed.html", (req, res) => {

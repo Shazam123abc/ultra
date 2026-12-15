@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Movies - My Browser</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/movies.css">
+</head>
+<body>
+<div class="mv">
+  <header class="topbar">
+    <a class="logo" href="#/"><b>MOVIES</b></a>
+    <form class="search" id="searchForm" role="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <input id="q" type="search" placeholder="Search movies and shows" autocomplete="off" aria-label="Search movies and shows">
+    </form>
+  </header>
+  <div class="shell">
+    <nav class="rail" aria-label="Movies menu">
+      <a class="rail-btn" data-nav="home" href="#/" title="Home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></a>
+      <a class="rail-btn" data-nav="search" href="#/search" title="Search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></a>
+      <a class="rail-btn" data-nav="list" href="#/list" title="My list" aria-label="My list"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></a>
+    </nav>
+    <main class="content" id="content"></main>
+  </div>
+  <div class="player" id="player" hidden>
+    <div class="p-bar">
+      <button type="button" class="p-back" id="pBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+      <b id="pTitle"></b>
+      <span class="p-status" id="pStatus"></span>
+    </div>
+    <div class="p-servers" id="pServers"></div>
+    <div class="p-stage">
+      <video id="video" controls playsinline></video>
+      <div class="p-msg" id="pMsg" hidden></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script src="/movies.js"></script>
+</body>
+</html>

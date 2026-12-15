@@ -38,6 +38,7 @@ Set these env vars on the host:
 | `HOST` | `0.0.0.0` | Bind address. Leave it for containers. |
 | `MONGODB_URI` | none | MongoDB connection string for the manga library. Without it the library goes to `data/manga.json`. |
 | `MONGODB_DB` | `mybrowser` | Name of the MongoDB database. |
+| `TMDB_API_KEY` | none | Free key from themoviedb.org. The Movies app needs it for titles and posters. |
 
 The health check path is `/healthz`.
 
@@ -60,6 +61,21 @@ box, a title page with a chapter list and a reader with stacked pages.
 The Minecraft app has one **Launch Game** button. It opens `/26.3-fixed.html` in
 a window. That route serves the Eaglercraft client at the repo root.
 
+## Movies
+
+`/movies.html` is the movies app. My Browser shows it when you pick **Movies**
+in the sidebar. The page has a home row of trending shows and films, a ranked
+top list, search, a title page with seasons and episodes, and a player.
+
+- Titles and posters come from TMDB. Set `TMDB_API_KEY`, or the app shows a
+  setup message and no titles.
+- Streams come from the scrapers in `movies/` (from [x8rr/movies](https://github.com/x8rr/movies)).
+  The p-stream sources need Bun, so they are left out.
+- **Risk:** like the original repo, some scrapers run JavaScript from streaming
+  sites with `node:vm`. That is not a safety wall. A bad script could read this
+  server's settings. Keep no private keys on this host if that is a worry.
+- "My list" and "Continue watching" stay in the browser, on this device.
+
 ## Files
 
 | Path | What it does |
@@ -70,6 +86,8 @@ a window. That route serves the Eaglercraft client at the repo root.
 | `public/sw.js` | Scramjet service worker |
 | `manga.js` | MangaDex proxy, image proxy and library routes |
 | `public/manga.html`, `public/manga.css`, `public/manga.js` | Manga site |
+| `movies/` | TMDB routes, stream scrapers and the playback proxy |
+| `public/movies.html`, `public/movies.css`, `public/movies.js` | Movies app |
 | `26.3-fixed.html` | Minecraft game page (85 MB, repo root) |
 | `Dockerfile` | Image for the host |
 
