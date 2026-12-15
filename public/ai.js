@@ -1,4 +1,14 @@
-/* My Browser AI. Talks only to /api/ai, so the key stays on the server. */
+/* My Browser AI. Talks only to your relay server (see relay/server.js).
+   The relay holds the API key, so no key is in this page. */
+
+/* ---------- config ---------- */
+/* Paste your relay address here, with no slash at the end. */
+const RELAY_URL = "https://YOUR-RELAY-ADDRESS-HERE";
+/* Name shown in the model box. The relay chooses the real model. */
+const MODEL_LABEL = "Standard";
+/* ---------- end config ---------- */
+
+const WAKE_MSG = "AI is waking up, try again in a few seconds.";
 
 const $ = (s, r = document) => r.querySelector(s);
 const msgsEl = $("#msgs");
@@ -33,7 +43,7 @@ let chats = store.read("ai.chats", []);
 let currentId = store.read("ai.current", "");
 let streaming = false;
 let abort = null;
-let imageMode = false;
+let attachment = null;
 let filter = "";
 
 for (const c of chats) if (!c.at) c.at = Date.now();
@@ -41,6 +51,10 @@ for (const c of chats) if (!c.at) c.at = Date.now();
 const esc = (s) =>
 	String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const uid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+
+function relayReady() {
+	return /^https?:\/\//i.test(RELAY_URL) && !/YOUR-RELAY/i.test(RELAY_URL);
+}
 
 function currentChat() {
 	return chats.find((c) => c.id === currentId) || null;
@@ -88,7 +102,6 @@ function markdown(text) {
 /* ---------------- sidebar ---------------- */
 
 function groupOf(at) {
-	const d = new Date(at);
 	const now = new Date();
 	const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 	if (at >= startToday) return "Today";
@@ -136,23 +149,18 @@ function bubble(m) {
 	wrap.className = "msg " + (m.role === "user" ? "user" : "bot");
 	if (m.role === "user") {
 		wrap.innerHTML = `<div class="body"></div>`;
-		wrap.querySelector(".body").textContent = m.content;
+		const text = m.content || (m.image ? "Image" : "");
+		wrap.querySelector(".body").textContent = text;
+		if (m.image) {
+			const tag = document.createElement("div");
+			tag.className = "img-note";
+			tag.textContent = "Image attached";
+			wrap.querySelector(".body").appendChild(tag);
+		}
 		return wrap;
 	}
 	wrap.innerHTML = `<div class="who">AI</div><div class="body"></div>`;
-	const body = wrap.querySelector(".body");
-	if (m.image) {
-		const img = document.createElement("img");
-		img.alt = m.prompt || "Generated image";
-		img.src = m.image;
-		body.appendChild(img);
-		const note = document.createElement("div");
-		note.className = "img-note";
-		note.textContent = "Made from: " + (m.prompt || "");
-		body.appendChild(note);
-	} else {
-		body.innerHTML = markdown(m.content);
-	}
+	wrap.querySelector(".body").innerHTML = markdown(m.content);
 	return wrap;
 }
 
@@ -195,63 +203,143 @@ function deleteChat() {
 	renderMsgs();
 }
 
-/* ---------------- sending ---------------- */
+/* ---------------- images attached to a question ---------------- */
 
-function pickModel() {
-	return modelSel.value || "openai/gpt-5.4-nano";
+function attachFile(file) {
+	if (!file || !/^image\//.test(file.type)) return;
+	if (file.size > 8 * 1024 * 1024) {
+		note("That image is too big. Use one under 8 MB.");
+		return;
+	}
+	const reader = new FileReader();
+	reader.onload = () => {
+		attachment = { name: file.name || "image", dataUrl: String(reader.result || "") };
+		imgBtn.classList.add("on");
+		input.placeholder = "Image attached — ask about it…";
+		input.focus();
+	};
+	reader.onerror = () => note("Could not read that image.");
+	reader.readAsDataURL(file);
 }
+
+function clearAttachment() {
+	attachment = null;
+	imgBtn.classList.remove("on");
+	input.placeholder = "How does GPS work?";
+}
+
+function note(text) {
+	const chat = currentChat();
+	if (!chat) return;
+	const holder = document.createElement("div");
+	holder.className = "msg bot";
+	holder.innerHTML = `<div class="who">AI</div><div class="body"></div>`;
+	holder.querySelector(".body").innerHTML = `<p class="img-note">${esc(text)}</p>`;
+	msgsEl.appendChild(holder);
+	heroEl.hidden = true;
+	scrollDown();
+}
+
+/* ---------------- relay call ---------------- */
+
+function toApiMessages(messages) {
+	const out = [];
+	for (const m of messages) {
+		if (m.image) {
+			const parts = [];
+			if (m.content) parts.push({ type: "text", text: m.content });
+			parts.push({ type: "image_url", image_url: { url: m.image } });
+			out.push({ role: m.role, content: parts });
+		} else {
+			out.push({ role: m.role, content: String(m.content || "") });
+		}
+	}
+	return out.slice(-30);
+}
+
+let wakeTimer = null;
+
+async function requestChat(apiMessages, userSignal) {
+	if (!relayReady()) throw new Error("AI is not set up yet. Add your relay address in ai.js.");
+	let lastProblem = "";
+
+	for (let attempt = 0; attempt < 2; attempt++) {
+		if (attempt) await new Promise((r) => setTimeout(r, 1500));
+		if (userSignal.aborted) throw new DOMException("Stopped", "AbortError");
+
+		const ctrl = new AbortController();
+		const onStop = () => ctrl.abort();
+		userSignal.addEventListener("abort", onStop, { once: true });
+		let timedOut = false;
+		const timer = setTimeout(() => {
+			timedOut = true;
+			ctrl.abort();
+		}, 25_000);
+
+		try {
+			const res = await fetch(RELAY_URL + "/chat", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ messages: apiMessages, stream: true }),
+				signal: ctrl.signal,
+			});
+			clearTimeout(timer);
+			if (res.ok && res.body) {
+				userSignal.removeEventListener("abort", onStop);
+				return res;
+			}
+			const data = await res.json().catch(() => ({}));
+			if (res.status >= 500 || res.status === 408) {
+				lastProblem = data.error || "";
+				continue; // try again once
+			}
+			userSignal.removeEventListener("abort", onStop);
+			throw new Error(data.error || "The AI did not answer.");
+		} catch (err) {
+			clearTimeout(timer);
+			userSignal.removeEventListener("abort", onStop);
+			if (userSignal.aborted) throw new DOMException("Stopped", "AbortError");
+			if (err && err.message && !timedOut && err.name !== "AbortError" && err.name !== "TypeError") {
+				// A clear answer from the relay (for example a rate limit): show it.
+				throw err;
+			}
+			lastProblem = "";
+		}
+	}
+	throw new Error(WAKE_MSG);
+}
+
+/* ---------------- sending ---------------- */
 
 function touch(chat) {
 	chat.at = Date.now();
 	if (chat.title === "New Chat" && chat.messages[0]) {
-		chat.title = String(chat.messages[0].content || "New image").slice(0, 52);
+		chat.title = String(chat.messages[0].content || (chat.messages[0].image ? "Image question" : "New chat")).slice(0, 52);
 	}
 }
 
 async function send(text) {
 	const prompt = text.trim();
-	if (!prompt || streaming) return;
+	if (streaming) return;
+	if (!prompt && !attachment) return;
+	if (!relayReady()) {
+		note("AI is not set up yet. Add your relay address in ai.js.");
+		return;
+	}
 	let chat = currentChat();
 	if (!chat) {
 		newChat();
 		chat = currentChat();
 	}
-	chat.messages.push({ role: "user", content: prompt });
+
+	const sent = { role: "user", content: prompt };
+	if (attachment) sent.image = attachment.dataUrl;
+	chat.messages.push(sent);
+	clearAttachment();
 	touch(chat);
 	save();
 	renderList();
 	renderMsgs();
-
-	if (imageMode) {
-		toggleImageMode(false);
-		chat.messages.push({ role: "assistant", image: "", prompt, loading: true });
-		const msg = chat.messages[chat.messages.length - 1];
-		const holder = document.createElement("div");
-		holder.className = "msg bot";
-		holder.innerHTML = '<div class="who">AI</div><div class="body"><p class="img-note">Making the image…</p></div>';
-		const body = holder.querySelector(".body");
-		msgsEl.appendChild(holder);
-		scrollDown();
-		const url = `/api/ai/image?prompt=${encodeURIComponent(prompt)}&width=1024&height=1024&seed=${Math.floor(Math.random() * 1e9)}`;
-		await new Promise((resolve) => {
-			const probe = new Image();
-			probe.onload = () => {
-				msg.image = url;
-				delete msg.loading;
-				holder.replaceWith(bubble(msg));
-				scrollDown();
-				resolve();
-			};
-			probe.onerror = () => {
-				chat.messages.pop();
-				body.innerHTML = '<p class="err">The image did not load. Try again later.</p>';
-				resolve();
-			};
-			probe.src = url;
-		});
-		save();
-		return;
-	}
 
 	const holder = bubble({ role: "assistant", content: "" });
 	const body = holder.querySelector(".body");
@@ -266,19 +354,7 @@ async function send(text) {
 	let answer = "";
 
 	try {
-		const res = await fetch("/api/ai/chat", {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({
-				model: pickModel(),
-				messages: chat.messages.filter((m) => !m.image).map((m) => ({ role: m.role, content: m.content })),
-			}),
-			signal: abort.signal,
-		});
-		if (!res.ok || !res.body) {
-			const data = await res.json().catch(() => ({}));
-			throw new Error(data.error || "The AI did not answer.");
-		}
+		const res = await requestChat(toApiMessages(chat.messages), abort.signal);
 		const reader = res.body.getReader();
 		const decoder = new TextDecoder();
 		let buffer = "";
@@ -295,13 +371,16 @@ async function send(text) {
 				if (!payload || payload === "[DONE]") continue;
 				try {
 					const json = JSON.parse(payload);
+					if (json.error) throw new Error(json.error.message || "The AI did not answer.");
 					const delta = json.choices?.[0]?.delta?.content || json.choices?.[0]?.message?.content || "";
 					if (delta) {
 						answer += delta;
 						body.innerHTML = markdown(answer) + '<span class="typing"></span>';
 						scrollDown();
 					}
-				} catch {}
+				} catch (inner) {
+					if (inner && inner.message && /rate|busy|error/i.test(inner.message)) throw inner;
+				}
 			}
 		}
 		if (!answer.trim()) answer = "No answer came back. Try again.";
@@ -310,7 +389,8 @@ async function send(text) {
 		touch(chat);
 		save();
 	} catch (err) {
-		const msg = err.name === "AbortError" ? answer || "Stopped." : err.message || "Something went wrong.";
+		const stopped = err.name === "AbortError" || err.name === "Stopped";
+		const msg = stopped ? answer || "Stopped." : err.message || WAKE_MSG;
 		body.innerHTML = answer ? markdown(answer) : `<p class="err">${esc(msg)}</p>`;
 		if (answer) chat.messages.push({ role: "assistant", content: answer });
 		save();
@@ -324,13 +404,6 @@ async function send(text) {
 }
 
 /* ---------------- wiring ---------------- */
-
-function toggleImageMode(on) {
-	imageMode = on;
-	imgBtn.classList.toggle("on", on);
-	input.placeholder = on ? "Describe an image…" : "How does GPS work?";
-	if (on) input.focus();
-}
 
 function autoGrow() {
 	input.style.height = "auto";
@@ -370,49 +443,73 @@ input.onkeydown = (e) => {
 };
 input.oninput = autoGrow;
 
-imgBtn.onclick = () => toggleImageMode(!imageMode);
+input.addEventListener("paste", (e) => {
+	const items = e.clipboardData?.items || [];
+	for (const item of items) {
+		if (item.kind === "file" && /^image\//.test(item.type)) {
+			const file = item.getAsFile();
+			if (file) {
+				e.preventDefault();
+				attachFile(file);
+			}
+			return;
+		}
+	}
+});
+
+imgBtn.title = "Attach an image";
+imgBtn.setAttribute("aria-label", "Attach an image");
+imgBtn.onclick = () => {
+	const picker = document.createElement("input");
+	picker.type = "file";
+	picker.accept = "image/*";
+	picker.onchange = () => picker.files && picker.files[0] && attachFile(picker.files[0]);
+	picker.click();
+};
 
 document.querySelectorAll(".chip").forEach((chip) => {
 	chip.onclick = () => send(chip.dataset.p || chip.textContent || "");
 });
 
-modelSel.onchange = () => {
-	store.write("ai.model", modelSel.value);
-	$("#uModel").textContent = shortModel(modelSel.value);
-};
+/* The relay picks the model, so the box shows one fixed name. */
+modelSel.innerHTML = "";
+const onlyOpt = document.createElement("option");
+onlyOpt.value = "default";
+onlyOpt.textContent = MODEL_LABEL;
+modelSel.appendChild(onlyOpt);
+$("#uModel").textContent = MODEL_LABEL;
 
-function shortModel(id) {
-	const part = String(id || "").split("/").pop();
-	return part.length > 14 ? part.slice(0, 13) + "…" : part;
+async function checkRelay() {
+	const badge = $("#keyBadge");
+	const foot = $("#uFoot");
+	if (!relayReady()) {
+		badge.textContent = "OFFLINE";
+		badge.classList.add("off");
+		foot.textContent = "Add your relay address in ai.js";
+		return;
+	}
+	const ctrl = new AbortController();
+	const timer = setTimeout(() => ctrl.abort(), 15_000);
+	try {
+		const res = await fetch(RELAY_URL + "/health", { signal: ctrl.signal });
+		const data = await res.json().catch(() => ({}));
+		if (res.ok && data.ok) {
+			badge.textContent = "READY";
+			badge.classList.remove("off");
+			foot.textContent = "Connected to your relay";
+		} else throw new Error("bad health");
+	} catch {
+		badge.textContent = "OFFLINE";
+		badge.classList.add("off");
+		foot.textContent = "AI is waking up, try again in a few seconds";
+	} finally {
+		clearTimeout(timer);
+	}
 }
 
-async function boot() {
-	try {
-		const status = await fetch("/api/ai/status").then((r) => r.json());
-		const badge = $("#keyBadge");
-		badge.textContent = status.key ? "READY" : "NO KEY";
-		badge.classList.toggle("off", !status.key);
-		$("#uFoot").textContent = status.key ? "Key on server · text and images" : "Key missing on server";
-	} catch {
-		$("#uFoot").textContent = "Server not reachable";
-	}
-	try {
-		const data = await fetch("/api/ai/models").then((r) => r.json());
-		const models = data.models || [];
-		modelSel.innerHTML = "";
-		const wanted = store.read("ai.model", "openai/gpt-5.4-nano");
-		for (const m of models) {
-			const opt = document.createElement("option");
-			opt.value = m.id;
-			opt.textContent = m.title;
-			modelSel.appendChild(opt);
-		}
-		if (!models.length) modelSel.innerHTML = '<option value="openai/gpt-5.4-nano">GPT-5.4 Nano</option>';
-		modelSel.value = models.some((m) => m.id === wanted) ? wanted : modelSel.options[0].value;
-	} catch {
-		modelSel.innerHTML = '<option value="openai/gpt-5.4-nano">GPT-5.4 Nano</option>';
-	}
-	$("#uModel").textContent = shortModel(modelSel.value);
+function boot() {
+	checkRelay();
+	setInterval(checkRelay, 60_000);
 	if (!chats.length) newChat();
 	else {
 		if (!currentChat()) currentId = chats[0].id;

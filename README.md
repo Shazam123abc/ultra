@@ -43,7 +43,9 @@ Set these env vars on the host:
 | `MONGODB_URI` | none | MongoDB connection string for the manga library. Without it the library goes to `data/manga.json`. |
 | `MONGODB_DB` | `mybrowser` | Name of the MongoDB database. |
 | `TMDB_API_KEY` | a built-in key | TMDB key for the Movies app. The built-in key is used when this is empty. |
-| `POLLINATIONS_API_KEY` | none | Key for the AI app, from enter.pollinations.ai/keys. Keep it on the server. |
+
+The AI app talks to the relay in `relay/`. That relay has its own settings
+(`OPENROUTER_API_KEY`, `MODEL`, `ALLOWED_ORIGIN`). See the AI section.
 
 The health check path is `/healthz`.
 
@@ -101,17 +103,19 @@ shows through.
 ## AI
 
 `/ai.html` is the AI app. The **AI** button under My Browser apps opens it in a
-window. It has chat with models to pick from, saved chats, and an image maker.
+window. It has streamed chat, an image attach button, saved chats and a status
+box.
 
-- Text, models and images come from [Pollinations](https://gen.pollinations.ai)
-  (the `@pollinations/sdk` API).
-- **The API key stays on the server.** The page only calls `/api/ai/chat`,
-  `/api/ai/models` and `/api/ai/image`, so the key never goes to the browser.
-- A site key is stored garbled in `ai.js` so visitors can use the app. That is
-  not real encryption: anyone who reads the public repo could recover it. Set
-  `POLLINATIONS_API_KEY` on the host to use your own key instead; the host
-  value wins and stays fully private.
-- Text and images need budget on the Pollinations key.
+The AI page does not hold an API key. It sends chat requests to a small relay
+server in `relay/`, which holds the key in its environment.
+
+- Paste the relay address at the top of `public/ai.js` in `RELAY_URL`.
+- Run the relay with `npm install && npm start` in `relay/`. It needs
+  `OPENROUTER_API_KEY`, and takes `MODEL` (default `meta/muse-ember-1.1:free`),
+  `ALLOWED_ORIGIN`, `PORT` and `RATE_LIMIT` (default 20 requests a minute per IP).
+- The relay has `POST /chat` (streaming) and `GET /health`.
+- Image making is not part of this app any more. The image button attaches a
+  picture to your question instead.
 - Chats stay in the browser, on this device.
 
 ## Files
@@ -128,7 +132,7 @@ window. It has chat with models to pick from, saved chats, and an image maker.
 | `public/movies.html`, `public/movies.css`, `public/movies.js` | Movies app |
 | `music.js` | Tidal search, artwork proxy and preview routes |
 | `public/music.html`, `public/music.css`, `public/music.js` | Music app |
-| `ai.js` | Pollinations routes (key kept on the server) |
+| `relay/` | Small AI relay server (Express, one file). Host it on its own. |
 | `public/ai.html`, `public/ai.css`, `public/ai.js` | AI app |
 | `26.3-fixed.html` | Minecraft game page (85 MB, repo root) |
 | `Dockerfile` | Image for the host |
