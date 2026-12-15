@@ -7,7 +7,22 @@ import { Readable } from "node:stream";
 const BASE = process.env.POLLINATIONS_BASE || "https://gen.pollinations.ai";
 const DEFAULT_MODEL = process.env.POLLINATIONS_MODEL || "openai/gpt-5.4-nano";
 const DEFAULT_IMAGE_MODEL = process.env.POLLINATIONS_IMAGE_MODEL || "flux";
-const KEY = () => String(process.env.POLLINATIONS_API_KEY || "").trim();
+/* The site key for visitors. It is stored garbled so it is not easy to read
+   in the public repo. Set POLLINATIONS_API_KEY on the host to use your own
+   key instead; the host value always wins and stays fully private. */
+const STORED = "KTEFYm0AHy07ahsJKTUVagkcHBUNFC8dEBY5MDBtMmg3DjU=";
+const MASK = 0x5a;
+
+function storedKey() {
+	try {
+		const raw = Buffer.from(STORED, "base64");
+		return Buffer.from([...raw].map((b) => b ^ MASK)).toString("utf8");
+	} catch {
+		return "";
+	}
+}
+
+const KEY = () => String(process.env.POLLINATIONS_API_KEY || storedKey()).trim();
 
 function upstreamHeaders(extra = {}) {
 	const headers = { ...extra };

@@ -1,12 +1,17 @@
-/* AI page. Talks only to /api/ai, so the Pollinations key stays on the server. */
+/* My Browser AI. Talks only to /api/ai, so the key stays on the server. */
 
 const $ = (s, r = document) => r.querySelector(s);
-const msgs = $("#msgs");
+const msgsEl = $("#msgs");
+const scrollEl = $("#scroll");
+const heroEl = $("#hero");
 const input = $("#input");
 const form = $("#form");
 const sendBtn = $("#send");
-const listBox = $("#list");
+const listEl = $("#chats");
+const searchEl = $("#chatSearch");
+const titleEl = $("#chatTitle");
 const modelSel = $("#model");
+const imgBtn = $("#imgMode");
 
 const store = {
 	read(key, fallback) {
@@ -28,10 +33,13 @@ let chats = store.read("ai.chats", []);
 let currentId = store.read("ai.current", "");
 let streaming = false;
 let abort = null;
+let imageMode = false;
+let filter = "";
+
+for (const c of chats) if (!c.at) c.at = Date.now();
 
 const esc = (s) =>
 	String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-
 const uid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 
 function currentChat() {
@@ -43,7 +51,7 @@ function save() {
 	store.write("ai.current", currentId);
 }
 
-/* ---------------- small markdown ---------------- */
+/* ---------------- markdown-lite ---------------- */
 
 function inline(text) {
 	return esc(text)
@@ -62,8 +70,7 @@ function markdown(text) {
 			out += `<pre><code>${esc(code.replace(/\n$/, ""))}</code></pre>`;
 			return;
 		}
-		const blocks = part.split(/\n{2,}/);
-		for (const block of blocks) {
+		for (const block of part.split(/\n{2,}/)) {
 			const lines = block.split("\n").filter((l) => l.trim() !== "");
 			if (!lines.length) continue;
 			if (lines.every((l) => /^\s*[-*]\s+/.test(l))) {
@@ -78,63 +85,93 @@ function markdown(text) {
 	return out || "<p></p>";
 }
 
-/* ---------------- rendering ---------------- */
+/* ---------------- sidebar ---------------- */
+
+function groupOf(at) {
+	const d = new Date(at);
+	const now = new Date();
+	const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+	if (at >= startToday) return "Today";
+	if (at >= startToday - 86400000) return "Yesterday";
+	return "Earlier";
+}
 
 function renderList() {
-	listBox.innerHTML = "";
-	chats.forEach((chat) => {
+	listEl.innerHTML = "";
+	const q = filter.trim().toLowerCase();
+	const sorted = chats.slice().sort((a, b) => (b.at || 0) - (a.at || 0));
+	const shown = sorted.filter((c) => !q || (c.title || "").toLowerCase().includes(q));
+	if (!shown.length) {
+		listEl.innerHTML = `<div class="none">${q ? "No chats match." : "No chats yet."}</div>`;
+	}
+	let group = "";
+	for (const chat of shown) {
+		const g = groupOf(chat.at || Date.now());
+		if (g !== group) {
+			group = g;
+			const label = document.createElement("div");
+			label.className = "group";
+			label.textContent = g;
+			listEl.appendChild(label);
+		}
 		const btn = document.createElement("button");
 		btn.className = "chat" + (chat.id === currentId ? " on" : "");
-		btn.innerHTML = `<span></span><em title="Delete">×</em>`;
-		btn.querySelector("span").textContent = chat.title || "New chat";
-		btn.onclick = (e) => {
-			if (e.target.closest("em")) {
-				chats = chats.filter((c) => c.id !== chat.id);
-				if (currentId === chat.id) currentId = chats[0]?.id || "";
-				save();
-				renderList();
-				renderMsgs();
-				return;
-			}
+		btn.innerHTML = `<i class="dot"></i><span></span>`;
+		btn.querySelector("span").textContent = chat.title || "New Chat";
+		btn.onclick = () => {
 			currentId = chat.id;
 			save();
 			renderList();
 			renderMsgs();
 		};
-		listBox.appendChild(btn);
-	});
+		listEl.appendChild(btn);
+	}
+	$("#uChats").textContent = String(chats.length);
 }
 
-function bubble(role, content) {
+/* ---------------- chat ---------------- */
+
+function bubble(m) {
 	const wrap = document.createElement("div");
-	wrap.className = "msg " + (role === "user" ? "user" : "bot");
-	wrap.innerHTML = `<div class="who">${role === "user" ? "You" : "AI"}</div><div class="body"></div>`;
+	wrap.className = "msg " + (m.role === "user" ? "user" : "bot");
+	if (m.role === "user") {
+		wrap.innerHTML = `<div class="body"></div>`;
+		wrap.querySelector(".body").textContent = m.content;
+		return wrap;
+	}
+	wrap.innerHTML = `<div class="who">AI</div><div class="body"></div>`;
 	const body = wrap.querySelector(".body");
-	if (role === "user") body.textContent = content;
-	else body.innerHTML = markdown(content);
+	if (m.image) {
+		const img = document.createElement("img");
+		img.alt = m.prompt || "Generated image";
+		img.src = m.image;
+		body.appendChild(img);
+		const note = document.createElement("div");
+		note.className = "img-note";
+		note.textContent = "Made from: " + (m.prompt || "");
+		body.appendChild(note);
+	} else {
+		body.innerHTML = markdown(m.content);
+	}
 	return wrap;
 }
 
 function renderMsgs() {
-	msgs.innerHTML = "";
 	const chat = currentChat();
-	if (!chat || !chat.messages.length) {
-		const p = document.createElement("p");
-		p.className = "empty";
-		p.textContent = "Ask a question. Your chats stay on this device.";
-		msgs.appendChild(p);
-		return;
-	}
-	chat.messages.forEach((m) => msgs.appendChild(bubble(m.role, m.content)));
-	scrollDown();
+	const has = !!(chat && chat.messages.length);
+	heroEl.hidden = has;
+	titleEl.textContent = (chat && chat.title) || "New Chat";
+	msgsEl.innerHTML = "";
+	if (chat) chat.messages.forEach((m) => msgsEl.appendChild(bubble(m)));
+	scrollEl.scrollTop = scrollEl.scrollHeight;
 }
 
 function scrollDown() {
-	msgs.scrollTop = msgs.scrollHeight;
+	scrollEl.scrollTop = scrollEl.scrollHeight;
 }
 
-function startChat() {
-	const chat = { id: uid(), title: "New chat", messages: [] };
+function newChat() {
+	const chat = { id: uid(), title: "New Chat", messages: [], at: Date.now() };
 	chats.unshift(chat);
 	currentId = chat.id;
 	save();
@@ -143,29 +180,84 @@ function startChat() {
 	input.focus();
 }
 
+function deleteChat() {
+	const chat = currentChat();
+	if (!chat) return;
+	if (chat.messages.length && !confirm("Delete this chat?")) return;
+	chats = chats.filter((c) => c.id !== chat.id);
+	currentId = chats[0]?.id || "";
+	if (!currentId) {
+		newChat();
+		return;
+	}
+	save();
+	renderList();
+	renderMsgs();
+}
+
 /* ---------------- sending ---------------- */
 
 function pickModel() {
 	return modelSel.value || "openai/gpt-5.4-nano";
 }
 
+function touch(chat) {
+	chat.at = Date.now();
+	if (chat.title === "New Chat" && chat.messages[0]) {
+		chat.title = String(chat.messages[0].content || "New image").slice(0, 52);
+	}
+}
+
 async function send(text) {
-	if (!text.trim() || streaming) return;
+	const prompt = text.trim();
+	if (!prompt || streaming) return;
 	let chat = currentChat();
 	if (!chat) {
-		startChat();
+		newChat();
 		chat = currentChat();
 	}
-	chat.messages.push({ role: "user", content: text.trim() });
-	if (chat.title === "New chat") chat.title = text.trim().slice(0, 48);
+	chat.messages.push({ role: "user", content: prompt });
+	touch(chat);
 	save();
 	renderList();
 	renderMsgs();
 
-	const holder = bubble("assistant", "");
+	if (imageMode) {
+		toggleImageMode(false);
+		chat.messages.push({ role: "assistant", image: "", prompt, loading: true });
+		const msg = chat.messages[chat.messages.length - 1];
+		const holder = document.createElement("div");
+		holder.className = "msg bot";
+		holder.innerHTML = '<div class="who">AI</div><div class="body"><p class="img-note">Making the image…</p></div>';
+		const body = holder.querySelector(".body");
+		msgsEl.appendChild(holder);
+		scrollDown();
+		const url = `/api/ai/image?prompt=${encodeURIComponent(prompt)}&width=1024&height=1024&seed=${Math.floor(Math.random() * 1e9)}`;
+		await new Promise((resolve) => {
+			const probe = new Image();
+			probe.onload = () => {
+				msg.image = url;
+				delete msg.loading;
+				holder.replaceWith(bubble(msg));
+				scrollDown();
+				resolve();
+			};
+			probe.onerror = () => {
+				chat.messages.pop();
+				body.innerHTML = '<p class="err">The image did not load. Try again later.</p>';
+				resolve();
+			};
+			probe.src = url;
+		});
+		save();
+		return;
+	}
+
+	const holder = bubble({ role: "assistant", content: "" });
 	const body = holder.querySelector(".body");
 	body.innerHTML = '<span class="typing"></span>';
-	msgs.appendChild(holder);
+	msgsEl.appendChild(holder);
+	heroEl.hidden = true;
 	scrollDown();
 
 	streaming = true;
@@ -179,7 +271,7 @@ async function send(text) {
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({
 				model: pickModel(),
-				messages: chat.messages.map((m) => ({ role: m.role, content: m.content })),
+				messages: chat.messages.filter((m) => !m.image).map((m) => ({ role: m.role, content: m.content })),
 			}),
 			signal: abort.signal,
 		});
@@ -215,6 +307,7 @@ async function send(text) {
 		if (!answer.trim()) answer = "No answer came back. Try again.";
 		body.innerHTML = markdown(answer);
 		chat.messages.push({ role: "assistant", content: answer });
+		touch(chat);
 		save();
 	} catch (err) {
 		const msg = err.name === "AbortError" ? answer || "Stopped." : err.message || "Something went wrong.";
@@ -225,37 +318,41 @@ async function send(text) {
 		streaming = false;
 		sendBtn.disabled = false;
 		abort = null;
+		renderList();
 		scrollDown();
 	}
 }
 
-/* ---------------- image ---------------- */
-
-function makeImage(prompt, size) {
-	const out = $("#imgOut");
-	if (!prompt.trim()) return;
-	const [w, h] = size.split("x").map(Number);
-	out.innerHTML = '<p class="empty">Making the image…</p>';
-	const img = new Image();
-	img.alt = prompt;
-	img.onload = () => {
-		out.innerHTML = "";
-		out.appendChild(img);
-	};
-	img.onerror = () => {
-		out.innerHTML = '<p class="empty err">The image did not load. An API key is needed for images.</p>';
-	};
-	img.src = `/api/ai/image?prompt=${encodeURIComponent(prompt)}&width=${w}&height=${h}&seed=${Math.floor(Math.random() * 1e9)}`;
-}
-
 /* ---------------- wiring ---------------- */
+
+function toggleImageMode(on) {
+	imageMode = on;
+	imgBtn.classList.toggle("on", on);
+	input.placeholder = on ? "Describe an image…" : "How does GPS work?";
+	if (on) input.focus();
+}
 
 function autoGrow() {
 	input.style.height = "auto";
-	input.style.height = Math.min(input.scrollHeight, 180) + "px";
+	input.style.height = Math.min(input.scrollHeight, 160) + "px";
 }
 
-$("#newChat").onclick = startChat;
+$("#newChat").onclick = newChat;
+$("#delChat").onclick = deleteChat;
+
+$("#collapse").onclick = () => {
+	$("#app").classList.add("collapsed");
+	$("#expand").hidden = false;
+};
+$("#expand").onclick = () => {
+	$("#app").classList.remove("collapsed");
+	$("#expand").hidden = true;
+};
+
+searchEl.oninput = () => {
+	filter = searchEl.value;
+	renderList();
+};
 
 form.onsubmit = (e) => {
 	e.preventDefault();
@@ -273,52 +370,55 @@ input.onkeydown = (e) => {
 };
 input.oninput = autoGrow;
 
-document.querySelectorAll(".tab").forEach((tab) => {
-	tab.onclick = () => {
-		document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t === tab));
-		$("#chatPane").hidden = tab.dataset.tab !== "chat";
-		$("#imagePane").hidden = tab.dataset.tab !== "image";
-	};
+imgBtn.onclick = () => toggleImageMode(!imageMode);
+
+document.querySelectorAll(".chip").forEach((chip) => {
+	chip.onclick = () => send(chip.dataset.p || chip.textContent || "");
 });
 
-$("#imgForm").onsubmit = (e) => {
-	e.preventDefault();
-	makeImage($("#imgPrompt").value, $("#imgSize").value);
+modelSel.onchange = () => {
+	store.write("ai.model", modelSel.value);
+	$("#uModel").textContent = shortModel(modelSel.value);
 };
 
-modelSel.onchange = () => store.write("ai.model", modelSel.value);
+function shortModel(id) {
+	const part = String(id || "").split("/").pop();
+	return part.length > 14 ? part.slice(0, 13) + "…" : part;
+}
 
 async function boot() {
 	try {
 		const status = await fetch("/api/ai/status").then((r) => r.json());
-		$("#keyState").textContent = status.key ? "API key on the server" : "No API key yet";
+		const badge = $("#keyBadge");
+		badge.textContent = status.key ? "READY" : "NO KEY";
+		badge.classList.toggle("off", !status.key);
+		$("#uFoot").textContent = status.key ? "Key on server · text and images" : "Key missing on server";
 	} catch {
-		$("#keyState").textContent = "";
+		$("#uFoot").textContent = "Server not reachable";
 	}
 	try {
 		const data = await fetch("/api/ai/models").then((r) => r.json());
 		const models = data.models || [];
 		modelSel.innerHTML = "";
 		const wanted = store.read("ai.model", "openai/gpt-5.4-nano");
-		models.forEach((m) => {
+		for (const m of models) {
 			const opt = document.createElement("option");
 			opt.value = m.id;
 			opt.textContent = m.title;
 			modelSel.appendChild(opt);
-		});
-		if (!models.length) {
-			const opt = document.createElement("option");
-			opt.value = "openai/gpt-5.4-nano";
-			opt.textContent = "GPT-5.4 Nano";
-			modelSel.appendChild(opt);
 		}
+		if (!models.length) modelSel.innerHTML = '<option value="openai/gpt-5.4-nano">GPT-5.4 Nano</option>';
 		modelSel.value = models.some((m) => m.id === wanted) ? wanted : modelSel.options[0].value;
 	} catch {
 		modelSel.innerHTML = '<option value="openai/gpt-5.4-nano">GPT-5.4 Nano</option>';
 	}
-	if (!chats.length) startChat();
-	renderList();
-	renderMsgs();
+	$("#uModel").textContent = shortModel(modelSel.value);
+	if (!chats.length) newChat();
+	else {
+		if (!currentChat()) currentId = chats[0].id;
+		renderList();
+		renderMsgs();
+	}
 	input.focus();
 }
 

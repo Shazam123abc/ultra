@@ -79,6 +79,16 @@ a{color:inherit;text-decoration:none}
 .addr{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:38px;padding:0 16px;border-radius:19px;background:rgba(0,0,0,.28);border:1px solid var(--line);margin:0}
 .addr:focus-within,.sbox:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(182,242,107,.18)}
 .addr img,.sbox img{width:18px;height:18px;border-radius:4px;flex:none}
+.mini{display:flex;align-items:center;gap:2px;height:38px;padding:0 6px 0 13px;border-radius:19px;background:rgba(0,0,0,.28);border:1px solid var(--line);color:var(--mute);flex:none;max-width:250px;margin-left:2px}
+.mini.playing{border-color:rgba(182,242,107,.35);color:#eaf7f0}
+.mini .mi{width:15px;height:15px;flex:none;color:var(--acc)}
+.mini-t{font-size:12px;color:var(--mute);max-width:108px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 6px 0 7px}
+.mini.playing .mini-t{color:#eaf7f0}
+.mini-b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--mute);flex:none}
+.mini-b:hover{background:rgba(255,255,255,.12);color:#fff}
+.mini-b svg{width:13px;height:13px}
+.mini-b.pv svg{width:16px;height:16px}
+@media(max-width:1080px){.mini-t{display:none}.mini{max-width:none}}
 input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;outline:none}
 input::placeholder{color:var(--mute)}
 .me{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#08261c;display:grid;place-items:center;font-weight:700;font-size:12px;margin:0 4px}
@@ -616,6 +626,13 @@ body:not(.ready) :is(.side,.top,.stage,.hero,.date,.sbox,.wc,.rn,.nv){animation-
         <button class="tbtn" aria-label="Forward"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="tbtn" id="reload" aria-label="Reload"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button>
         <form class="addr" id="addr"><input id="aq" type="text" placeholder="Search DuckDuckGo or enter address" aria-label="Address bar" autocomplete="off"></form>
+        <div class="mini" id="miniPlayer" title="Music">
+          <i class="fa-solid fa-music mi"></i>
+          <span class="mini-t" id="miniTitle">Nothing playing</span>
+          <button class="mini-b" id="miniPrev" aria-label="Previous song" title="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM19 5v14L9.5 12z"/></svg></button>
+          <button class="mini-b pv" id="miniPlay" aria-label="Play or pause" title="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <button class="mini-b" id="miniNext" aria-label="Next song" title="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5v14l9.5-7z"/></svg></button>
+        </div>
         <button class="tbtn" id="bCc" aria-label="Control Center" title="Control Center"><i class="fa-solid fa-sliders"></i></button><button class="tbtn" id="bSet" aria-label="Settings" title="Settings"><i class="fa-solid fa-gear"></i></button><span class="me">M</span>
         <button class="tbtn" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
       </div>
@@ -3238,6 +3255,30 @@ function renderGame(){const list=JSON.parse(ls.get('fern.games','[]')),b=$('wGam
  b.querySelector('b').textContent=g.name;b.querySelector('small').textContent='Played '+ago(g.t);b.querySelector('button').onclick=()=>playGame(g);
  list.slice(1,4).forEach(m=>{const c=h('button',{className:'chip2',textContent:m.name,title:'Play '+m.name});c.onclick=()=>playGame(m);b.querySelector('.grec').appendChild(c)})}
 function playGame(m){openView('games');let n=0;const go=()=>{const w=$('arcade').contentWindow;if(w&&w.__fernPlay)w.__fernPlay(m);else if(n++<40)setTimeout(go,250)};setTimeout(go,250)}
+/* ===== Mini music player in the top bar ===== */
+(function(){
+ const box=$('miniPlayer'),label=$('miniTitle'),play=$('miniPlay');if(!box)return;
+ const ICO_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
+ const ICO_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+ const bridge=()=>{try{const f=$('musicFrame'),w=f&&f.contentWindow;return w&&w.musicBridge?w.musicBridge:null}catch(e){return null}};
+ let last='';
+ function paint(s){
+  const key=(s.has?'1':'0')+(s.playing?'1':'0')+s.title;
+  if(key===last)return;last=key;
+  label.textContent=s.has?(s.title+(s.artist?' · '+s.artist:'')):'Nothing playing';
+  box.title=s.has?s.title+(s.artist?' — '+s.artist:''):'Music';
+  box.classList.toggle('playing',!!s.playing);
+  play.innerHTML=s.playing?ICO_PAUSE:ICO_PLAY;
+  play.title=s.playing?'Pause':'Play';
+ }
+ function refresh(){const b=bridge();if(!b)return;try{paint(b.state())}catch(e){}}
+ addEventListener('message',e=>{if(e.data&&e.data.type==='mb-music')paint(e.data)});
+ $('musicFrame')&&$('musicFrame').addEventListener('load',()=>setTimeout(refresh,400));
+ $('miniPrev').onclick=()=>{const b=bridge();if(b&&b.state().has)b.prev();else openView('music')};
+ $('miniNext').onclick=()=>{const b=bridge();if(b&&b.state().has)b.next();else openView('music')};
+ play.onclick=()=>{const b=bridge();if(b&&b.state().has)b.toggle();else openView('music')};
+ setInterval(refresh,1500);refresh();
+})();
 addEventListener('message',e=>{if(e.source!==$('arcade').contentWindow||!e.data||e.data.fern!=='recent')return;
  let l=JSON.parse(ls.get('fern.games','[]')).filter(x=>x.id!==e.data.meta.id);l.unshift(e.data.meta);ls.set('fern.games',JSON.stringify(l.slice(0,8)));renderGame()});
 function renderMW(){const s=byId(MU.cur),b=$('wMusic');

@@ -107,7 +107,22 @@ function setPlaying(on) {
 	const glyph = on ? "&#10074;&#10074;" : "&#9654;";
 	$("#bPlay").innerHTML = glyph;
 	$("#nowPlay").innerHTML = glyph;
+	tellParent();
 }
+
+/* Bridge for the mini player in the My Browser top bar. */
+function musicState() {
+	const t = current();
+	return { has: !!t, title: t ? t.title : "", artist: t ? t.artist : "", playing: !audio.paused && !!t };
+}
+
+function tellParent() {
+	try {
+		parent.postMessage({ type: "mb-music", ...musicState() }, "*");
+	} catch {}
+}
+
+window.musicBridge = { state: musicState, toggle, next, prev };
 
 function onEnded() {
 	if (state.repeat === "one") {
@@ -180,6 +195,7 @@ function paintTrack(track) {
 	$("#nowDur").textContent = fmt(track.duration);
 	paintLikes();
 	document.querySelectorAll(".row").forEach((row) => row.classList.toggle("playing", row.dataset.id === String(track.id)));
+	tellParent();
 }
 
 function paintLikes() {

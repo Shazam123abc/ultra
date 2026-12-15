@@ -3,49 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI</title>
+<title>My Browser AI</title>
 <link rel="stylesheet" href="/ai.css">
 </head>
 <body>
-<div class="app">
-  <aside class="side">
-    <div class="brand"><span class="dot"></span><b>AI</b></div>
-    <button class="new" id="newChat">+ New chat</button>
-    <div class="list" id="list"></div>
-    <div class="side-foot"><span id="keyState">Checking…</span></div>
+<div class="app" id="app">
+  <aside class="side" id="side">
+    <div class="side-head">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2l2.2 6.2L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.8z" fill="currentColor"/></svg>
+      </span>
+      <b>My Browser <i>AI</i></b>
+      <button class="icon-btn" id="collapse" title="Hide sidebar" aria-label="Hide sidebar">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      </button>
+    </div>
+
+    <button class="new" id="newChat">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span>New chat</span>
+    </button>
+
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="chatSearch" placeholder="Search chats…" autocomplete="off">
+    </label>
+
+    <div class="chats" id="chats"></div>
+
+    <div class="usage">
+      <div class="u-head"><span>Status</span><em id="keyBadge">OFFLINE</em></div>
+      <div class="u-grid">
+        <div><small>Chats</small><b id="uChats">0</b></div>
+        <div><small>Model</small><b id="uModel">—</b></div>
+      </div>
+      <div class="u-foot" id="uFoot">Checking the server…</div>
+    </div>
   </aside>
 
   <main class="main">
     <header class="top">
-      <div class="tabs">
-        <button class="tab on" data-tab="chat">Chat</button>
-        <button class="tab" data-tab="image">Image</button>
-      </div>
+      <button class="icon-btn" id="expand" title="Show sidebar" aria-label="Show sidebar" hidden>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      </button>
+      <div class="title" id="chatTitle">New Chat</div>
       <select id="model" aria-label="Model"></select>
+      <button class="icon-btn" id="delChat" title="Delete chat" aria-label="Delete chat">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+      </button>
     </header>
 
-    <section class="pane" id="chatPane">
-      <div class="msgs" id="msgs"></div>
+    <section class="stage">
+      <div class="scroll" id="scroll">
+        <div class="hero" id="hero">
+          <h1>What can I help<br>you with today?</h1>
+          <div class="chips">
+            <button class="chip" data-p="Explain quantum computing in simple words"><span>&#9881;</span>Explain quantum computing</button>
+            <button class="chip" data-p="Write a Python JSON parser"><span>&#123;&#125;</span>Python JSON parser</button>
+            <button class="chip" data-p="Give me creative startup ideas"><span>&#9733;</span>Creative startup ideas</button>
+            <button class="chip" data-p="Write a dark sci-fi story"><span>&#9788;</span>Dark sci-fi story</button>
+          </div>
+        </div>
+        <div class="msgs" id="msgs"></div>
+      </div>
+
       <form class="composer" id="form">
-        <textarea id="input" rows="1" placeholder="Ask anything…" autocomplete="off"></textarea>
-        <button type="submit" class="send" id="send" aria-label="Send">
-          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12l16-8-6 8 6 8z" fill="currentColor"/></svg>
+        <div class="box">
+          <textarea id="input" rows="1" placeholder="How does GPS work?" autocomplete="off"></textarea>
+          <button type="button" class="tool" id="imgMode" title="Make an image" aria-label="Make an image">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-7 7"/></svg>
+          </button>
+        </div>
+        <button class="send" type="submit" id="send" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         </button>
       </form>
-      <p class="hint">Enter sends · Shift + Enter makes a new line</p>
-    </section>
-
-    <section class="pane" id="imagePane" hidden>
-      <form class="img-form" id="imgForm">
-        <input id="imgPrompt" placeholder="Describe an image…" autocomplete="off">
-        <select id="imgSize" aria-label="Size">
-          <option value="1024x1024">Square</option>
-          <option value="1024x576">Wide</option>
-          <option value="576x1024">Tall</option>
-        </select>
-        <button type="submit" class="send">Make</button>
-      </form>
-      <div class="img-out" id="imgOut"><p class="empty">Your image shows here.</p></div>
+      <p class="note">My Browser AI can make mistakes. Please verify important info.</p>
     </section>
   </main>
 </div>

@@ -105,10 +105,13 @@ window. It has chat with models to pick from, saved chats, and an image maker.
 
 - Text, models and images come from [Pollinations](https://gen.pollinations.ai)
   (the `@pollinations/sdk` API).
-- **The API key stays on the server.** Set `POLLINATIONS_API_KEY` on the host, or
-  put it in the local `.env` file. The page only calls `/api/ai/chat`,
+- **The API key stays on the server.** The page only calls `/api/ai/chat`,
   `/api/ai/models` and `/api/ai/image`, so the key never goes to the browser.
-- Chat works without a key for now. Images need a key.
+- A site key is stored garbled in `ai.js` so visitors can use the app. That is
+  not real encryption: anyone who reads the public repo could recover it. Set
+  `POLLINATIONS_API_KEY` on the host to use your own key instead; the host
+  value wins and stays fully private.
+- Text and images need budget on the Pollinations key.
 - Chats stay in the browser, on this device.
 
 ## Files
