@@ -11,6 +11,7 @@ import { controllerPath } from "@mercuryworkshop/scramjet-controller/path";
 import { registerManga } from "./manga.js";
 import { registerMovies } from "./movies/routes.js";
 import { registerMusic } from "./music.js";
+import { registerAI } from "./ai.js";
 
 // Epoxy ships a single browser bundle; its folder is the folder of the entry file.
 const epoxyPath = dirname(
@@ -46,6 +47,7 @@ registerManga(app);
 // Movies and TV: TMDB details, stream lookup and the playback proxy.
 registerMovies(app);
 registerMusic(app);
+registerAI(app);
 
 // The Minecraft game page is 85 MB and lives at the repo root.
 app.get("/26.3-fixed.html", (req, res) => {

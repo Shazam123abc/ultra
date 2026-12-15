@@ -43,6 +43,7 @@ Set these env vars on the host:
 | `MONGODB_URI` | none | MongoDB connection string for the manga library. Without it the library goes to `data/manga.json`. |
 | `MONGODB_DB` | `mybrowser` | Name of the MongoDB database. |
 | `TMDB_API_KEY` | a built-in key | TMDB key for the Movies app. The built-in key is used when this is empty. |
+| `POLLINATIONS_API_KEY` | none | Key for the AI app, from enter.pollinations.ai/keys. Keep it on the server. |
 
 The health check path is `/healthz`.
 
@@ -97,6 +98,19 @@ shows through.
 - Liked songs, playlists and recently played stay in the browser, on this
   device.
 
+## AI
+
+`/ai.html` is the AI app. The **AI** button under My Browser apps opens it in a
+window. It has chat with models to pick from, saved chats, and an image maker.
+
+- Text, models and images come from [Pollinations](https://gen.pollinations.ai)
+  (the `@pollinations/sdk` API).
+- **The API key stays on the server.** Set `POLLINATIONS_API_KEY` on the host, or
+  put it in the local `.env` file. The page only calls `/api/ai/chat`,
+  `/api/ai/models` and `/api/ai/image`, so the key never goes to the browser.
+- Chat works without a key for now. Images need a key.
+- Chats stay in the browser, on this device.
+
 ## Files
 
 | Path | What it does |
@@ -111,6 +125,8 @@ shows through.
 | `public/movies.html`, `public/movies.css`, `public/movies.js` | Movies app |
 | `music.js` | Tidal search, artwork proxy and preview routes |
 | `public/music.html`, `public/music.css`, `public/music.js` | Music app |
+| `ai.js` | Pollinations routes (key kept on the server) |
+| `public/ai.html`, `public/ai.css`, `public/ai.js` | AI app |
 | `26.3-fixed.html` | Minecraft game page (85 MB, repo root) |
 | `Dockerfile` | Image for the host |
 

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI</title>
+<link rel="stylesheet" href="/ai.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="dot"></span><b>AI</b></div>
+    <button class="new" id="newChat">+ New chat</button>
+    <div class="list" id="list"></div>
+    <div class="side-foot"><span id="keyState">Checking…</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="tabs">
+        <button class="tab on" data-tab="chat">Chat</button>
+        <button class="tab" data-tab="image">Image</button>
+      </div>
+      <select id="model" aria-label="Model"></select>
+    </header>
+
+    <section class="pane" id="chatPane">
+      <div class="msgs" id="msgs"></div>
+      <form class="composer" id="form">
+        <textarea id="input" rows="1" placeholder="Ask anything…" autocomplete="off"></textarea>
+        <button type="submit" class="send" id="send" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12l16-8-6 8 6 8z" fill="currentColor"/></svg>
+        </button>
+      </form>
+      <p class="hint">Enter sends · Shift + Enter makes a new line</p>
+    </section>
+
+    <section class="pane" id="imagePane" hidden>
+      <form class="img-form" id="imgForm">
+        <input id="imgPrompt" placeholder="Describe an image…" autocomplete="off">
+        <select id="imgSize" aria-label="Size">
+          <option value="1024x1024">Square</option>
+          <option value="1024x576">Wide</option>
+          <option value="576x1024">Tall</option>
+        </select>
+        <button type="submit" class="send">Make</button>
+      </form>
+      <div class="img-out" id="imgOut"><p class="empty">Your image shows here.</p></div>
+    </section>
+  </main>
+</div>
+<script src="/ai.js"></script>
+</body>
+</html>

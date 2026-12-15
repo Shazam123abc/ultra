@@ -2846,12 +2846,14 @@ function createWin(app) {
   w.load = async fresh => {
     ph.hidden = false; ph.replaceChildren(h("div", { className: "spin" }), h("span", { textContent: "Loading " + app.name + "…" }));
     try {
+      // An app with a url is a page of this site, loaded in the same sandbox.
+      if (app.url) { frame.removeAttribute("srcdoc"); frame.src = app.url + (fresh ? (app.url.includes("?") ? "&" : "?") + "t=" + Date.now() : ""); return; }
       const html = app.native === "chat" ? CHAT_APP_HTML : await getPage(app.file, fresh);
       frame.srcdoc = html + (app.native === "chat" ? "" : FWD);
     }
     catch { ph.replaceChildren(h("span", { textContent: "Couldn't load " + app.name + "." }), h("button", { className: "ib primary", textContent: "Retry", onclick: () => w.load(true) })); }
   };
-  frame.addEventListener("load", () => { if (frame.srcdoc) ph.hidden = true; });
+  frame.addEventListener("load", () => { if (frame.srcdoc || frame.getAttribute("src")) ph.hidden = true; });
   el.querySelector(".wbody").append(frame);
 
   attachWindowControls(el, w);
@@ -3252,6 +3254,8 @@ function addAppBtn(a,box){const b=h('button',{className:'nv'});b.dataset.app=a.k
 (async()=>{let list=[];try{const r=await fetch(BASE+'pages.json');if(r.ok)list=await r.json()}catch{}
  if(!list.length)list=[{file:'ai.html',name:'AI',icon:'robot'}];
  list.forEach(p=>{const k=slugOf(p),label=String(p.name||'').trim();if(['home','index','games','calculator','notes','terminal','weather'].includes(k)||apps.has(k)||/chat|launcher|weather/i.test(k+' '+label)||/^(calculator|notes|terminal|weather)$/i.test(label))return;const a={key:k,name:label||k,icon:p.icon||k,file:p.file};apps.set(k,a);addAppBtn(a,'fapps')});
+ // AI opens our own page, so the API key stays on this server.
+ const aiApp=apps.get('ai');if(aiApp){aiApp.url='/ai.html';aiApp.file=null;aiApp.name='AI'}
  document.querySelectorAll('#napps [data-app=chat]').forEach((b,i)=>{if(i>0)b.remove()});
  document.querySelectorAll('#fapps [data-app]').forEach(b=>{if(/chat/i.test((b.textContent||'')+' '+(b.title||'')))b.remove()})})();
 
