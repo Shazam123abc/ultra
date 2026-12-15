@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music</title>
+<link rel="stylesheet" href="/music.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail glass">
+    <div class="brand"><span class="mark">&#9835;</span><b>Music</b></div>
+    <nav class="nav">
+      <a class="nv" href="#/" data-nav="home"><i>&#8962;</i><span>Home</span></a>
+      <a class="nv" href="#/search" data-nav="search"><i>&#9906;</i><span>Search</span></a>
+      <a class="nv" href="#/library" data-nav="library"><i>&#9776;</i><span>Your Library</span></a>
+    </nav>
+    <div class="pl-head"><span>Playlists</span><button id="plAdd" title="New playlist" aria-label="New playlist">+</button></div>
+    <div class="pl-list" id="plList"></div>
+  </aside>
+
+  <main class="main glass">
+    <header class="top">
+      <div class="arrows"><button id="back" aria-label="Back">&#8249;</button><button id="fwd" aria-label="Forward">&#8250;</button></div>
+      <label class="search"><span>&#9906;</span><input id="q" type="search" placeholder="What do you want to play?" autocomplete="off"></label>
+      <div class="who"><span class="avatar">&#9835;</span></div>
+    </header>
+    <div class="content" id="content"></div>
+  </main>
+
+  <aside class="now glass" id="nowPanel">
+    <div class="now-cover" id="nowCover"><span>&#9835;</span></div>
+    <div class="now-head"><div><h3 id="nowTitle">Nothing playing</h3><p id="nowArtist">Pick a song to start</p></div><button class="like" id="nowLike" aria-label="Save song">&#9825;</button></div>
+    <div class="now-seek"><input id="nowSeek" type="range" min="0" max="1000" value="0" aria-label="Seek"><div class="times"><span id="nowCur">0:00</span><span id="nowDur">0:00</span></div></div>
+    <div class="now-ctl">
+      <button id="nowShuf" aria-label="Shuffle">&#8646;</button>
+      <button id="nowPrev" aria-label="Previous">&#9198;</button>
+      <button class="big" id="nowPlay" aria-label="Play">&#9654;</button>
+      <button id="nowNext" aria-label="Next">&#9197;</button>
+      <button id="nowRep" aria-label="Repeat">&#8635;</button>
+    </div>
+    <div class="now-foot"><span id="nowSource">30-second preview</span><span id="nowQueueCount"></span></div>
+  </aside>
+</div>
+
+<footer class="bar glass">
+  <div class="bar-left">
+    <div class="bar-cover" id="barCover"><span>&#9835;</span></div>
+    <div class="bar-meta"><b id="barTitle">Nothing playing</b><small id="barArtist">Pick a song</small></div>
+    <button class="like" id="barLike" aria-label="Save song">&#9825;</button>
+  </div>
+  <div class="bar-mid">
+    <div class="bar-ctl">
+      <button id="bShuf" aria-label="Shuffle">&#8646;</button>
+      <button id="bPrev" aria-label="Previous">&#9198;</button>
+      <button class="big" id="bPlay" aria-label="Play">&#9654;</button>
+      <button id="bNext" aria-label="Next">&#9197;</button>
+      <button id="bRep" aria-label="Repeat">&#8635;</button>
+    </div>
+    <div class="bar-seek"><span id="bCur">0:00</span><input id="bSeek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="bDur">0:00</span></div>
+  </div>
+  <div class="bar-right">
+    <button id="bQueue" aria-label="Queue" title="Queue">&#9776;</button>
+    <span class="vol-ico">&#128266;</span>
+    <input id="bVol" type="range" min="0" max="100" value="80" aria-label="Volume">
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+<audio id="audio" preload="none"></audio>
+<script src="/music.js"></script>
+</body>
+</html>

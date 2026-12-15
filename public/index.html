@@ -579,9 +579,10 @@ body:not(.ready) :is(.side,.top,.stage,.hero,.date,.sbox,.wc,.rn,.nv){animation-
 .mc-back{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border:1px solid rgba(255,255,255,.16);border-radius:7px;background:rgba(255,255,255,.06);color:#eef4fb;font:inherit;font-size:11.5px;cursor:pointer}
 .mc-back:hover{background:rgba(62,224,106,.22);border-color:rgba(62,224,106,.5)}
 .mc-frame{flex:1;width:100%;border:0;background:#000}
-.manga,.movies{position:absolute;inset:0}
+.manga,.movies,.music{position:absolute;inset:0}
 #mangaFrame{display:block;width:100%;height:100%;border:0;background:#141414}
 #moviesFrame{display:block;width:100%;height:100%;border:0;background:#0b0c0d}
+#musicFrame{display:block;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
 </style>
 </head>
 <body>
@@ -634,7 +635,7 @@ body:not(.ready) :is(.side,.top,.stage,.hero,.date,.sbox,.wc,.rn,.nv){animation-
         <div class="rn glass" id="rn"></div>
       </main>
       
-      <section id="music" class="mu view-off">
+      <section id="music-old" class="mu view-off">
         <aside class="mu-side">
           <h2><i class="fa-solid fa-music"></i> Library</h2>
           <button class="mu-nv on" data-mv="songs"><i class="fa-solid fa-compact-disc"></i><span>Songs</span><em id="cSongs">0</em></button>
@@ -684,6 +685,7 @@ body:not(.ready) :is(.side,.top,.stage,.hero,.date,.sbox,.wc,.rn,.nv){animation-
       <section class="games view-off" id="games"><iframe id="arcade" title="Sift Arcade" allow="autoplay; fullscreen; pointer-lock; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe></section>
       <section class="manga view-off" id="manga"><iframe id="mangaFrame" title="Manga" src="/manga.html" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section>
       <section class="movies view-off" id="movies"><iframe id="moviesFrame" title="Movies" src="/movies.html" allow="autoplay; fullscreen; clipboard-read; clipboard-write"></iframe></section>
+      <section class="music view-off" id="music"><iframe id="musicFrame" title="Music" src="/music.html" allow="autoplay; fullscreen; clipboard-read; clipboard-write"></iframe></section>
     </div>
   </div>
 </div>

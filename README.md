@@ -80,6 +80,21 @@ top list, search, a title page with seasons and episodes, and a player.
   server's settings. Keep no private keys on this host if that is a worry.
 - "My list" and "Continue watching" stay in the browser, on this device.
 
+## Music
+
+`/music.html` is the music app. My Browser shows it when you pick **Music** in
+the sidebar. It has a home page with mixes, search, album and artist pages, a
+saved list, and a player bar. The panels are glass, so the site background
+shows through.
+
+- Search, albums, artists and cover art come from Tidal, with the client keys
+  from [x8rr/music](https://github.com/x8rr/music). No key is needed.
+- Audio is a **30-second preview** from Deezer. The original repo plays full
+  songs with `yt-dlp`, which this host does not have. YouTube embeds did not
+  play here, so they are not used.
+- Liked songs, playlists and recently played stay in the browser, on this
+  device.
+
 ## Files
 
 | Path | What it does |
@@ -92,6 +107,8 @@ top list, search, a title page with seasons and episodes, and a player.
 | `public/manga.html`, `public/manga.css`, `public/manga.js` | Manga site |
 | `movies/` | TMDB routes, stream scrapers and the playback proxy |
 | `public/movies.html`, `public/movies.css`, `public/movies.js` | Movies app |
+| `music.js` | Tidal search, artwork proxy and preview routes |
+| `public/music.html`, `public/music.css`, `public/music.js` | Music app |
 | `26.3-fixed.html` | Minecraft game page (85 MB, repo root) |
 | `Dockerfile` | Image for the host |
 
