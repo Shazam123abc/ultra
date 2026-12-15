@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#01040b"/>
+      <stop offset=".42" stop-color="#041126"/>
+      <stop offset=".74" stop-color="#0a2650"/>
+      <stop offset="1" stop-color="#05142a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".32" cy=".18" r=".66">
+      <stop offset="0" stop-color="#a8e4ff" stop-opacity=".45"/>
+      <stop offset=".35" stop-color="#38bdf8" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".65" stop-color="#d6f1ff"/>
+      <stop offset="1" stop-color="#9cdcff"/>
+    </radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".42" r=".78">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".72"/>
+    </radialGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a2a52"/>
+      <stop offset="1" stop-color="#020913"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8f7ff"/>
+      <stop offset="1" stop-color="#8fd4ff" stop-opacity=".35"/>
+    </linearGradient>
+    <filter id="b30" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="b6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <g fill="#dff4ff">
+    <circle cx="150" cy="130" r="1.6" opacity=".65"/><circle cx="360" cy="80" r="1.2" opacity=".5"/>
+    <circle cx="520" cy="170" r="1.4" opacity=".5"/><circle cx="760" cy="110" r="1.6" opacity=".55"/>
+    <circle cx="920" cy="190" r="1.2" opacity=".45"/><circle cx="1100" cy="80" r="1.5" opacity=".55"/>
+    <circle cx="1280" cy="170" r="1.2" opacity=".45"/><circle cx="1450" cy="90" r="1.6" opacity=".55"/>
+    <circle cx="1640" cy="150" r="1.2" opacity=".45"/><circle cx="1800" cy="220" r="1.4" opacity=".45"/>
+    <circle cx="240" cy="290" r="1.2" opacity=".35"/><circle cx="980" cy="300" r="1.3" opacity=".4"/>
+    <circle cx="1360" cy="290" r="1.2" opacity=".35"/>
+  </g>
+
+  <circle cx="600" cy="235" r="150" fill="#bfe8ff" opacity=".3" filter="url(#b30)"/>
+  <circle cx="600" cy="235" r="58" fill="url(#moon)"/>
+  <circle cx="624" cy="220" r="48" fill="#08203f" opacity=".16"/>
+
+  <g opacity=".14" fill="none" stroke="#b6e6ff" stroke-linecap="round" filter="url(#b6)">
+    <path d="M-80 430 C 300 300 560 430 860 320 C 1140 220 1400 360 1700 250 C 1840 200 1940 220 2040 180" stroke-width="46">
+      <animate attributeName="opacity" values=".5;1;.5" dur="10s" repeatCount="indefinite"/>
+    </path>
+    <path d="M-80 560 C 320 440 620 560 940 440 C 1220 336 1480 480 1760 370 C 1880 326 1960 330 2040 300" stroke-width="26"/>
+  </g>
+
+  <path d="M0 790 L 150 610 L 260 700 L 430 490 L 600 690 L 740 570 L 900 730 L 1080 520 L 1250 690 L 1420 560 L 1600 710 L 1760 590 L 1920 680 L1920 880 L0 880 Z" fill="#0b2a4f"/>
+  <g fill="#17456f" opacity=".55">
+    <polygon points="430,490 600,690 470,700 400,600"/>
+    <polygon points="1080,520 1250,690 1110,700 1040,610"/>
+    <polygon points="150,610 260,700 170,710"/>
+    <polygon points="1760,590 1920,680 1800,700 1720,640"/>
+  </g>
+  <g fill="url(#ice)" opacity=".85">
+    <polygon points="430,490 470,546 448,536 432,560 410,534"/>
+    <polygon points="1080,520 1122,576 1100,564 1082,590 1062,562"/>
+    <polygon points="600,235 600,235 600,235"/>
+    <polygon points="150,610 180,652 166,644 152,668 136,650"/>
+    <polygon points="1760,590 1796,636 1778,626 1762,650 1744,630"/>
+    <polygon points="740,570 768,608 752,600 742,620 724,600"/>
+    <polygon points="1420,560 1452,602 1434,592 1422,614 1404,594"/>
+  </g>
+
+  <path d="M0 880 L 190 720 L 360 850 L 540 700 L 740 860 L 900 760 L 1060 870 L 1240 740 L 1420 860 L 1620 730 L 1800 850 L 1920 780 L1920 900 L0 900 Z" fill="#061a33"/>
+
+  <rect y="880" width="1920" height="200" fill="url(#lake)"/>
+  <ellipse cx="600" cy="905" rx="360" ry="20" fill="#bfe8ff" opacity=".16" filter="url(#b6)"/>
+  <g fill="none" stroke="#cdefff" opacity=".2" stroke-linecap="round">
+    <path d="M0 920 H 1920" stroke-width="1.2"/>
+    <path d="M120 952 C 420 946 760 958 1080 950 C 1340 944 1620 954 1820 948" stroke-width="1.4"/>
+    <path d="M60 992 C 380 986 700 996 1040 990 C 1360 984 1660 994 1880 988" stroke-width="1"/>
+    <path d="M220 1032 C 520 1026 860 1036 1180 1030 C 1420 1026 1680 1034 1860 1030" stroke-width="1"/>
+    <path d="M300 932 l 60 -14 M 500 932 l 34 12 M 820 940 l 52 -12 M 1180 936 l 46 10 M 1500 942 l 54 -12 M 1700 936 l 40 12" stroke-width="1.2"/>
+  </g>
+  <g fill="#dff4ff">
+    <circle cx="260" cy="420" r="3" opacity=".8"><animateTransform attributeName="transform" type="translate" values="0 0;-30 120;-70 260" dur="16s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="16s" repeatCount="indefinite"/></circle>
+    <circle cx="860" cy="360" r="2.4" opacity=".7"><animateTransform attributeName="transform" type="translate" values="0 0;26 140;20 300" dur="18s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0" dur="18s" repeatCount="indefinite"/></circle>
+    <circle cx="1300" cy="300" r="2.8" opacity=".75"><animateTransform attributeName="transform" type="translate" values="0 0;-24 130;-60 290" dur="15s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="15s" repeatCount="indefinite"/></circle>
+    <circle cx="1680" cy="380" r="2.4" opacity=".7"><animateTransform attributeName="transform" type="translate" values="0 0;20 150;10 310" dur="19s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0" dur="19s" repeatCount="indefinite"/></circle>
+    <circle cx="1080" cy="200" r="2" opacity=".6"/>
+    <circle cx="420" cy="250" r="2" opacity=".55"/>
+  </g>
+
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

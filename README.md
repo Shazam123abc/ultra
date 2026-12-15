@@ -140,6 +140,28 @@ Blue and Black & White. The AI and Playground pages use the same accent colors.
 The **Anime** button opens `https://www.aniraku.tech/` in an app view through
 the `/go` proxy.
 
+## Wallpapers
+
+The **Wallpapers** app has one custom wallpaper for each theme:
+
+| Theme | Wallpaper |
+| --- | --- |
+| Forest | Fern Grove |
+| Black & Red | Ember |
+| Black & Pink | Sakura |
+| Black & Violet | Violet Haze |
+| Black & Gold | Golden Hour |
+| Black & Blue | Glacier |
+| Black & White | Noir |
+
+With **Follow theme** on (default), the background switches to the wallpaper of
+the theme you pick in Settings. Turn it off to keep one wallpaper for all
+themes. The **Default scene** card goes back to the animated forest scene
+(Forest theme) or the plain theme background. A background set in Settings >
+Appearance > Background is not changed when you switch theme; pick a
+wallpaper card to replace it. The wallpaper files are SVGs in
+`public/wallpapers/`.
+
 ## Files
 
 | Path | What it does |
@@ -157,6 +179,8 @@ the `/go` proxy.
 | `relay/` | Small AI relay (Express, one file). Runs inside `server.js` at `/api/ai`, or on its own. |
 | `public/ai.html`, `public/ai.css`, `public/ai.js` | AI app (clear glass page, forest shows through) |
 | `public/playground.html`, `public/playground.css`, `public/playground.js` | HTML playground: edit HTML, CSS and JS, live preview. Replaces the old Code app. |
+| `public/wallpapers.html`, `public/wallpapers.css`, `public/wallpapers.js` | Wallpapers app: one wallpaper for each theme |
+| `public/wallpapers/*.svg` | Theme wallpapers (forest, red, pink, violet, gold, ice, mono) |
 | `26.3-fixed.html` | Minecraft game page (85 MB, repo root) |
 | `Dockerfile` | Image for the host |
 

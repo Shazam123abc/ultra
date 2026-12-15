@@ -774,7 +774,7 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
           <p class="st-intro">Customize how My Browser looks on your device.</p>
           <article class="st-card"><div class="st-card-head"><div><h3>Theme</h3><p>Change the whole look: background, glow, glass and accent color.</p></div></div><div class="themes" id="stThemes"></div></article>
           <article class="st-card"><div class="st-card-head"><div><h3>Accent color</h3><p>Choose the color used for highlights and controls.</p></div></div><div class="sw" id="stSw"></div></article>
-          <article class="st-card"><div class="st-card-head"><div><h3>Background</h3><p>Use an image or GIF as your browser background.</p></div></div><input id="stBg" type="text" placeholder="Paste an image or GIF link (https://...)" aria-label="Background image or GIF link"><div class="st-actions"><button class="ib primary" id="stBgSet">Apply background</button><button class="ib" id="stBgUp">Upload image</button><button class="ib" id="stBgRst">Reset background</button></div><input type="file" id="stBgFile" accept="image/*" hidden></article>
+          <article class="st-card"><div class="st-card-head"><div><h3>Background</h3><p>Use an image or GIF as your browser background, or pick a themed wallpaper in the Wallpapers app.</p></div></div><input id="stBg" type="text" placeholder="Paste an image or GIF link (https://...)" aria-label="Background image or GIF link"><div class="st-actions"><button class="ib primary" id="stBgSet">Apply background</button><button class="ib" id="stBgUp">Upload image</button><button class="ib" id="stBgRst">Reset background</button></div><input type="file" id="stBgFile" accept="image/*" hidden></article>
           <article class="st-card"><div class="st-card-head"><div><h3>Tab appearance</h3><p>Change the browser tab title and icon.</p></div></div><label class="st-field">Tab title<input id="stTitle" type="text" placeholder="My Browser"></label><label class="st-field">Favicon URL<input id="stIcon" type="text" placeholder="https://example.com/favicon.ico"></label><div class="st-actions"><button class="ib primary" id="stCl">Apply tab appearance</button><button class="ib" id="stClRst">Restore default</button></div></article>
         </section>
         <section class="st-panel" data-st-panel="startup" hidden>
@@ -3358,7 +3358,7 @@ activate('home');
 
 /* ===== My Browser apps in the sidebar ===== */
 function addAppBtn(a,box){const b=h('button',{className:'nv'});b.dataset.app=a.key;b.title=a.name;b.innerHTML='<span class="fi">'+ico(a.icon)+'</span><span class="lab"></span>';b.querySelector('.lab').textContent=a.name;b.onclick=()=>openApp(a.key);$(box).appendChild(b)}
-[{key:'chat',name:'Chat',icon:'chat',native:'chat'},{key:'minecraft',name:'Minecraft',icon:'cube',native:'minecraft'}].forEach(a=>{apps.set(a.key,a);addAppBtn(a,'napps')});
+[{key:'wallpapers',name:'Wallpapers',icon:'image',url:'/wallpapers.html?v=1',clear:true},{key:'chat',name:'Chat',icon:'chat',native:'chat'},{key:'minecraft',name:'Minecraft',icon:'cube',native:'minecraft'}].forEach(a=>{apps.set(a.key,a);addAppBtn(a,'napps')});
 (async()=>{let list=[];try{const r=await fetch(BASE+'pages.json');if(r.ok)list=await r.json()}catch{}
  if(!list.length)list=[{file:'ai.html',name:'AI',icon:'robot'}];
  list.forEach(p=>{const k=slugOf(p),label=String(p.name||'').trim();if(['home','index','games','calculator','notes','terminal','weather'].includes(k)||apps.has(k)||/chat|launcher|weather/i.test(k+' '+label)||/^(calculator|notes|terminal|weather)$/i.test(label)||k==='code'||k==='codeediter'||/^code$/i.test(label)||/codeedit/i.test(p.file||''))return;const a={key:k,name:label||k,icon:p.icon||k,file:p.file};apps.set(k,a);addAppBtn(a,'fapps')});
@@ -3425,10 +3425,13 @@ const THEMES=[
  {id:'ice',name:'Black & Blue',a:'#6ad1ff',b:'#3b82f6'},
  {id:'mono',name:'Black & White',a:'#f4f4f5',b:'#a1a1aa'}
 ];
+/* Wallpapers: one custom background for each theme (files in /wallpapers). */
+const WALLPAPERS=['forest','red','pink','violet','gold','ice','mono'];
+function themeWp(id){return id&&id!=='forest'&&WALLPAPERS.includes(id)?id:''}
 function syncFrameTheme(){
  const root=document.documentElement,id=root.getAttribute('data-theme')||'',s=root.style;
  document.querySelectorAll('iframe').forEach(f=>{
-  const src=f.getAttribute('src')||'';if(!/\/ai\.html|\/playground\.html/.test(src))return;
+  const src=f.getAttribute('src')||'';if(!/\/ai\.html|\/playground\.html|\/wallpapers\.html/.test(src))return;
   try{const d=f.contentDocument;if(!d||!d.documentElement)return;const de=d.documentElement;
    if(id){de.setAttribute('data-theme',id);['--acc','--acc2','--acc-rgb','--acc2-rgb'].forEach(p=>de.style.setProperty(p,s.getPropertyValue(p)))}
    else{de.removeAttribute('data-theme');['--acc','--acc2','--acc-rgb','--acc2-rgb'].forEach(p=>de.style.removeProperty(p))}
@@ -3441,18 +3444,25 @@ function setTheme(t,silent){
  if(t.id==='forest')root.removeAttribute('data-theme');else root.setAttribute('data-theme',t.id);
  ls.set('fern.theme',t.id);
  setAcc([t.name,t.a,t.b]);
+ if(!silent&&ls.get('fern.wpauto','1')!=='0'&&ls.get('fern.wp')!=='custom')applyWallpaper(themeWp(t.id));
  document.querySelectorAll('#stThemes .thb').forEach(b=>b.classList.toggle('on',b.dataset.theme===t.id));
  if(!silent)notify('Theme: '+t.name);
 }
 THEMES.forEach(t=>{const b=h('button',{className:'thb',type:'button'});b.dataset.theme=t.id;const i=h('i');i.style.background='linear-gradient(135deg,'+(t.id==='forest'?'#0c2b27':'#0b0b0d')+' 45%,'+t.a+' 46%,'+t.b+')';b.append(i,document.createTextNode(t.name));b.onclick=()=>setTheme(t);$('stThemes').appendChild(b)});
 {const s=THEMES.find(t=>t.id===ls.get('fern.theme'));if(s)setTheme(s,true)}
 function syncArcadeBg(){try{$('arcade').contentDocument.documentElement.style.setProperty('--custom-bg',getComputedStyle(document.documentElement).getPropertyValue('--custom-bg'))}catch{}}
-function setBg(u){document.documentElement.style.setProperty('--custom-bg',u?'url("'+u.replace(/"/g,'%22')+'")':'none');if(u)ls.set('fern.bg',u);else ls.del('fern.bg');syncArcadeBg()}
-{const b=ls.get('fern.bg');if(b)setBg(b)}
+function setBg(u,wp){document.documentElement.style.setProperty('--custom-bg',u?'url("'+u.replace(/"/g,'%22')+'")':'none');if(u){ls.set('fern.bg',u);ls.set('fern.wp',wp||'custom')}else{ls.del('fern.bg');ls.del('fern.wp')}syncArcadeBg();refreshWallpaperApp()}
+function applyWallpaper(id){const ok=id&&WALLPAPERS.includes(id)?id:'';setBg(ok?'/wallpapers/'+ok+'.svg':'',ok);return true}
+function setWpAuto(on){ls.set('fern.wpauto',on?'1':'0');if(on){const th=document.documentElement.getAttribute('data-theme')||'forest';applyWallpaper(themeWp(th))}refreshWallpaperApp()}
+function refreshWallpaperApp(){try{const w=wins.get('wallpapers'),cw=w&&w.frame&&w.frame.contentWindow;if(cw&&typeof cw.__wpRefresh==='function')cw.__wpRefresh()}catch(e){}}
+window.fernWpState=()=>({wp:ls.get('fern.wp','')||'',auto:ls.get('fern.wpauto','1')!=='0',theme:document.documentElement.getAttribute('data-theme')||'forest'});
+window.fernApplyWallpaper=id=>{applyWallpaper(id);return window.fernWpState()};
+window.fernSetWpAuto=on=>{setWpAuto(on);return window.fernWpState()};
+{const b=ls.get('fern.bg');if(b)setBg(b,ls.get('fern.wp')||'custom')}
 $('stBgSet').onclick=()=>{const u=$('stBg').value.trim();if(u){setBg(u);notify('Background updated')}};
 $('stBgUp').onclick=()=>$('stBgFile').click();
 $('stBgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{setBg(r.result);notify('Background updated')};r.readAsDataURL(f)};
-$('stBgRst').onclick=()=>{setBg('');notify('Default forest restored')};
+$('stBgRst').onclick=()=>{setBg('');notify('Default background restored')};
 function setTab(t,i){if(t)document.title=t;if(i)$('fav').href=i}
 {setTab(ls.get('sh0zy.title'),ls.get('sh0zy.icon'))}
 $('stCl').onclick=()=>{const t=$('stTitle').value.trim(),i=$('stIcon').value.trim();ls.set('sh0zy.title',t);ls.set('sh0zy.icon',i);setTab(t,i);notify('Tab cloak applied')};
@@ -3464,7 +3474,7 @@ $('stCache').onclick=()=>{cache.clear();notify('App cache cleared')};
 const stEngEl=$('stEngine');
 function setEngUI(){if(stEngEl){try{stEngEl.value=localStorage.getItem('fern.engine')||'ddg'}catch(e){stEngEl.value='ddg'}}}
 if(stEngEl)stEngEl.onchange=e=>{try{localStorage.setItem('fern.engine',e.target.value)}catch(x){};notify('Search engine saved')};
-$('stReset').onclick=()=>{if(confirm('Reset My Browser settings?')){['fern.acc','fern.theme','fern.bg','fern.engine','sh0zy.title','sh0zy.icon','sh0zy.autoab','sh0zy.autoblob'].forEach(k=>ls.del(k));location.reload()}};
+$('stReset').onclick=()=>{if(confirm('Reset My Browser settings?')){['fern.acc','fern.theme','fern.bg','fern.wp','fern.wpauto','fern.engine','sh0zy.title','sh0zy.icon','sh0zy.autoab','sh0zy.autoblob'].forEach(k=>ls.del(k));location.reload()}};
 
 /* ===== Home: date + release notes ===== */
 const UP=[{date:'2026-12-12',tag:'My Browser',title:'My Browser',text:'Forest glass UI, DuckDuckGo search, an app sidebar, windows for Paint, Music and Clock, plus Spotlight, Control Center and Settings.'}].concat(UPDATES);

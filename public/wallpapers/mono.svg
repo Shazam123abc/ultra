@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050505"/>
+      <stop offset=".42" stop-color="#0f0f10"/>
+      <stop offset=".74" stop-color="#1d1d1f"/>
+      <stop offset="1" stop-color="#070707"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".7" cy=".28" r=".62">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset=".4" stop-color="#ffffff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon" cx=".42" cy=".38" r=".7">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".7" stop-color="#ececee"/>
+      <stop offset="1" stop-color="#c9c9cd"/>
+    </radialGradient>
+    <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3d"/>
+      <stop offset="1" stop-color="#111113"/>
+    </linearGradient>
+    <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232326"/>
+      <stop offset="1" stop-color="#0a0a0b"/>
+    </linearGradient>
+    <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121214"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".42" r=".78">
+      <stop offset=".48" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".78"/>
+    </radialGradient>
+    <radialGradient id="dust" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".7" fill="#fff" opacity=".05"/>
+      <circle cx="4" cy="4" r=".6" fill="#fff" opacity=".035"/>
+    </pattern>
+    <filter id="b34" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="34"/></filter>
+    <filter id="b8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#ffffff" opacity=".16">
+    <circle cx="1350" cy="320" r="196" stroke-width="1"/>
+    <circle cx="1350" cy="320" r="280" stroke-width="1" stroke-opacity=".6"/>
+    <circle cx="1350" cy="320" r="392" stroke-width="1" stroke-opacity=".38"/>
+    <circle cx="1350" cy="320" r="530" stroke-width="1" stroke-opacity=".22"/>
+  </g>
+
+  <g opacity=".06" fill="#ffffff">
+    <polygon points="1350,320 1100,0 1180,0"/>
+    <polygon points="1350,320 1440,0 1510,0"/>
+    <polygon points="1350,320 1700,0 1760,0"/>
+    <polygon points="850,0 910,0 1350,320"/>
+  </g>
+
+  <circle cx="1350" cy="320" r="190" fill="#ffffff" opacity=".14" filter="url(#b34)"/>
+  <circle cx="1350" cy="320" r="118" fill="url(#moon)"/>
+  <circle cx="1388" cy="296" r="104" fill="#0f0f10" opacity=".12"/>
+
+  <g fill="#e9e9ec">
+    <circle cx="160" cy="140" r="1.5" opacity=".55"/><circle cx="420" cy="90" r="1.2" opacity=".45"/>
+    <circle cx="640" cy="190" r="1.5" opacity=".5"/><circle cx="880" cy="110" r="1.2" opacity=".4"/>
+    <circle cx="1060" cy="210" r="1.3" opacity=".45"/><circle cx="1720" cy="130" r="1.4" opacity=".45"/>
+    <circle cx="250" cy="320" r="1.1" opacity=".3"/><circle cx="760" cy="300" r="1.2" opacity=".35"/>
+  </g>
+
+  <path d="M0 720 C 240 630 430 680 640 610 C 860 536 1030 650 1230 600 C 1450 546 1650 620 1920 560 L1920 1080 L0 1080 Z" fill="url(#h1)" opacity=".82"/>
+  <path d="M0 720 C 240 630 430 680 640 610 C 860 536 1030 650 1230 600 C 1450 546 1650 620 1920 560" fill="none" stroke="#f2f2f5" stroke-width="2.5" opacity=".32"/>
+  <ellipse cx="500" cy="760" rx="620" ry="56" fill="#ffffff" opacity=".08" filter="url(#b34)"/>
+
+  <path d="M0 810 C 280 730 520 800 770 740 C 1010 684 1210 770 1470 730 C 1680 698 1820 740 1920 716 L1920 1080 L0 1080 Z" fill="url(#h2)"/>
+  <path d="M0 810 C 280 730 520 800 770 740 C 1010 684 1210 770 1470 730 C 1680 698 1820 740 1920 716" fill="none" stroke="#f2f2f5" stroke-width="2" opacity=".2"/>
+  <ellipse cx="1400" cy="820" rx="660" ry="62" fill="#ffffff" opacity=".07" filter="url(#b34)"/>
+
+  <path d="M0 905 C 280 860 560 905 860 880 C 1140 856 1440 905 1920 862 L1920 1080 L0 1080 Z" fill="url(#h3)"/>
+  <g fill="none" stroke="#ffffff" opacity=".18" stroke-linecap="round">
+    <path d="M0 966 C 340 946 680 970 1040 954 C 1380 940 1660 962 1900 948" stroke-width="1.2"/>
+    <path d="M80 1008 C 420 990 760 1014 1120 998 C 1440 984 1700 1000 1880 992" stroke-width="1"/>
+    <path d="M240 1046 C 560 1030 880 1052 1220 1038 C 1480 1028 1720 1040 1860 1034" stroke-width="1"/>
+  </g>
+
+  <g>
+    <circle cx="420" cy="560" r="6" fill="url(#dust)" opacity=".8"><animate attributeName="opacity" values=".25;.95;.25" dur="5s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;14 -44;26 -92" dur="12s" repeatCount="indefinite"/></circle>
+    <circle cx="880" cy="440" r="4.5" fill="url(#dust)" opacity=".7"><animate attributeName="opacity" values=".85;.2;.85" dur="4.4s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;-12 -36;-4 -80" dur="14s" repeatCount="indefinite"/></circle>
+    <circle cx="1160" cy="560" r="5" fill="url(#dust)" opacity=".7"><animate attributeName="opacity" values=".2;.9;.2" dur="5.8s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;16 -38;30 -86" dur="11s" repeatCount="indefinite"/></circle>
+    <circle cx="1660" cy="500" r="5" fill="url(#dust)" opacity=".75"><animate attributeName="opacity" values=".9;.25;.9" dur="4.8s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;-14 -34;-6 -76" dur="13s" repeatCount="indefinite"/></circle>
+    <circle cx="680" cy="640" r="4" fill="url(#dust)" opacity=".65"/>
+    <circle cx="1420" cy="640" r="4" fill="url(#dust)" opacity=".6"/>
+  </g>
+
+  <rect width="1920" height="1080" fill="url(#grain)"/>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>
