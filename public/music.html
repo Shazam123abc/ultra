@@ -4,40 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Music</title>
-<link rel="stylesheet" href="/music.css?v=2">
+<link rel="stylesheet" href="/music.css?v=3">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm12 12V6l-8.5 6z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4zM14.83 13.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04z"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></symbol>
+<symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+<symbol id="i-fwd" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></symbol>
+</defs></svg>
 <div class="app">
   <aside class="rail glass">
-    <div class="brand"><span class="mark">&#9835;</span><b>Music</b></div>
+    <div class="brand"><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg></span><b>Music</b></div>
     <nav class="nav">
-      <a class="nv" href="#/" data-nav="home"><i>&#8962;</i><span>Home</span></a>
-      <a class="nv" href="#/search" data-nav="search"><i>&#9906;</i><span>Search</span></a>
-      <a class="nv" href="#/library" data-nav="library"><i>&#9776;</i><span>Your Library</span></a>
+      <a class="nv" href="#/" data-nav="home"><i><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></i><span>Home</span></a>
+      <a class="nv" href="#/search" data-nav="search"><i><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></i><span>Search</span></a>
+      <a class="nv" href="#/library" data-nav="library"><i><svg class="ic" aria-hidden="true"><use href="#i-library"/></svg></i><span>Your Library</span></a>
     </nav>
-    <div class="pl-head"><span>Playlists</span><button id="plAdd" title="New playlist" aria-label="New playlist">+</button></div>
+    <div class="pl-head"><span>Playlists</span><button id="plAdd" title="New playlist" aria-label="New playlist"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
     <div class="pl-list" id="plList"></div>
   </aside>
 
   <main class="main glass">
     <header class="top">
-      <div class="arrows"><button id="back" aria-label="Back">&#8249;</button><button id="fwd" aria-label="Forward">&#8250;</button></div>
-      <label class="search"><span>&#9906;</span><input id="q" type="search" placeholder="What do you want to play?" autocomplete="off"></label>
-      <div class="who"><span class="avatar">&#9835;</span></div>
+      <div class="arrows"><button id="back" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><button id="fwd" aria-label="Forward"><svg class="ic" aria-hidden="true"><use href="#i-fwd"/></svg></button></div>
+      <label class="search"><span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><input id="q" type="search" placeholder="What do you want to play?" autocomplete="off"></label>
+      <div class="who"><span class="avatar"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg></span></div>
     </header>
     <div class="content" id="content"></div>
   </main>
 
   <aside class="now glass" id="nowPanel">
-    <div class="now-cover" id="nowCover"><span>&#9835;</span></div>
-    <div class="now-head"><div><h3 id="nowTitle">Nothing playing</h3><p id="nowArtist">Pick a song to start</p></div><button class="like" id="nowLike" aria-label="Save song">&#9825;</button></div>
+    <div class="now-cover" id="nowCover"><span><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg></span></div>
+    <div class="now-head"><div><h3 id="nowTitle">Nothing playing</h3><p id="nowArtist">Pick a song to start</p></div><button class="like" id="nowLike" aria-label="Save song"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
     <div class="now-seek"><input id="nowSeek" type="range" min="0" max="1000" value="0" aria-label="Seek"><div class="times"><span id="nowCur">0:00</span><span id="nowDur">0:00</span></div></div>
     <div class="now-ctl">
-      <button id="nowShuf" aria-label="Shuffle">&#8646;</button>
-      <button id="nowPrev" aria-label="Previous">&#9198;</button>
-      <button class="big" id="nowPlay" aria-label="Play">&#9654;</button>
-      <button id="nowNext" aria-label="Next">&#9197;</button>
-      <button id="nowRep" aria-label="Repeat">&#8635;</button>
+      <button id="nowShuf" aria-label="Shuffle"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+      <button id="nowPrev" aria-label="Previous"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button class="big" id="nowPlay" aria-label="Play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button id="nowNext" aria-label="Next"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button id="nowRep" aria-label="Repeat"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></button>
     </div>
     <div class="now-foot"><span id="nowSource">30-second preview</span><span id="nowQueueCount"></span></div>
   </aside>
@@ -45,29 +63,29 @@
 
 <footer class="bar glass">
   <div class="bar-left">
-    <div class="bar-cover" id="barCover"><span>&#9835;</span></div>
+    <div class="bar-cover" id="barCover"><span><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg></span></div>
     <div class="bar-meta"><b id="barTitle">Nothing playing</b><small id="barArtist">Pick a song</small></div>
-    <button class="like" id="barLike" aria-label="Save song">&#9825;</button>
+    <button class="like" id="barLike" aria-label="Save song"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></button>
   </div>
   <div class="bar-mid">
     <div class="bar-ctl">
-      <button id="bShuf" aria-label="Shuffle">&#8646;</button>
-      <button id="bPrev" aria-label="Previous">&#9198;</button>
-      <button class="big" id="bPlay" aria-label="Play">&#9654;</button>
-      <button id="bNext" aria-label="Next">&#9197;</button>
-      <button id="bRep" aria-label="Repeat">&#8635;</button>
+      <button id="bShuf" aria-label="Shuffle"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+      <button id="bPrev" aria-label="Previous"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button class="big" id="bPlay" aria-label="Play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button id="bNext" aria-label="Next"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button id="bRep" aria-label="Repeat"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></button>
     </div>
     <div class="bar-seek"><span id="bCur">0:00</span><input id="bSeek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="bDur">0:00</span></div>
   </div>
   <div class="bar-right">
-    <button id="bQueue" aria-label="Queue" title="Queue">&#9776;</button>
-    <span class="vol-ico">&#128266;</span>
+    <button id="bQueue" aria-label="Queue" title="Queue"><svg class="ic" aria-hidden="true"><use href="#i-queue"/></svg></button>
+    <span class="vol-ico"><svg class="ic" aria-hidden="true"><use href="#i-volume"/></svg></span>
     <input id="bVol" type="range" min="0" max="100" value="80" aria-label="Volume">
   </div>
 </footer>
 
 <div class="toast" id="toast" hidden></div>
 <audio id="audio" preload="none"></audio>
-<script src="/music.js?v=2"></script>
+<script src="/music.js?v=3"></script>
 </body>
 </html>

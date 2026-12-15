@@ -1,6 +1,7 @@
 /* Music app: Tidal search and metadata from /api/music, audio from YouTube. */
 
 const $ = (s, r = document) => r.querySelector(s);
+const icon = (name) => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const content = $("#content");
 const qInput = $("#q");
 
@@ -104,7 +105,7 @@ audio.addEventListener("play", () => setPlaying(true));
 
 function setPlaying(on) {
 	state.playing = on;
-	const glyph = on ? "&#10074;&#10074;" : "&#9654;";
+	const glyph = icon(on ? "pause" : "play");
 	$("#bPlay").innerHTML = glyph;
 	$("#nowPlay").innerHTML = glyph;
 	tellParent();
@@ -186,7 +187,7 @@ function paintTrack(track) {
 	for (const [id, tag] of [["#barCover", "div"], ["#nowCover", "div"]]) {
 		const el = $(id);
 		if (!el) continue;
-		el.innerHTML = cover ? `<img src="${esc(cover)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">` : "&#9835;";
+		el.innerHTML = cover ? `<img src="${esc(cover)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">` : icon("note");
 	}
 	$("#barTitle").textContent = track.title;
 	$("#barArtist").textContent = track.artist;
@@ -205,7 +206,7 @@ function paintLikes() {
 		const el = $(id);
 		if (!el) continue;
 		el.classList.toggle("on", !!on);
-		el.innerHTML = on ? "&#9829;" : "&#9825;";
+		el.innerHTML = icon("heart");
 	}
 }
 
@@ -222,7 +223,7 @@ function toggleLike(track) {
 	document.querySelectorAll(".row .lk").forEach((b) => {
 		const on = isLiked(b.dataset.id);
 		b.classList.toggle("on", on);
-		b.innerHTML = on ? "&#9829;" : "&#9825;";
+		b.innerHTML = icon("heart");
 	});
 	if (location.hash.startsWith("#/library")) render();
 }
@@ -244,7 +245,7 @@ function trackRow(track, i, list) {
 		<div class="t"><b>${esc(track.title)}</b><small>${esc(track.artist)}</small></div>
 		<span class="al">${esc(track.album || "")}</span>
 		<span class="d">${fmt(track.duration)}</span>
-		<button class="lk${isLiked(track.id) ? " on" : ""}" data-id="${esc(track.id)}" aria-label="Save song">${isLiked(track.id) ? "&#9829;" : "&#9825;"}</button>`;
+		<button class="lk${isLiked(track.id) ? " on" : ""}" data-id="${esc(track.id)}" aria-label="Save song">${icon("heart")}</button>`;
 	row.onclick = (e) => {
 		if (e.target.closest(".lk")) {
 			toggleLike(track);
@@ -432,7 +433,7 @@ async function renderAlbum(id) {
 				<img src="${esc(art(a.cover))}" alt="">
 				<div><div class="kind">Album</div><h1>${esc(a.title)}</h1>
 				<p>${esc(a.artist || "")}${a.year ? " · " + esc(a.year) : ""} · ${data.tracks.length} songs</p>
-				<div class="acts"><button class="btn" id="playAll">&#9654; Play</button></div></div>
+				<div class="acts"><button class="btn" id="playAll">${icon("play")} Play</button></div></div>
 			</div>`;
 		content.appendChild(rows(data.tracks));
 		$("#playAll").onclick = () => playList(data.tracks, 0);
@@ -450,7 +451,7 @@ async function renderArtist(id) {
 				<img src="${esc(art(data.artist.cover))}" alt="" style="border-radius:50%">
 				<div><div class="kind">Artist</div><h1>${esc(data.artist.name)}</h1>
 				<p>${data.tracks.length} popular songs</p>
-				<div class="acts"><button class="btn" id="playAll">&#9654; Play</button></div></div>
+				<div class="acts"><button class="btn" id="playAll">${icon("play")} Play</button></div></div>
 			</div>`;
 		if (data.tracks.length) content.appendChild(rows(data.tracks));
 		if (data.albums.length) {
@@ -472,7 +473,7 @@ async function renderMix(id) {
 				<img src="${esc(art(mix.tracks[0]?.cover || ""))}" alt="">
 				<div><div class="kind">Mix</div><h1>${esc(mix.name)}</h1>
 				<p>${esc(mix.desc || "")} · ${mix.tracks.length} songs</p>
-				<div class="acts"><button class="btn" id="playAll">&#9654; Play</button></div></div>
+				<div class="acts"><button class="btn" id="playAll">${icon("play")} Play</button></div></div>
 			</div>`;
 		content.appendChild(rows(mix.tracks));
 		$("#playAll").onclick = () => playList(mix.tracks, 0);
@@ -492,7 +493,7 @@ function renderPlaylist(id) {
 			<img src="${esc(art(p.tracks[0]?.cover || ""))}" alt="">
 			<div><div class="kind">Playlist</div><h1>${esc(p.name)}</h1>
 			<p>${p.tracks.length} songs</p>
-			<div class="acts"><button class="btn" id="playAll">&#9654; Play</button><button class="btn ghost" id="del">Delete</button></div></div>
+			<div class="acts"><button class="btn" id="playAll">${icon("play")} Play</button><button class="btn ghost" id="del">Delete</button></div></div>
 		</div>`;
 	if (p.tracks.length) content.appendChild(rows(p.tracks));
 	else content.insertAdjacentHTML("beforeend", `<p class="empty">This playlist is empty.</p>`);
@@ -512,7 +513,7 @@ function paintRail() {
 	list.innerHTML = "";
 	const liked = document.createElement("button");
 	liked.className = "pl liked";
-	liked.innerHTML = `<span class="art">&#9829;</span><span class="txt"><b>Liked Songs</b><small>Playlist · ${state.liked.length} songs</small></span>`;
+	liked.innerHTML = `<span class="art">${icon("heart")}</span><span class="txt"><b>Liked Songs</b><small>Playlist · ${state.liked.length} songs</small></span>`;
 	liked.onclick = () => (location.hash = "#/library");
 	list.appendChild(liked);
 
@@ -528,7 +529,7 @@ function paintRail() {
 	state.playlists.forEach((p) => {
 		const b = document.createElement("button");
 		b.className = "pl";
-		b.innerHTML = `<span class="art">&#9835;</span><span class="txt"><b>${esc(p.name)}</b><small>Playlist · ${p.tracks.length} songs</small></span>`;
+		b.innerHTML = `<span class="art">${icon("note")}</span><span class="txt"><b>${esc(p.name)}</b><small>Playlist · ${p.tracks.length} songs</small></span>`;
 		b.onclick = () => (location.hash = "#/playlist/" + p.id);
 		list.appendChild(b);
 	});
