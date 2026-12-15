@@ -45,6 +45,8 @@ let streaming = false;
 let abort = null;
 let attachment = null;
 let filter = "";
+let screenStream = null;
+let screenVideo = null;
 
 for (const c of chats) if (!c.at) c.at = Date.now();
 
@@ -154,7 +156,7 @@ function bubble(m) {
 		if (m.image) {
 			const tag = document.createElement("div");
 			tag.className = "img-note";
-			tag.textContent = "Image attached";
+			tag.textContent = m.screen ? "Screen picture sent" : "Image attached";
 			wrap.querySelector(".body").appendChild(tag);
 		}
 		return wrap;
@@ -226,6 +228,78 @@ function clearAttachment() {
 	attachment = null;
 	imgBtn.classList.remove("on");
 	input.placeholder = "How does GPS work?";
+}
+
+/* ---------------- screen sharing ---------------- */
+
+const screenBox = $("#screenBox");
+const screenBtn = $("#screenShare");
+const screenToggle = $("#screenToggle");
+const screenText = $("#screenText");
+
+function paintScreen(on) {
+	screenToggle.textContent = on ? "Stop sharing" : "Share screen";
+	screenToggle.classList.toggle("stop", on);
+	screenText.innerHTML = on
+		? '<span class="sb-dot"></span>Sharing your screen. Each question sends a picture.'
+		: "Ask a question and I will look at a picture of your screen.";
+	screenBtn.classList.toggle("on", on);
+}
+
+async function startShare() {
+	if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+		note("This browser cannot share the screen.");
+		return;
+	}
+	try {
+		const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 4 }, audio: false });
+		screenStream = stream;
+		if (!screenVideo) {
+			screenVideo = document.createElement("video");
+			screenVideo.muted = true;
+			screenVideo.playsInline = true;
+			screenVideo.style.cssText = "position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none";
+			document.body.appendChild(screenVideo);
+		}
+		screenVideo.srcObject = stream;
+		screenVideo.play().catch(() => {});
+		const track = stream.getVideoTracks()[0];
+		if (track) track.addEventListener("ended", stopShare);
+		paintScreen(true);
+	} catch (err) {
+		if (err && err.name === "NotAllowedError") return; // the user closed the picker
+		note("Could not start screen sharing.");
+	}
+}
+
+function stopShare() {
+	if (screenStream) {
+		try {
+			screenStream.getTracks().forEach((t) => t.stop());
+		} catch {}
+	}
+	screenStream = null;
+	if (screenVideo) screenVideo.srcObject = null;
+	paintScreen(false);
+}
+
+function grabScreen() {
+	if (!screenStream || !screenVideo || !screenVideo.videoWidth) return null;
+	const maxW = 1280;
+	const scale = Math.min(1, maxW / screenVideo.videoWidth);
+	const w = Math.max(1, Math.round(screenVideo.videoWidth * scale));
+	const h = Math.max(1, Math.round(screenVideo.videoHeight * scale));
+	const canvas = document.createElement("canvas");
+	canvas.width = w;
+	canvas.height = h;
+	const ctx = canvas.getContext("2d");
+	if (!ctx) return null;
+	ctx.drawImage(screenVideo, 0, 0, w, h);
+	try {
+		return canvas.toDataURL("image/jpeg", 0.82);
+	} catch {
+		return null;
+	}
 }
 
 function note(text) {
@@ -319,9 +393,10 @@ function touch(chat) {
 }
 
 async function send(text) {
-	const prompt = text.trim();
+	let prompt = text.trim();
 	if (streaming) return;
-	if (!prompt && !attachment) return;
+	const shot = screenStream ? grabScreen() : null;
+	if (!prompt && !attachment && !shot) return;
 	if (!relayReady()) {
 		note("AI is not set up yet. Add your relay address in ai.js.");
 		return;
@@ -333,7 +408,14 @@ async function send(text) {
 	}
 
 	const sent = { role: "user", content: prompt };
-	if (attachment) sent.image = attachment.dataUrl;
+	if (attachment) {
+		sent.image = attachment.dataUrl;
+		if (!prompt) sent.content = "Describe this image.";
+	} else if (shot) {
+		sent.image = shot;
+		sent.screen = true;
+		if (!prompt) sent.content = "What is on my screen?";
+	}
 	chat.messages.push(sent);
 	clearAttachment();
 	touch(chat);
@@ -466,6 +548,23 @@ imgBtn.onclick = () => {
 	picker.onchange = () => picker.files && picker.files[0] && attachFile(picker.files[0]);
 	picker.click();
 };
+
+screenBtn.onclick = (e) => {
+	e.stopPropagation();
+	screenBox.hidden = !screenBox.hidden;
+};
+$("#screenClose").onclick = () => {
+	screenBox.hidden = true;
+};
+screenToggle.onclick = () => {
+	if (screenStream) stopShare();
+	else startShare();
+};
+document.addEventListener("click", (e) => {
+	if (!screenBox.hidden && !screenBox.contains(e.target) && e.target !== screenBtn && !screenBtn.contains(e.target)) {
+		screenBox.hidden = true;
+	}
+});
 
 document.querySelectorAll(".chip").forEach((chip) => {
 	chip.onclick = () => send(chip.dataset.p || chip.textContent || "");

@@ -2857,7 +2857,7 @@ function createWin(app) {
   Object.assign(el.style, { width: W + "px", height: H + "px", left: left + "px", top: top + "px" });
   const frame = h("iframe", { title: app.name });
   frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-fullscreen");
-  frame.setAttribute("allow", "fullscreen; autoplay; pointer-lock; gamepad; clipboard-write");
+  frame.setAttribute("allow", "fullscreen; autoplay; pointer-lock; gamepad; clipboard-write; display-capture");
   const ph = el.querySelector(".ph"), w = { app, el, frame, min: false };
 
   w.load = async fresh => {
@@ -3296,7 +3296,7 @@ function addAppBtn(a,box){const b=h('button',{className:'nv'});b.dataset.app=a.k
  if(!list.length)list=[{file:'ai.html',name:'AI',icon:'robot'}];
  list.forEach(p=>{const k=slugOf(p),label=String(p.name||'').trim();if(['home','index','games','calculator','notes','terminal','weather'].includes(k)||apps.has(k)||/chat|launcher|weather/i.test(k+' '+label)||/^(calculator|notes|terminal|weather)$/i.test(label))return;const a={key:k,name:label||k,icon:p.icon||k,file:p.file};apps.set(k,a);addAppBtn(a,'fapps')});
  // AI opens our own page, so the API key stays on this server.
- const aiApp=apps.get('ai');if(aiApp){aiApp.url='/ai.html?v=3';aiApp.file=null;aiApp.name='AI'}
+ const aiApp=apps.get('ai');if(aiApp){aiApp.url='/ai.html?v=4';aiApp.file=null;aiApp.name='AI'}
  document.querySelectorAll('#napps [data-app=chat]').forEach((b,i)=>{if(i>0)b.remove()});
  document.querySelectorAll('#fapps [data-app]').forEach(b=>{if(/chat/i.test((b.textContent||'')+' '+(b.title||'')))b.remove()})})();
 
