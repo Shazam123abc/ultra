@@ -30,6 +30,10 @@ workers need HTTPS on any other host.
 The live site runs on Enzonic Deploy. A push to `main` builds it again. The
 `Dockerfile` here uses `node:22-alpine` and listens on `8080`.
 
+For a local run you can also put the values in a `.env` file next to
+`server.js`. That file is in `.gitignore`, so it never goes to GitHub. A real
+environment variable always wins over the file.
+
 Set these env vars on the host:
 
 | Name | Default | Use |

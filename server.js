@@ -1,3 +1,4 @@
+import "./env.js";
 import { createServer } from "node:http";
 import { hostname } from "node:os";
 import { fileURLToPath } from "node:url";
