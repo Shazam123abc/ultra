@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soundboard</title>
+<style>
+:root{--txt:#f1f8f3;--mut:rgba(235,248,240,.68);--dim:rgba(235,248,240,.42);--line:rgba(255,255,255,.13);--glass:linear-gradient(160deg,rgba(16,32,26,.64),rgba(7,16,13,.52));--acc:#b6f26b;--acc2:#3fd0b4;--acc-rgb:182,242,107;--acc2-rgb:63,208,180;--grad:linear-gradient(135deg,var(--acc),var(--acc2));--custom-bg:none}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;padding:10px;display:flex;background:transparent;color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;overflow:hidden;-webkit-font-smoothing:antialiased}
+html.solo body{background:radial-gradient(45% 40% at 78% 6%,rgba(var(--acc-rgb),.10),transparent 70%),radial-gradient(40% 45% at 8% 60%,rgba(var(--acc2-rgb),.09),transparent 70%),linear-gradient(165deg,#06150f,#0a2118 55%,#071a13)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:10px}::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28)}::-webkit-scrollbar-track{background:transparent}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.07)}
+.app{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px;flex:none;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--grad);color:#052012;flex:none;box-shadow:0 6px 16px -6px rgba(var(--acc-rgb),.6)}
+.brand b{display:block;font-size:14px;font-weight:700;line-height:1.15;white-space:nowrap}
+.brand small{display:block;color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.vol{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--mut);font-size:11px;font-weight:600}
+.vol input{width:86px;accent-color:var(--acc);cursor:pointer}
+.stop{padding:7px 12px;border-radius:999px;border:1px solid rgba(var(--acc-rgb),.45);background:rgba(var(--acc-rgb),.12);color:var(--txt);font-size:12px;font-weight:600;white-space:nowrap}
+.stop:hover{background:rgba(var(--acc-rgb),.22)}
+.grid{flex:1;min-height:0;overflow-y:auto;align-content:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:2px 4px 6px 2px}
+.snd{display:flex;align-items:center;gap:10px;min-width:0;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(16,32,26,.58),rgba(7,16,13,.46));text-align:left;transition:transform .14s ease,border-color .14s ease,background .14s ease,box-shadow .14s ease}
+.snd:hover{transform:translateY(-2px);border-color:rgba(var(--acc-rgb),.5);background:linear-gradient(160deg,rgba(22,42,34,.68),rgba(10,22,18,.54))}
+.snd:active{transform:scale(.97)}
+.snd .em{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:rgba(var(--acc-rgb),.12);font-size:18px;line-height:1}
+.snd .nm{min-width:0;display:block}
+.snd .nm b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snd .nm small{display:block;font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.snd.on{border-color:var(--acc);box-shadow:0 0 0 2px rgba(var(--acc-rgb),.26),0 14px 30px -18px rgba(0,0,0,.7);background:linear-gradient(160deg,rgba(var(--acc-rgb),.16),rgba(var(--acc2-rgb),.06))}
+.snd.on .em{background:var(--grad);color:#052012}
+.hint{margin:0;padding:0 4px;color:var(--dim);font-size:11px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.brand small{display:none}.vol span{display:none}.vol input{width:64px}}
+html[data-theme]{--grad:linear-gradient(135deg,var(--acc,#b6f26b),var(--acc2,#3fd0b4));--glass:linear-gradient(160deg,rgba(12,14,16,.64),rgba(6,7,8,.52));--line:rgba(255,255,255,.13)}
+html[data-theme] .snd{background:linear-gradient(160deg,rgba(20,20,24,.58),rgba(8,8,10,.46))}
+html[data-theme] .snd:hover{background:linear-gradient(160deg,rgba(28,28,34,.68),rgba(12,12,15,.54))}
+html[data-theme] .snd.on{background:linear-gradient(160deg,rgba(var(--acc-rgb),.16),rgba(var(--acc2-rgb),.06))}
+html[data-theme] .logo{color:#0b0b0e}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar glass">
+    <div class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
+      <div><b>Soundboard</b><small>Funny sounds, one tap</small></div>
+    </div>
+    <div class="tools">
+      <label class="vol" title="Volume"><span>Vol</span><input id="vol" type="range" min="0" max="100" value="85" aria-label="Volume"></label>
+      <button type="button" class="stop" id="stop">Stop</button>
+    </div>
+  </header>
+  <main class="grid" id="grid" aria-label="Sounds"></main>
+  <p class="hint" id="hint">Tap a sound to play it. Tap it again to stop.</p>
+</div>
+<script>
+(function(){
+  var SOUNDS=[
+    ['ack','Ack!','😩'],['bone_crack','Bone Crack','🦴'],['bruh','Bruh','😐'],['chicken_tree','Chicken Tree','🐔'],
+    ['dexter','Dexter','🔪'],['dial_up','Dial Up','📞'],['end','End','💀'],['fah','Fah','🎺'],
+    ['fivehundred_cigarettes','500 Cigarettes','🚬'],['fnaf','FNAF','🐻'],['galaxy_meme','Galaxy Meme','🌌'],['gay_echo','Echo','🏳️‍🌈'],
+    ['get_out','Get Out','🚪'],['gopgopgop','Gop Gop Gop','🏃'],['john_cena','John Cena','🎤'],['kim_jong_goon','Goon','😂'],
+    ['lego_breaking','Lego Breaking','🧱'],['max_verstrappen','Max Verstappen','🏎️'],['my_mom_is_kinda_homeless','My Mom Is Kinda Homeless','🏠'],
+    ['oh_my_god','Oh My God','😱'],['prowler','Prowler','🕷️'],['rip_my_granny','Rip My Granny','⚰️'],['rizz','Rizz','😏'],
+    ['six_seven','Six Seven','6️⃣7️⃣'],['vine_boom','Vine Boom','💥'],['wait_what_the_hail','Wait What the Hail','😳'],
+    ['wobbly_wiggly','Wobbly Wiggly','🪩'],['yo_phone_linging','Yo Phone Linging','📱']
+  ];
+  var grid=document.getElementById('grid'),hint=document.getElementById('hint'),vol=document.getElementById('vol'),stop=document.getElementById('stop');
+  var audio=null,cur=null;
+  function setOn(btn){document.querySelectorAll('.snd.on').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on')}
+  function stopAll(){if(audio){try{audio.pause();audio.currentTime=0}catch(e){}}audio=null;cur=null;setOn(null);hint.textContent='Tap a sound to play it. Tap it again to stop.'}
+  function play(id,label,btn){
+    if(cur===id&&audio){stopAll();return}
+    if(audio){try{audio.pause();audio.currentTime=0}catch(e){}}
+    audio=new Audio('/sounds/'+id+'.mp3');
+    audio.volume=Number(vol.value)/100;
+    cur=id;setOn(btn);hint.textContent='Now playing: '+label;
+    audio.onended=function(){if(cur===id){cur=null;audio=null;setOn(null);hint.textContent='Tap a sound to play it. Tap it again to stop.'}};
+    audio.onerror=function(){if(cur===id){cur=null;audio=null;setOn(null);hint.textContent='Could not play '+label+'.'}};
+    var p=audio.play();if(p&&p.catch)p.catch(function(){if(cur===id){cur=null;audio=null;setOn(null);hint.textContent='Tap again to play '+label+'.'}});
+  }
+  SOUNDS.forEach(function(s){
+    var b=document.createElement('button');b.type='button';b.className='snd';b.dataset.id=s[0];
+    b.innerHTML='<span class="em">'+s[2]+'</span><span class="nm"><b></b><small>'+s[0].replace(/_/g,' ')+'</small></span>';
+    b.querySelector('b').textContent=s[1];
+    b.addEventListener('click',function(){play(s[0],s[1],b)});
+    grid.appendChild(b);
+  });
+  vol.addEventListener('input',function(){if(audio)audio.volume=Number(vol.value)/100});
+  stop.addEventListener('click',stopAll);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')stopAll()});
+  /* On its own, use the saved theme and accent color too. */
+  if(window.parent===window){
+    document.documentElement.classList.add('solo');
+    try{
+      var th=localStorage.getItem('fern.theme');if(th&&th!=='forest')document.documentElement.setAttribute('data-theme',th);
+      var ACCS={Red:['#ff5b5b','#f43f5e'],Ocean:['#6ad1ff','#3b82f6'],Violet:['#c4a8ff','#8b5cf6'],Rose:['#ff9ac1','#f43f5e'],Amber:['#ffd166','#f59e0b'],'My Browser':['#b6f26b','#3fd0b4']};
+      var a=ACCS[localStorage.getItem('fern.acc')||'']||null;
+      if(a){var st=document.documentElement.style;st.setProperty('--acc',a[0]);st.setProperty('--acc2',a[1]);st.setProperty('--acc-rgb',rgb(a[0]));st.setProperty('--acc2-rgb',rgb(a[1]))}
+    }catch(e){}
+  }
+  function rgb(h){var m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return '182,242,107';var n=parseInt(m[1],16);return ((n>>16)&255)+','+((n>>8)&255)+','+(n&255)}
+})();
+</script>
+</body>
+</html>

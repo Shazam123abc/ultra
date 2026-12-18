@@ -164,7 +164,10 @@ and the AI writes it. The widget is added as a card on the home page. Use the
 Settings > Appearance has a **Theme** card. It changes the whole look: the
 background, glow, mist, glass and accent color. The themes are Forest
 (default), Black & Red, Black & Pink, Black & Violet, Black & Gold, Black &
-Blue and Black & White. The AI and Playground pages use the same accent colors.
+Blue and Black & White. The AI, Playground, Wallpapers and Soundboard pages,
+the Chat app, the Games app and the Minecraft launcher use the same theme and
+accent colors. The games player bar shows the launcher name (for example
+**Automatic**, **GN-Math** or **CKV**) instead of a blank button.
 
 Settings > Appearance also has these cards:
 
@@ -209,6 +212,15 @@ Appearance > Background is not changed when you switch theme; pick a
 wallpaper card to replace it. The wallpaper files are SVGs in
 `public/wallpapers/`.
 
+## Soundboard
+
+The **Soundboard** app opens from the sidebar (My Browser apps). It has 28
+funny sounds from the MIT-licensed
+[memeboard-fdroid](https://github.com/THEbluefirestudios/memeboard-fdroid)
+repo by Aarav Raut. Tap a sound to play it, tap it again to stop it. There is a
+volume slider and a **Stop** button. The sound files are in `public/sounds/`
+with the license in `public/sounds/LICENSE`.
+
 ## History and bookmarks
 
 The **three-dot menu** at the top right of the top bar has **New private tab**, **History**, **Bookmarks**, **Wallpapers** and **Settings**.
@@ -246,6 +258,8 @@ Open Settings from the three-dot menu at the top right. The panels are **You and
 | `public/playground.html`, `public/playground.css`, `public/playground.js` | HTML playground: edit HTML, CSS and JS, live preview. Replaces the old Code app. |
 | `public/wallpapers.html`, `public/wallpapers.css`, `public/wallpapers.js` | Wallpapers app: one wallpaper for each theme |
 | `public/wallpapers/*.svg` | Theme wallpapers (forest, red, pink, violet, gold, ice, mono) |
+| `public/soundboard.html` | Soundboard app page |
+| `public/sounds/*.mp3`, `public/sounds/LICENSE` | Soundboard sounds (MIT, memeboard-fdroid) and license |
 | `26.3-fixed.html` | Minecraft game page (85 MB, repo root) |
 | `Dockerfile` | Image for the host |
 
