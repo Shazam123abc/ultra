@@ -172,6 +172,14 @@ Appearance > Background is not changed when you switch theme; pick a
 wallpaper card to replace it. The wallpaper files are SVGs in
 `public/wallpapers/`.
 
+## History and bookmarks
+
+The **History** and **Bookmarks** buttons in the sidebar open two pages for web pages you open through the proxy.
+
+- **History** lists the pages you open, newest first. It shows the page title, the address and the time. You can search it, remove one page, or clear all.
+- **Bookmarks**: when a web page is open, click the star beside the address bar to save it. Click the star again to remove it.
+- Both pages are saved in the browser on this device (`fern.history` and `fern.bookmarks` in localStorage). History keeps the last 300 pages.
+
 ## Files
 
 | Path | What it does |

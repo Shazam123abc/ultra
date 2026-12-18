@@ -620,6 +620,34 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
 .thb.on{border-color:var(--acc);box-shadow:0 0 0 2px rgba(var(--acc-rgb),.25)}
 .thb i{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
 </style>
+<style id="fern-history">
+/* History and bookmarks views */
+.hl{position:absolute;inset:0;overflow:auto;padding:22px clamp(16px,3vw,34px) 30px;background:rgba(6,20,16,.6);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);color:var(--ink);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.hl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.hl-head h2{margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em}
+.hl-head p{margin:4px 0 0;color:var(--mute);font-size:12.5px}
+.hl-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hl-search{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:19px;background:rgba(0,0,0,.28);border:1px solid var(--line);min-width:200px;margin:0}
+.hl-search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.18)}
+.hl-search i{font-size:12px;color:var(--mute)}
+.hl-search input{font-size:13px}
+.hl-list{display:flex;flex-direction:column;gap:6px}
+.hl-row{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.hl-row:hover{background:var(--glass2);border-color:var(--line)}
+.hl-ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,rgba(var(--acc-rgb),.35),rgba(var(--acc2-rgb),.32));color:var(--ink);font-weight:700;font-size:15px;text-transform:uppercase}
+.hl-main{flex:1;min-width:0;text-align:left;cursor:pointer;display:block;padding:0}
+.hl-main b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-main small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-main:hover b{color:var(--acc)}
+.hl-time{font-size:11.5px;color:var(--mute);white-space:nowrap;flex:none}
+.hl-x{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--mute);flex:none}
+.hl-x:hover{background:rgba(255,255,255,.12);color:var(--ink)}
+.hl-empty{padding:46px 16px;text-align:center;color:var(--mute);font-size:13px;border:1px dashed var(--line);border-radius:16px}
+.hl-empty i{display:block;font-size:24px;margin-bottom:10px;color:var(--acc)}
+#bBm{opacity:.6}
+#bBm.on{opacity:1;color:var(--acc)}
+@media(max-width:760px){.hl-time{display:none}.hl{padding:16px 12px 24px}.hl-search{min-width:0;flex:1}}
+</style>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><div class="bl"><svg viewBox="0 0 64 64"><use href="#fern"/></svg><b><span class="g">My</span> <span class="w">Browser</span></b><div class="bb"><i></i></div></div></div>
@@ -636,6 +664,8 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
   <aside class="side glass" id="side">
     <div class="brand"><svg viewBox="0 0 64 64"><use href="#fern"/></svg><b><span class="g">My</span> <span class="w">Browser</span></b></div>
     <button class="nv on" data-view="home"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span class="lab">Home</span></button>
+    <button class="nv" data-view="history"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span class="lab">History</span></button>
+    <button class="nv" data-view="bookmarks"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span class="lab">Bookmarks</span></button>
     <button class="nv" data-view="games"><svg class="i" viewBox="0 0 24 24"><path d="M6 9h12a3 3 0 0 1 3 3.2l-.6 4a2.5 2.5 0 0 1-4.3 1.3L14 15.5h-4l-2.1 2a2.5 2.5 0 0 1-4.3-1.3l-.6-4A3 3 0 0 1 6 9z"/><path d="M8 11.5v3M6.5 13h3"/></svg><span class="lab">Games</span></button>
     <button class="nv" data-view="music"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="lab">Music</span></button>
     <button class="nv" data-view="manga"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5A2.5 2.5 0 0 0 20 18.5z"/></svg><span class="lab">Manga</span></button>
@@ -653,6 +683,7 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
         <button class="tbtn" aria-label="Forward"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="tbtn" id="reload" aria-label="Reload"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button>
         <form class="addr" id="addr"><input id="aq" type="text" placeholder="Search DuckDuckGo or enter address" aria-label="Address bar" autocomplete="off"></form>
+        <button class="tbtn" id="bBm" type="button" aria-label="Bookmark this page" title="Bookmark this page" hidden><i class="fa-solid fa-star"></i></button>
         <div class="mini" id="miniPlayer" title="Music">
           <i class="fa-solid fa-music mi"></i>
           <span class="mini-t" id="miniTitle">Nothing playing</span>
@@ -725,6 +756,18 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
           <div class="mu-vol"><i class="fa-solid fa-volume-high"></i><input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume"></div>
         </footer>
         <div id="muPop" class="glass" hidden></div>
+      </section>
+      <section class="hl view-off" id="history" aria-label="History">
+        <header class="hl-head"><div><h2>History</h2><p id="histSub">Pages you opened through the proxy.</p></div>
+          <div class="hl-tools"><label class="hl-search"><i class="fa-solid fa-magnifying-glass"></i><input id="histQ" type="search" placeholder="Search history" autocomplete="off" aria-label="Search history"></label><button class="ib" id="histClear" type="button">Clear history</button></div>
+        </header>
+        <div class="hl-list" id="histList"></div>
+      </section>
+      <section class="hl view-off" id="bookmarks" aria-label="Bookmarks">
+        <header class="hl-head"><div><h2>Bookmarks</h2><p id="bmSub">Saved pages.</p></div>
+          <div class="hl-tools"><label class="hl-search"><i class="fa-solid fa-magnifying-glass"></i><input id="bmQ" type="search" placeholder="Search bookmarks" autocomplete="off" aria-label="Search bookmarks"></label></div>
+        </header>
+        <div class="hl-list" id="bmList"></div>
       </section>
       <section class="games view-off" id="games"><iframe id="arcade" title="Sift Arcade" allow="autoplay; fullscreen; pointer-lock; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe></section>
       <section class="manga view-off" id="manga"><iframe id="mangaFrame" title="Manga" src="/manga.html" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section>
@@ -2927,7 +2970,7 @@ function openAppRaw(key, toggle) {
 
 /* ===== Browser tabs ===== */
 const FERNIC='<svg class="i" viewBox="0 0 64 64" style="stroke:none"><use href="#fern"/></svg>';
-const VIEWS={home:['New tab',FERNIC],games:['Games','<i class="fa-solid fa-gamepad"></i>'],music:['Music','<i class="fa-solid fa-music"></i>'],manga:['Manga','<i class="fa-solid fa-book-open"></i>'],movies:['Movies','<i class="fa-solid fa-film"></i>'],anime:['Anime','<i class="fa-solid fa-tv"></i>'],web:['Web','<i class="fa-solid fa-globe"></i>']};
+const VIEWS={home:['New tab',FERNIC],history:['History','<i class="fa-solid fa-clock-rotate-left"></i>'],bookmarks:['Bookmarks','<i class="fa-solid fa-star"></i>'],games:['Games','<i class="fa-solid fa-gamepad"></i>'],music:['Music','<i class="fa-solid fa-music"></i>'],manga:['Manga','<i class="fa-solid fa-book-open"></i>'],movies:['Movies','<i class="fa-solid fa-film"></i>'],anime:['Anime','<i class="fa-solid fa-tv"></i>'],web:['Web','<i class="fa-solid fa-globe"></i>']};
 const ANIME_SITE='/go?url='+encodeURIComponent('https://www.aniraku.tech/');
 const TABS=[{key:'home',title:VIEWS.home[0],icon:VIEWS.home[1]},{key:'games',title:VIEWS.games[0],icon:VIEWS.games[1]}];
 let curTab='home';
@@ -2941,14 +2984,16 @@ function renderTabs(){const box=$('tabs');box.innerHTML='';
   box.appendChild(b)});
  const pl=h('button',{className:'tab-plus',title:'New tab'});pl.innerHTML='<i class="fa-solid fa-plus"></i>';pl.onclick=()=>newTab();box.appendChild(pl)}
 function activate(key){curTab=key;
- ['home','games','music','manga','movies','anime'].forEach(v=>$(v).classList.toggle('view-off',key!==v));
+ ['home','games','music','manga','movies','anime','history','bookmarks'].forEach(v=>$(v).classList.toggle('view-off',key!==v));
  if(key==='anime'){const af=$('animeFrame');if(af&&!af.getAttribute('src'))af.src=ANIME_SITE}
  document.querySelectorAll('.web').forEach(s=>s.classList.toggle('view-off',s.dataset.tab!==key));
  if(key==='games'&&window.loadArcade)loadArcade();
+ if(key==='history')renderHistory();
+ if(key==='bookmarks')renderBookmarks();
  wins.forEach((w,k)=>w.el.classList.toggle('active',k===key));
  document.querySelectorAll('.nv[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===key));
  document.querySelectorAll('[data-app]').forEach(b=>b.classList.toggle('cur',b.dataset.app===key));
- renderTabs();setAddr(key);const t=$('tabs').querySelector('.tab.on');if(t)t.scrollIntoView({block:'nearest',inline:'nearest'})}
+ renderTabs();setAddr(key);paintBookmarkBtn();const t=$('tabs').querySelector('.tab.on');if(t)t.scrollIntoView({block:'nearest',inline:'nearest'})}
 function openView(key){const v=VIEWS[key];if(!v)return;if(!TABS.some(t=>t.key===key))TABS.push({key,title:v[0],icon:v[1]});activate(key)}
 
 /* ===== In-app web view ===== */
@@ -2974,17 +3019,23 @@ function pollWebUrl(){
  if(!curTab||curTab.indexOf('web:')!==0)return;
  const sec=activeWeb();if(!sec)return;
  const go=sec.querySelector('iframe');if(!go)return;
- let u='';
+ let u='',title='';
  try{
   const inner=go.contentDocument&&go.contentDocument.getElementById('frame');
   if(inner&&inner.contentWindow)u=decodeSjUrl(inner.contentWindow.location.href);
+  if(inner&&inner.contentDocument&&inner.contentDocument.title)title=String(inner.contentDocument.title).trim();
  }catch(e){}
  if(!u)return;
  const t=TABS.find(t=>t.key===curTab);if(!t)return;
  if(t.url!==u){
-  t.url=u;
+  t.url=u;t.pageTitle=title||'';
   const hn=hostOf(u);
   if(t.title!==hn){t.title=hn;renderTabs()}
+  noteVisit(t);
+  paintBookmarkBtn();
+ }else if(title&&title!==t.pageTitle){
+  t.pageTitle=title;
+  updateVisitTitle(u,title);
  }
  const aq=$('aq');
  if(aq&&document.activeElement!==aq&&aq.value!==t.url)aq.value=t.url;
@@ -2996,7 +3047,7 @@ function openWeb(u,fresh){
  const cur=fresh?null:activeWeb();
  if(cur){
   const f=cur.querySelector('iframe');if(f)f.src='/go?url='+encodeURIComponent(u);
-  const t=TABS.find(t=>t.key===cur.dataset.tab);if(t){t.title=hostOf(u);t.url=u}
+  const t=TABS.find(t=>t.key===cur.dataset.tab);if(t){t.title=hostOf(u);t.url=u;t.pageTitle='';noteVisit(t)}
   activate(cur.dataset.tab);return;
  }
  const stage=document.querySelector('.stage');if(!stage)return;
@@ -3006,7 +3057,7 @@ function openWeb(u,fresh){
  f.setAttribute('allow','clipboard-read; clipboard-write; fullscreen');
  f.src='/go?url='+encodeURIComponent(u);
  sec.append(f);stage.append(sec);
- TABS.push({key,title:hostOf(u),icon:VIEWS.web[1],url:u});
+ const t={key,title:hostOf(u),icon:VIEWS.web[1],url:u,pageTitle:''};TABS.push(t);noteVisit(t);
  activate(key);
 }
 window.openWeb=openWeb;
@@ -3014,6 +3065,95 @@ function showView(v){openView(v)}
 function closeTab(key){const i=TABS.findIndex(t=>t.key===key);if(i<0)return;const w=wins.get(key);if(w)closeWin(w);const sec=document.querySelector('.web[data-tab="'+key+'"]');if(sec)sec.remove();TABS.splice(i,1);
  if(!TABS.length)TABS.push({key:'home',title:VIEWS.home[0],icon:VIEWS.home[1]});
  if(curTab===key)activate(TABS[Math.min(i,TABS.length-1)].key);else renderTabs();paintDock()}
+
+/* ===== History and bookmarks ===== */
+const HIST_KEY='fern.history',BM_KEY='fern.bookmarks',HIST_MAX=300;
+const readList=k=>{try{const v=JSON.parse(ls.get(k,'[]'));return Array.isArray(v)?v.filter(x=>x&&typeof x.url==='string'):[]}catch(e){return []}};
+let HIST=readList(HIST_KEY),BOOKMARKS=readList(BM_KEY);
+const saveHist=()=>ls.set(HIST_KEY,JSON.stringify(HIST));
+const saveBM=()=>ls.set(BM_KEY,JSON.stringify(BOOKMARKS));
+const isBookmarked=u=>BOOKMARKS.some(x=>x.url===u);
+function secAgo(t){const d=Math.max(0,Date.now()-(t||0));if(d<60000)return 'Just now';if(d<3600000)return Math.floor(d/60000)+' min ago';if(d<86400000)return Math.floor(d/3600000)+' h ago';if(d<172800000)return 'Yesterday';return new Date(t).toLocaleDateString()}
+function addHistory(u,title){
+ if(!/^https?:\/\//i.test(u||''))return;
+ const i=HIST.findIndex(x=>x.url===u);if(i>=0)HIST.splice(i,1);
+ HIST.unshift({url:u,title:title||hostOf(u),host:hostOf(u),t:Date.now()});
+ if(HIST.length>HIST_MAX)HIST.length=HIST_MAX;
+ saveHist();
+ if(curTab==='history')renderHistory();
+}
+function noteVisit(t){
+ if(!t||!t.url)return;clearTimeout(t._vt);
+ const u=t.url;
+ t._vt=setTimeout(()=>{if(t.url===u)addHistory(u,t.pageTitle||hostOf(u))},900);
+}
+function updateVisitTitle(u,title){
+ if(!title)return;let ch=false;
+ const i=HIST.findIndex(x=>x.url===u);
+ if(i>=0&&HIST[i].title!==title){HIST[i].title=title;ch=true}
+ const b=BOOKMARKS.find(x=>x.url===u);
+ if(b&&b.title!==title){b.title=title;saveBM();ch=true}
+ if(ch){saveHist();if(curTab==='history')renderHistory();if(curTab==='bookmarks')renderBookmarks()}
+}
+function toggleBookmark(u,title){
+ const i=BOOKMARKS.findIndex(x=>x.url===u);
+ if(i>=0){BOOKMARKS.splice(i,1);saveBM();return false}
+ BOOKMARKS.unshift({url:u,title:title||hostOf(u),host:hostOf(u),t:Date.now()});
+ saveBM();return true;
+}
+function paintBookmarkBtn(){
+ const b=$('bBm');if(!b)return;
+ const t=TABS.find(t=>t.key===curTab);
+ const u=(curTab&&curTab.indexOf('web:')===0&&t&&t.url)?t.url:'';
+ b.hidden=!u;
+ const on=!!u&&isBookmarked(u);
+ b.classList.toggle('on',on);
+ const lab=on?'Remove bookmark':'Bookmark this page';
+ b.title=lab;b.setAttribute('aria-label',lab);b.setAttribute('aria-pressed',on?'true':'false');
+}
+function runUrl(u){if(window.openWeb)openWeb(u);else go(u)}
+function hlRow(item,kind,onRemove){
+ const row=h('div',{className:'hl-row'});
+ const ic=h('span',{className:'hl-ico'});
+ ic.textContent=((item.host||hostOf(item.url)).replace(/^www\./,'').charAt(0)||'W').toUpperCase();
+ const main=h('button',{className:'hl-main',type:'button',title:'Open '+item.url});
+ const b=h('b'),sm=h('small');b.textContent=item.title||item.host||item.url;sm.textContent=item.url;
+ main.append(b,sm);main.onclick=()=>runUrl(item.url);
+ row.append(ic,main);
+ if(kind==='history'){const tm=h('span',{className:'hl-time'});tm.textContent=secAgo(item.t);row.append(tm)}
+ const lab=kind==='history'?'Remove from history':'Remove bookmark';
+ const x=h('button',{className:'hl-x',type:'button',title:lab});x.setAttribute('aria-label',lab);
+ x.innerHTML='<i class="fa-solid fa-xmark"></i>';x.onclick=onRemove;row.append(x);
+ return row;
+}
+function hlEmpty(icon,text){
+ const d=h('div',{className:'hl-empty'});const i=h('i',{className:'fa-solid '+icon});i.setAttribute('aria-hidden','true');
+ d.append(i,document.createTextNode(text));return d;
+}
+function renderHistory(){
+ const box=$('histList');if(!box)return;
+ const q=($('histQ').value||'').trim().toLowerCase();
+ const rows=HIST.map((item,idx)=>({item,idx})).filter(({item})=>!q||((item.title||'')+' '+item.url).toLowerCase().includes(q));
+ const sub=$('histSub');if(sub)sub.textContent=HIST.length?HIST.length+' page'+(HIST.length===1?'':'s')+' visited on this device.':'Pages you open through the proxy appear here.';
+ if(!rows.length){box.replaceChildren(hlEmpty('fa-clock-rotate-left',q?'No history matches your search.':'No pages yet. Open a site from the home page or the address bar.'));return}
+ box.replaceChildren(...rows.map(({item,idx})=>hlRow(item,'history',()=>{HIST.splice(idx,1);saveHist();renderHistory();notify('Removed from history')})));
+}
+function renderBookmarks(){
+ const box=$('bmList');if(!box)return;
+ const q=($('bmQ').value||'').trim().toLowerCase();
+ const rows=BOOKMARKS.map((item,idx)=>({item,idx})).filter(({item})=>!q||((item.title||'')+' '+item.url).toLowerCase().includes(q));
+ const sub=$('bmSub');if(sub)sub.textContent=BOOKMARKS.length?BOOKMARKS.length+' saved page'+(BOOKMARKS.length===1?'':'s')+' on this device.':'Pages you bookmark appear here.';
+ if(!rows.length){box.replaceChildren(hlEmpty('fa-star',q?'No bookmarks match your search.':'No bookmarks yet. Open a page and click the star beside the address bar.'));return}
+ box.replaceChildren(...rows.map(({item,idx})=>hlRow(item,'bookmarks',()=>{BOOKMARKS.splice(idx,1);saveBM();renderBookmarks();paintBookmarkBtn();notify('Bookmark removed')})));
+}
+$('histQ').addEventListener('input',renderHistory);
+$('bmQ').addEventListener('input',renderBookmarks);
+$('histClear').onclick=()=>{if(!HIST.length)return;if(confirm('Clear all history?')){HIST=[];saveHist();renderHistory();notify('History cleared')}};
+$('bBm').onclick=()=>{
+ const t=TABS.find(t=>t.key===curTab);if(!t||curTab.indexOf('web:')!==0||!t.url)return;
+ const added=toggleBookmark(t.url,t.pageTitle||hostOf(t.url));
+ paintBookmarkBtn();renderBookmarks();notify(added?'Saved to bookmarks':'Removed from bookmarks');
+};
 function openApp(key){const app=apps.get(key);if(!app)return;if(!wins.has(key))openAppRaw(key,false);
  if(wins.has(key)){if(!TABS.some(t=>t.key===key))TABS.push({key,title:app.name,icon:ico(app.icon)});activate(key)}}
 
