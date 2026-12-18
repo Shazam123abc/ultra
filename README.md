@@ -152,7 +152,7 @@ the `/go` proxy.
 
 ## Wallpapers
 
-The **Wallpapers** app has one custom wallpaper for each theme:
+The **Wallpapers** app opens from the three-dot menu at the top right of the top bar. It has one custom wallpaper for each theme:
 
 | Theme | Wallpaper |
 | --- | --- |
@@ -174,9 +174,9 @@ wallpaper card to replace it. The wallpaper files are SVGs in
 
 ## History and bookmarks
 
-The **History** and **Bookmarks** buttons in the sidebar open two pages for web pages you open through the proxy.
+The **three-dot menu** at the top right of the top bar has **History**, **Bookmarks** and **Wallpapers**.
 
-- **History** lists the pages you open, newest first. It shows the page title, the address and the time. You can search it, remove one page, or clear all.
+- **History** opens a tab with the pages you open through the proxy, newest first. It shows the page title, the address and the time. You can search it, remove one page, or clear all.
 - **Bookmarks**: when a web page is open, click the star beside the address bar to save it. Click the star again to remove it.
 - Both pages are saved in the browser on this device (`fern.history` and `fern.bookmarks` in localStorage). History keeps the last 300 pages.
 

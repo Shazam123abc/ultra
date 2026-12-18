@@ -646,6 +646,16 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
 .hl-empty i{display:block;font-size:24px;margin-bottom:10px;color:var(--acc)}
 #bBm{opacity:.6}
 #bBm.on{opacity:1;color:var(--acc)}
+/* Three-dot menu (History, Bookmarks, Wallpapers) */
+.top{position:relative;z-index:1}
+.menu-wrap{position:relative;display:flex;flex:none}
+.menu-pop{position:absolute;top:calc(100% + 8px);right:0;min-width:196px;padding:6px;border-radius:16px;display:flex;flex-direction:column;gap:2px;z-index:45;background:rgba(10,24,19,.93);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 44px rgba(0,0,0,.45)}
+.menu-pop[hidden]{display:none!important}
+.menu-it{display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;border-radius:11px;color:var(--ink);font-size:13px;font-weight:500;text-align:left;white-space:nowrap}
+.menu-it i{width:18px;text-align:center;font-size:13px;color:var(--acc);flex:none}
+.menu-it:hover,.menu-it:focus-visible{background:var(--glass2)}
+.menu-it.on{background:var(--glass2)}
+.menu-it.on::after{content:"";margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--acc)}
 @media(max-width:760px){.hl-time{display:none}.hl{padding:16px 12px 24px}.hl-search{min-width:0;flex:1}}
 </style>
 </head>
@@ -664,8 +674,6 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
   <aside class="side glass" id="side">
     <div class="brand"><svg viewBox="0 0 64 64"><use href="#fern"/></svg><b><span class="g">My</span> <span class="w">Browser</span></b></div>
     <button class="nv on" data-view="home"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span class="lab">Home</span></button>
-    <button class="nv" data-view="history"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span class="lab">History</span></button>
-    <button class="nv" data-view="bookmarks"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span class="lab">Bookmarks</span></button>
     <button class="nv" data-view="games"><svg class="i" viewBox="0 0 24 24"><path d="M6 9h12a3 3 0 0 1 3 3.2l-.6 4a2.5 2.5 0 0 1-4.3 1.3L14 15.5h-4l-2.1 2a2.5 2.5 0 0 1-4.3-1.3l-.6-4A3 3 0 0 1 6 9z"/><path d="M8 11.5v3M6.5 13h3"/></svg><span class="lab">Games</span></button>
     <button class="nv" data-view="music"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="lab">Music</span></button>
     <button class="nv" data-view="manga"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5A2.5 2.5 0 0 0 20 18.5z"/></svg><span class="lab">Manga</span></button>
@@ -692,7 +700,7 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
           <button class="mini-b" id="miniNext" aria-label="Next song" title="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5v14l9.5-7z"/></svg></button>
         </div>
         <button class="tbtn" id="bCc" aria-label="Control Center" title="Control Center"><i class="fa-solid fa-sliders"></i></button><button class="tbtn" id="bSet" aria-label="Settings" title="Settings"><i class="fa-solid fa-gear"></i></button><span class="me">M</span>
-        <button class="tbtn" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+        <div class="menu-wrap" id="menuWrap"><button class="tbtn" id="bMenu" type="button" aria-label="Menu" title="Menu" aria-haspopup="true" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button><div class="menu-pop" id="menuPop" role="menu" aria-label="Menu" hidden><button type="button" class="menu-it" role="menuitem" data-menu="history"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>History</span></button><button type="button" class="menu-it" role="menuitem" data-menu="bookmarks"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Bookmarks</span></button><button type="button" class="menu-it" role="menuitem" data-menu="wallpapers"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Wallpapers</span></button></div></div>
       </div>
     </header>
 
@@ -2992,6 +3000,7 @@ function activate(key){curTab=key;
  if(key==='bookmarks')renderBookmarks();
  wins.forEach((w,k)=>w.el.classList.toggle('active',k===key));
  document.querySelectorAll('.nv[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===key));
+ document.querySelectorAll('.menu-it').forEach(b=>b.classList.toggle('on',b.dataset.menu===key));
  document.querySelectorAll('[data-app]').forEach(b=>b.classList.toggle('cur',b.dataset.app===key));
  renderTabs();setAddr(key);paintBookmarkBtn();const t=$('tabs').querySelector('.tab.on');if(t)t.scrollIntoView({block:'nearest',inline:'nearest'})}
 function openView(key){const v=VIEWS[key];if(!v)return;if(!TABS.some(t=>t.key===key))TABS.push({key,title:v[0],icon:v[1]});activate(key)}
@@ -3154,6 +3163,15 @@ $('bBm').onclick=()=>{
  const added=toggleBookmark(t.url,t.pageTitle||hostOf(t.url));
  paintBookmarkBtn();renderBookmarks();notify(added?'Saved to bookmarks':'Removed from bookmarks');
 };
+/* ===== Top-right menu ===== */
+const menuBtn=$('bMenu'),menuPop=$('menuPop');
+function closeMenu(){if(!menuPop||menuPop.hidden)return;menuPop.hidden=true;menuBtn.setAttribute('aria-expanded','false')}
+if(menuBtn&&menuPop){
+ menuBtn.onclick=e=>{e.stopPropagation();const open=menuPop.hidden;menuPop.hidden=!open;menuBtn.setAttribute('aria-expanded',open?'true':'false')};
+ menuPop.querySelectorAll('.menu-it').forEach(b=>b.onclick=()=>{const act=b.dataset.menu;closeMenu();if(act==='wallpapers')openApp('wallpapers');else openView(act)});
+ document.addEventListener('click',e=>{if(!menuPop.hidden&&e.target&&e.target.closest&&!e.target.closest('#menuWrap'))closeMenu()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+}
 function openApp(key){const app=apps.get(key);if(!app)return;if(!wins.has(key))openAppRaw(key,false);
  if(wins.has(key)){if(!TABS.some(t=>t.key===key))TABS.push({key,title:app.name,icon:ico(app.icon)});activate(key)}}
 
@@ -3498,7 +3516,7 @@ activate('home');
 
 /* ===== My Browser apps in the sidebar ===== */
 function addAppBtn(a,box){const b=h('button',{className:'nv'});b.dataset.app=a.key;b.title=a.name;b.innerHTML='<span class="fi">'+ico(a.icon)+'</span><span class="lab"></span>';b.querySelector('.lab').textContent=a.name;b.onclick=()=>openApp(a.key);$(box).appendChild(b)}
-[{key:'wallpapers',name:'Wallpapers',icon:'image',url:'/wallpapers.html?v=1',clear:true},{key:'chat',name:'Chat',icon:'chat',native:'chat'},{key:'minecraft',name:'Minecraft',icon:'cube',native:'minecraft'}].forEach(a=>{apps.set(a.key,a);addAppBtn(a,'napps')});
+[{key:'wallpapers',name:'Wallpapers',icon:'image',url:'/wallpapers.html?v=1',clear:true},{key:'chat',name:'Chat',icon:'chat',native:'chat'},{key:'minecraft',name:'Minecraft',icon:'cube',native:'minecraft'}].forEach(a=>{apps.set(a.key,a);if(a.key!=='wallpapers')addAppBtn(a,'napps')});
 (async()=>{let list=[];try{const r=await fetch(BASE+'pages.json');if(r.ok)list=await r.json()}catch{}
  if(!list.length)list=[{file:'ai.html',name:'AI',icon:'robot'}];
  list.forEach(p=>{const k=slugOf(p),label=String(p.name||'').trim();if(['home','index','games','calculator','notes','terminal','weather'].includes(k)||apps.has(k)||/chat|launcher|weather/i.test(k+' '+label)||/^(calculator|notes|terminal|weather)$/i.test(label)||k==='code'||k==='codeediter'||/^code$/i.test(label)||/codeedit/i.test(p.file||''))return;const a={key:k,name:label||k,icon:p.icon||k,file:p.file};apps.set(k,a);addAppBtn(a,'fapps')});
