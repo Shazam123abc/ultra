@@ -149,6 +149,15 @@ async function mixTracks(mix) {
 
 /* ---------- 30-second preview (Deezer, no key needed) ---------- */
 
+/* Deezer cuts previews from 0:30 to 1:00 of the song. Shorter songs use the
+   last 30 seconds, and clips of 30 seconds or less use the whole song.
+   The lyrics timings need this offset to stay in sync with the preview. */
+function previewStart(duration) {
+	if (!duration || duration <= 30) return 0;
+	if (duration <= 60) return Math.max(0, duration - 30);
+	return 30;
+}
+
 async function preview(query) {
 	const res = await fetch(
 		"https://api.deezer.com/search?q=" + encodeURIComponent(query) + "&limit=1",
@@ -158,7 +167,80 @@ async function preview(query) {
 	const data = await res.json();
 	const hit = (data.data || [])[0];
 	if (!hit || !hit.preview) return null;
-	return { url: hit.preview, duration: hit.duration || 30 };
+	const dur = hit.duration || 30;
+	return {
+		url: hit.preview,
+		duration: dur,
+		start: previewStart(dur),
+		match: {
+			title: hit.title || hit.title_short || "",
+			artist: hit.artist?.name || "",
+			album: hit.album?.title || "",
+		},
+	};
+}
+
+/* ---------- lyrics (LRCLIB, no key needed) ---------- */
+
+const LRCLIB_UA = "My Browser Music/1.0 (https://fern.enzonic.dev)";
+
+async function lrclib(path, params) {
+	const url = new URL("https://lrclib.net/api/" + path);
+	for (const [k, v] of Object.entries(params)) {
+		if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, String(v));
+	}
+	const res = await fetch(url, {
+		headers: { "User-Agent": LRCLIB_UA, Accept: "application/json" },
+		signal: AbortSignal.timeout(8000),
+	});
+	if (!res.ok) return null;
+	return res.json();
+}
+
+function pickLyrics(list, seconds) {
+	if (!Array.isArray(list) || !list.length) return null;
+	const synced = list.filter((r) => r && r.syncedLyrics);
+	const plain = list.filter((r) => r && r.plainLyrics);
+	const pool = synced.length ? synced : plain;
+	if (!pool.length) return list.find((r) => r && r.instrumental) || null;
+	if (!seconds) return pool[0];
+	return pool
+		.slice()
+		.sort(
+			(a, b) => Math.abs((a.duration || 0) - seconds) - Math.abs((b.duration || 0) - seconds),
+		)[0];
+}
+
+async function findLyrics({ title, artist, album, duration }) {
+	const seconds = duration > 0 ? Math.round(duration / 1000) : undefined;
+	let rec = null;
+	if (title && artist) {
+		rec = await lrclib("get", {
+			track_name: title,
+			artist_name: artist,
+			album_name: album || undefined,
+			duration: seconds,
+		}).catch(() => null);
+	}
+	if (!rec) {
+		let list = await lrclib("search", { track_name: title, artist_name: artist }).catch(
+			() => null,
+		);
+		let picked = pickLyrics(list, seconds);
+		if (!picked) {
+			list = await lrclib("search", { q: `${title} ${artist || ""}`.trim() }).catch(() => null);
+			picked = pickLyrics(list, seconds);
+		}
+		rec = picked;
+	}
+	if (!rec) return null;
+	return {
+		synced: rec.syncedLyrics || null,
+		plain: rec.plainLyrics || null,
+		instrumental: !!rec.instrumental,
+		title: rec.trackName || rec.name || title,
+		artist: rec.artistName || artist,
+	};
 }
 
 /* ---------- routes ---------- */
@@ -271,6 +353,21 @@ export function registerMusic(app) {
 			if (!q) return res.status(400).json({ error: "Missing q" });
 			const data = await cached("prev:" + q.toLowerCase(), () => preview(q));
 			if (!data) return res.status(404).json({ error: "No preview for this song" });
+			res.json(data);
+		}),
+	);
+
+	api.get(
+		"/lyrics",
+		wrap(async (req, res) => {
+			const title = String(req.query.title || "").trim().slice(0, 160);
+			const artist = String(req.query.artist || "").trim().slice(0, 160);
+			const album = String(req.query.album || "").trim().slice(0, 160);
+			const duration = Math.max(0, Number(req.query.duration) || 0);
+			if (!title) return res.status(400).json({ error: "Missing title" });
+			const key = ["lrc", title, artist, album, Math.round(duration / 1000)].join("|").toLowerCase();
+			const data = await cached(key, () => findLyrics({ title, artist, album, duration }));
+			if (!data) return res.status(404).json({ error: "No lyrics found" });
 			res.json(data);
 		}),
 	);

@@ -18,6 +18,14 @@ const state = {
 	mixes: [],
 };
 
+const lyricsCache = new Map();
+const syncPrefs = read("ms.lsync", {});
+let npOpen = false;
+let npLine = -2;
+let npFirst = true;
+let lyricsReq = 0;
+let previewStart = 0;
+
 function read(key, fallback) {
 	try {
 		const raw = localStorage.getItem(key);
@@ -78,24 +86,35 @@ async function startTrack() {
 	if (!track) return;
 	paintTrack(track);
 	remember(track);
-	$("#nowSource").textContent = "Loading preview…";
+	previewStart = 0;
+	npLine = -2;
+	setSource("Loading preview…");
+	if (npOpen) loadLyrics(track);
 	try {
 		const data = await api("/api/music/preview?q=" + encodeURIComponent(track.title + " " + track.artist));
 		if (current() !== track) return;
+		previewStart = Number(data.start) || 0;
 		audio.src = data.url;
 		audio.volume = Number($("#bVol").value) / 100;
-		$("#nowSource").textContent = "30-second preview";
+		paintNP();
+		setSource(previewStart ? "30-second preview · starts at " + fmt(previewStart) : "30-second preview");
+		npLine = -2;
+		syncLyrics(true);
 		audio.play().catch(() => toast("Press play to start this song."));
 	} catch {
-		$("#nowSource").textContent = "No preview for this song";
+		previewStart = 0;
+		setSource("No preview for this song");
 		toast("No preview for this song.");
 		setPlaying(false);
 	}
 }
 
 audio.addEventListener("play", () => setPlaying(true));
-	audio.addEventListener("pause", () => setPlaying(false));
-	audio.addEventListener("timeupdate", () => paintTime(audio.currentTime, audio.duration || current()?.duration || 0));
+audio.addEventListener("pause", () => setPlaying(false));
+audio.addEventListener("timeupdate", () => {
+	paintTime(audio.currentTime, audio.duration || current()?.duration || 0);
+	syncLyrics();
+});
 	audio.addEventListener("ended", () => onEnded());
 	audio.addEventListener("error", () => {
 		if (!audio.src) return;
@@ -108,6 +127,13 @@ function setPlaying(on) {
 	const glyph = icon(on ? "pause" : "play");
 	$("#bPlay").innerHTML = glyph;
 	$("#nowPlay").innerHTML = glyph;
+	const npPlay = $("#npPlay");
+	if (npPlay) {
+		npPlay.innerHTML = glyph;
+		const label = on ? "Pause" : "Play";
+		npPlay.title = label;
+		npPlay.setAttribute("aria-label", label);
+	}
 	tellParent();
 }
 
@@ -167,7 +193,7 @@ function toggle() {
 
 function paintTime(cur, dur) {
 	const pct = dur ? Math.min(1000, Math.round((cur / dur) * 1000)) : 0;
-	for (const id of ["#bSeek", "#nowSeek"]) {
+	for (const id of ["#bSeek", "#nowSeek", "#npSeek"]) {
 		const el = $(id);
 		if (el && document.activeElement !== el) el.value = pct;
 	}
@@ -175,6 +201,10 @@ function paintTime(cur, dur) {
 	$("#bDur").textContent = fmt(dur);
 	$("#nowCur").textContent = fmt(cur);
 	$("#nowDur").textContent = fmt(dur);
+	for (const id of ["#npCur", "#npDur"]) {
+		const el = $(id);
+		if (el) el.textContent = fmt(id === "#npCur" ? cur : dur);
+	}
 }
 
 function seekTo(pct) {
@@ -195,6 +225,7 @@ function paintTrack(track) {
 	$("#nowArtist").textContent = track.artist;
 	$("#nowDur").textContent = fmt(track.duration);
 	paintLikes();
+	paintNP();
 	document.querySelectorAll(".row").forEach((row) => row.classList.toggle("playing", row.dataset.id === String(track.id)));
 	tellParent();
 }
@@ -202,12 +233,223 @@ function paintTrack(track) {
 function paintLikes() {
 	const track = current();
 	const on = track && isLiked(track.id);
-	for (const id of ["#barLike", "#nowLike"]) {
+	for (const id of ["#barLike", "#nowLike", "#npLike"]) {
 		const el = $(id);
 		if (!el) continue;
 		el.classList.toggle("on", !!on);
 		el.innerHTML = icon("heart");
 	}
+}
+
+/* ---------------- full now playing + synced lyrics ---------------- */
+
+function setSource(text) {
+	for (const id of ["#nowSource", "#npSource"]) {
+		const el = $(id);
+		if (el) el.textContent = text;
+	}
+}
+
+function paintNP() {
+	const np = $("#np");
+	if (!np) return;
+	const track = current();
+	const bg = $("#npBg");
+	if (!track) {
+		$("#npArt").innerHTML = icon("note");
+		bg.style.backgroundImage = "";
+		$("#npTitle").textContent = "Nothing playing";
+		$("#npArtist").textContent = "Pick a song to start";
+		$("#npAlbum").textContent = "";
+		return;
+	}
+	const cover = art(track.cover);
+	$("#npArt").innerHTML = cover ? `<img src="${esc(cover)}" alt="">` : icon("note");
+	bg.style.backgroundImage = cover ? `url("${cover.replace(/"/g, "%22")}")` : "";
+	$("#npTitle").textContent = track.title;
+	$("#npArtist").textContent = track.artist;
+	$("#npAlbum").textContent = track.album || "";
+	paintLikes();
+}
+
+function parseLrc(text) {
+	const lines = [];
+	let shift = 0;
+	const off = /^\[offset:\s*([+-]?\d+(?:\.\d+)?)\s*\]/im.exec(text);
+	if (off) shift = -Number(off[1]) / 1000;
+	for (const raw of String(text).split(/\r?\n/)) {
+		const tags = [...raw.matchAll(/\[(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?\]/g)];
+		if (!tags.length) continue;
+		const words = raw.replace(/\[[^\]]*\]/g, "").trim();
+		if (!words) continue;
+		for (const m of tags) {
+			const frac = m[3] ? Number("0." + m[3]) : 0;
+			lines.push({ t: Number(m[1]) * 60 + Number(m[2]) + frac + shift, text: words });
+		}
+	}
+	return lines.sort((a, b) => a.t - b.t);
+}
+
+function loadLyrics(track, force) {
+	if (!track) return;
+	const key = String(track.id);
+	const hit = lyricsCache.get(key);
+	if (hit && !force) {
+		renderLyrics(track);
+		return;
+	}
+	const token = ++lyricsReq;
+	lyricsCache.set(key, { status: "loading" });
+	renderLyrics(track);
+	const params = new URLSearchParams({ title: track.title || "", artist: track.artist || "" });
+	if (track.album) params.set("album", track.album);
+	if (track.duration) params.set("duration", String(Math.round(track.duration)));
+	fetch("/api/music/lyrics?" + params.toString())
+		.then(async (res) => {
+			if (res.status === 404 || res.status === 400) {
+				if (token === lyricsReq) lyricsCache.set(key, { status: "none" });
+				return;
+			}
+			if (!res.ok) throw new Error("Lyrics request failed");
+			const data = await res.json();
+			if (token !== lyricsReq) return;
+			const synced = data.synced ? parseLrc(data.synced) : [];
+			if (synced.length) lyricsCache.set(key, { status: "synced", synced });
+			else if (data.plain && data.plain.trim()) lyricsCache.set(key, { status: "plain", plain: data.plain });
+			else lyricsCache.set(key, { status: data.instrumental ? "instrumental" : "none" });
+		})
+		.catch(() => {
+			if (token === lyricsReq) lyricsCache.set(key, { status: "error" });
+		})
+		.finally(() => {
+			if (token !== lyricsReq) return;
+			const now = current();
+			if (now && String(now.id) === key) {
+				renderLyrics(now);
+				syncLyrics(true);
+			}
+		});
+}
+
+function renderLyrics(track) {
+	const box = $("#npLyrics"), note = $("#npLyricNote"), nudge = $("#npNudge");
+	if (!box) return;
+	box.innerHTML = "";
+	note.textContent = "";
+	nudge.hidden = true;
+	box.classList.add("static");
+	box.scrollTop = 0;
+	npLine = -2;
+	npFirst = true;
+	if (!track) {
+		box.innerHTML = `<p class="np-msg"><b>Nothing playing</b><span>Pick a song and its lyrics show up here.</span></p>`;
+		return;
+	}
+	const data = lyricsCache.get(String(track.id));
+	const status = data ? data.status : "none";
+	if (!data || status === "loading") {
+		box.innerHTML = `<p class="np-msg">Looking for lyrics…</p>`;
+		return;
+	}
+	if (status === "error") {
+		box.innerHTML = `<p class="np-msg"><b>Could not load lyrics</b><span>The lyrics service did not answer. Check your connection.</span></p><button class="btn ghost np-retry" type="button">Try again</button>`;
+		box.querySelector(".np-retry").onclick = () => loadLyrics(track, true);
+		return;
+	}
+	if (status === "instrumental") {
+		note.textContent = "Instrumental";
+		box.innerHTML = `<p class="np-msg"><b>Instrumental</b><span>This song has no lyrics.</span></p>`;
+		return;
+	}
+	if (status === "plain") {
+		note.textContent = "Not timed";
+		for (const line of String(data.plain).split(/\r?\n/)) {
+			const p = document.createElement("p");
+			p.className = "ln plain";
+			p.textContent = line.trim() || " ";
+			box.appendChild(p);
+		}
+		return;
+	}
+	if (status === "synced") {
+		note.textContent = "Synced";
+		nudge.hidden = false;
+		box.classList.remove("static");
+		for (const l of data.synced) {
+			const p = document.createElement("p");
+			p.className = "ln";
+			p.textContent = l.text;
+			box.appendChild(p);
+		}
+		syncLyrics(true);
+		return;
+	}
+	box.innerHTML = `<p class="np-msg"><b>No lyrics found</b><span>This song is not in the lyrics library yet.</span></p>`;
+}
+
+function syncLyrics(force) {
+	if (!npOpen) return;
+	const track = current();
+	if (!track) return;
+	const data = lyricsCache.get(String(track.id));
+	if (!data || data.status !== "synced") return;
+	const extra = Number(syncPrefs[String(track.id)]) || 0;
+	const t = (audio.currentTime || 0) + previewStart + extra;
+	let idx = -1;
+	for (let i = 0; i < data.synced.length; i++) {
+		if (data.synced[i].t <= t + 0.2) idx = i;
+		else break;
+	}
+	if (!force && idx === npLine) return;
+	npLine = idx;
+	const box = $("#npLyrics");
+	if (!box) return;
+	const lines = box.children;
+	for (let i = 0; i < lines.length; i++) {
+		lines[i].classList.toggle("on", i === idx);
+		lines[i].classList.toggle("past", i < idx);
+	}
+	const el = lines[idx];
+	if (el) {
+		const top = el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2;
+		box.scrollTo({ top: Math.max(0, top), behavior: npFirst ? "auto" : "smooth" });
+		npFirst = false;
+	}
+}
+
+function nudgeLyrics(step) {
+	const track = current();
+	if (!track) return;
+	const key = String(track.id);
+	const next = Math.max(-60, Math.min(60, (Number(syncPrefs[key]) || 0) + step));
+	syncPrefs[key] = next;
+	write("ms.lsync", syncPrefs);
+	npFirst = true;
+	syncLyrics(true);
+	toast("Lyrics timing: " + fmt(Math.max(0, previewStart + next)) + (next ? " (" + (next > 0 ? "+" : "") + next + "s)" : ""));
+}
+
+function openNP() {
+	const np = $("#np");
+	if (!np || npOpen) return;
+	npOpen = true;
+	paintNP();
+	np.hidden = false;
+	requestAnimationFrame(() => np.classList.add("show"));
+	if (current()) loadLyrics(current());
+	else renderLyrics(null);
+	syncLyrics(true);
+}
+
+function closeNP() {
+	if (!npOpen) return;
+	npOpen = false;
+	const np = $("#np");
+	if (!np) return;
+	np.classList.remove("show");
+	setTimeout(() => {
+		if (!npOpen) np.hidden = true;
+	}, 260);
 }
 
 function isLiked(id) {
@@ -566,37 +808,52 @@ function route() {
 function bind() {
 	$("#bPlay").onclick = toggle;
 	$("#nowPlay").onclick = toggle;
+	$("#npPlay").onclick = toggle;
 	$("#bNext").onclick = next;
 	$("#nowNext").onclick = next;
+	$("#npNext").onclick = next;
 	$("#bPrev").onclick = prev;
 	$("#nowPrev").onclick = prev;
+	$("#npPrev").onclick = prev;
 
 	const shuf = () => {
 		state.shuffle = !state.shuffle;
-		$("#bShuf").classList.toggle("on", state.shuffle);
-		$("#nowShuf").classList.toggle("on", state.shuffle);
+		for (const id of ["#bShuf", "#nowShuf", "#npShuf"]) $(id).classList.toggle("on", state.shuffle);
 	};
-	$("#bShuf").onclick = shuf;
-	$("#nowShuf").onclick = shuf;
+	for (const id of ["#bShuf", "#nowShuf", "#npShuf"]) $(id).onclick = shuf;
 
 	const rep = () => {
 		state.repeat = state.repeat === "off" ? "all" : state.repeat === "all" ? "one" : "off";
 		const on = state.repeat !== "off";
-		$("#bRep").classList.toggle("on", on);
-		$("#nowRep").classList.toggle("on", on);
-		$("#bRep").title = "Repeat: " + state.repeat;
+		for (const id of ["#bRep", "#nowRep", "#npRep"]) {
+			$(id).classList.toggle("on", on);
+			$(id).title = "Repeat: " + state.repeat;
+		}
 	};
-	$("#bRep").onclick = rep;
-	$("#nowRep").onclick = rep;
+	for (const id of ["#bRep", "#nowRep", "#npRep"]) $(id).onclick = rep;
 
-	$("#bSeek").oninput = (e) => seekTo(Number(e.target.value));
-	$("#nowSeek").oninput = (e) => seekTo(Number(e.target.value));
-	$("#bVol").oninput = (e) => {
-		audio.volume = Number(e.target.value) / 100;
+	for (const id of ["#bSeek", "#nowSeek", "#npSeek"]) $(id).oninput = (e) => seekTo(Number(e.target.value));
+	const setVol = (v) => {
+		audio.volume = v / 100;
+		for (const id of ["#bVol", "#npVol"]) {
+			const el = $(id);
+			if (el && Number(el.value) !== v) el.value = v;
+		}
 	};
+	$("#bVol").oninput = (e) => setVol(Number(e.target.value));
+	$("#npVol").oninput = (e) => setVol(Number(e.target.value));
 
-	$("#barLike").onclick = () => toggleLike(current());
-	$("#nowLike").onclick = () => toggleLike(current());
+	for (const id of ["#barLike", "#nowLike", "#npLike"]) $(id).onclick = () => toggleLike(current());
+
+	/* Open the full now playing screen. */
+	for (const id of ["#nowExpand", "#bExpand", "#nowCover", "#barCover"]) $(id).onclick = openNP;
+	document.querySelector(".bar-meta").onclick = openNP;
+	$("#npClose").onclick = closeNP;
+	$("#npMinus").onclick = () => nudgeLyrics(-1);
+	$("#npPlus").onclick = () => nudgeLyrics(1);
+	document.addEventListener("keydown", (e) => {
+		if (e.key === "Escape" && npOpen && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) closeNP();
+	});
 
 	$("#bQueue").onclick = () => {
 		if (!state.queue.length) return toast("The queue is empty.");

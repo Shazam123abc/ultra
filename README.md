@@ -107,6 +107,16 @@ shows through.
   play here, so they are not used.
 - Liked songs, playlists and recently played stay in the browser, on this
   device.
+- The full **Now Playing** screen opens from the cover in the now panel, the
+  cover in the bottom bar, or the chevron button. It shows big cover art, the
+  controls, the seek bar, volume and the lyrics.
+- Lyrics come from [LRCLIB](https://lrclib.net) through `/api/music/lyrics`.
+  Synced lyrics follow the preview. Deezer previews start at 0:30 of the song
+  (short songs use their last 30 seconds), so the lyrics use that offset. Use
+  the **−** and **+** buttons beside the Lyrics heading to move the lyrics one
+  second if a song is out of time.
+- The right **now** panel is hidden on narrow windows. The **Now Playing**
+  button in the bottom bar (and the bar cover) opens the full screen there too.
 
 ## AI
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Music</title>
-<link rel="stylesheet" href="/music.css?v=3">
+<link rel="stylesheet" href="/music.css?v=4">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
@@ -24,6 +24,8 @@
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
 <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
 </defs></svg>
 <div class="app">
   <aside class="rail glass">
@@ -47,8 +49,8 @@
   </main>
 
   <aside class="now glass" id="nowPanel">
-    <div class="now-cover" id="nowCover"><span><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg></span></div>
-    <div class="now-head"><div><h3 id="nowTitle">Nothing playing</h3><p id="nowArtist">Pick a song to start</p></div><button class="like" id="nowLike" aria-label="Save song"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+    <button class="now-cover" id="nowCover" type="button" aria-label="Open now playing" title="Open now playing"><span><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg></span></button>
+    <div class="now-head"><div><h3 id="nowTitle">Nothing playing</h3><p id="nowArtist">Pick a song to start</p></div><button class="now-expand" id="nowExpand" aria-label="Open now playing" title="Open now playing"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button><button class="like" id="nowLike" aria-label="Save song"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
     <div class="now-seek"><input id="nowSeek" type="range" min="0" max="1000" value="0" aria-label="Seek"><div class="times"><span id="nowCur">0:00</span><span id="nowDur">0:00</span></div></div>
     <div class="now-ctl">
       <button id="nowShuf" aria-label="Shuffle"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
@@ -78,14 +80,58 @@
     <div class="bar-seek"><span id="bCur">0:00</span><input id="bSeek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="bDur">0:00</span></div>
   </div>
   <div class="bar-right">
+    <button id="bExpand" aria-label="Now playing" title="Now playing"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
     <button id="bQueue" aria-label="Queue" title="Queue"><svg class="ic" aria-hidden="true"><use href="#i-queue"/></svg></button>
     <span class="vol-ico"><svg class="ic" aria-hidden="true"><use href="#i-volume"/></svg></span>
     <input id="bVol" type="range" min="0" max="100" value="80" aria-label="Volume">
   </div>
 </footer>
 
+<section class="np" id="np" hidden aria-label="Now playing">
+  <div class="np-bg" id="npBg" aria-hidden="true"></div>
+  <header class="np-top">
+    <button class="np-ic" id="npClose" aria-label="Close now playing" title="Close"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+    <span class="np-label">Now playing</span>
+    <span class="np-src" id="npSource">30-second preview</span>
+    <button class="like" id="npLike" aria-label="Save song" title="Save song"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></button>
+  </header>
+  <div class="np-body">
+    <div class="np-left">
+      <div class="np-art" id="npArt"><span><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg></span></div>
+      <div class="np-info">
+        <h2 id="npTitle">Nothing playing</h2>
+        <p id="npArtist">Pick a song to start</p>
+        <small id="npAlbum"></small>
+      </div>
+      <div class="np-ctl">
+        <button id="npShuf" aria-label="Shuffle" title="Shuffle"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+        <button id="npPrev" aria-label="Previous" title="Previous"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button class="big" id="npPlay" aria-label="Play" title="Play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+        <button id="npNext" aria-label="Next" title="Next"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+        <button id="npRep" aria-label="Repeat" title="Repeat"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></button>
+      </div>
+      <div class="np-seek">
+        <input id="npSeek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+        <div class="np-times"><span id="npCur">0:00</span><span id="npDur">0:00</span></div>
+      </div>
+      <div class="np-volume"><svg class="ic" aria-hidden="true"><use href="#i-volume"/></svg><input id="npVol" type="range" min="0" max="100" value="80" aria-label="Volume"></div>
+    </div>
+    <div class="np-right">
+      <div class="np-lyr-head">
+        <h3>Lyrics</h3>
+        <span id="npLyricNote"></span>
+        <div class="np-nudge" id="npNudge" hidden>
+          <button id="npMinus" aria-label="Move lyrics back one second" title="Lyrics earlier">&#8722;</button>
+          <button id="npPlus" aria-label="Move lyrics forward one second" title="Lyrics later">+</button>
+        </div>
+      </div>
+      <div class="np-lyrics" id="npLyrics"></div>
+    </div>
+  </div>
+</section>
+
 <div class="toast" id="toast" hidden></div>
 <audio id="audio" preload="none"></audio>
-<script src="/music.js?v=3"></script>
+<script src="/music.js?v=4"></script>
 </body>
 </html>
