@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard</title>
+<style>
+:root{--txt:#f1f8f3;--mut:rgba(235,248,240,.68);--dim:rgba(235,248,240,.42);--line:rgba(255,255,255,.13);--glass:linear-gradient(160deg,rgba(16,32,26,.64),rgba(7,16,13,.52));--acc:#b6f26b;--acc2:#3fd0b4;--acc-rgb:182,242,107;--acc2-rgb:63,208,180;--grad:linear-gradient(135deg,var(--acc),var(--acc2));--custom-bg:none}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;padding:10px;display:flex;background:transparent;color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;overflow:hidden;-webkit-font-smoothing:antialiased}
+html.solo body{background:radial-gradient(45% 40% at 78% 6%,rgba(var(--acc-rgb),.10),transparent 70%),radial-gradient(40% 45% at 8% 60%,rgba(var(--acc2-rgb),.09),transparent 70%),linear-gradient(165deg,#06150f,#0a2118 55%,#071a13)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:10px}::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28)}::-webkit-scrollbar-track{background:transparent}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.07)}
+.app{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px;flex:none;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--grad);color:#052012;flex:none;box-shadow:0 6px 16px -6px rgba(var(--acc-rgb),.6)}
+.brand b{display:block;font-size:14px;font-weight:700;line-height:1.15;white-space:nowrap}
+.brand small{display:block;color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.me{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--mut);font-size:11px;font-weight:600;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.me b{color:var(--txt)}
+.refresh{padding:7px 12px;border-radius:999px;border:1px solid rgba(var(--acc-rgb),.45);background:rgba(var(--acc-rgb),.12);color:var(--txt);font-size:12px;font-weight:600;white-space:nowrap}
+.refresh:hover{background:rgba(var(--acc-rgb),.22)}
+.list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 4px 6px 2px}
+.row{display:flex;align-items:center;gap:11px;min-width:0;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(16,32,26,.58),rgba(7,16,13,.46))}
+.row.you{border-color:var(--acc);box-shadow:0 0 0 2px rgba(var(--acc-rgb),.22)}
+.rank{width:28px;flex:none;text-align:center;font-weight:800;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.row:nth-child(1) .rank{color:#ffd166}
+.row:nth-child(2) .rank{color:#d7dde6}
+.row:nth-child(3) .rank{color:#e0a070}
+.av{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#052012;font-weight:800;font-size:13px}
+.nm{min-width:0;flex:1}
+.nm b{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{display:block;font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.time{flex:none;font-size:12px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{display:grid;place-items:center;gap:8px;padding:46px 18px;border:1px dashed var(--line);border-radius:16px;color:var(--mut);text-align:center;font-size:13px;line-height:1.5}
+.empty b{color:var(--txt);font-size:15px}
+.hint{margin:0;padding:0 4px;color:var(--dim);font-size:11px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.brand small{display:none}.me{max-width:130px}}
+html[data-theme]{--grad:linear-gradient(135deg,var(--acc,#b6f26b),var(--acc2,#3fd0b4));--glass:linear-gradient(160deg,rgba(12,14,16,.64),rgba(6,7,8,.52));--line:rgba(255,255,255,.13)}
+html[data-theme] .row{background:linear-gradient(160deg,rgba(20,20,24,.58),rgba(8,8,10,.46))}
+html[data-theme] .row.you{background:linear-gradient(160deg,rgba(var(--acc-rgb),.14),rgba(var(--acc2-rgb),.05))}
+html[data-theme] .logo,html[data-theme] .av{color:#0b0b0e}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar glass">
+    <div class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
+      <div><b>Leaderboard</b><small>Most time on My Browser</small></div>
+    </div>
+    <div class="tools">
+      <span class="me" id="me" hidden></span>
+      <button type="button" class="refresh" id="refresh">Refresh</button>
+    </div>
+  </header>
+  <main class="list" id="list" aria-label="Leaderboard"></main>
+  <p class="hint" id="hint">Sign in with only a name in Settings to join the leaderboard.</p>
+</div>
+<script>
+(function(){
+  var list=document.getElementById('list'),me=document.getElementById('me'),hint=document.getElementById('hint'),refresh=document.getElementById('refresh');
+  var user='';try{user=localStorage.getItem('fern.user')||''}catch(e){}
+  function fmt(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;if(h)return h+'h '+m+'m';if(m)return m+'m '+sec+'s';return sec+'s'}
+  function esc(t){return String(t==null?'':t)}
+  function render(data){
+    var rows=(data&&data.list)||[];
+    if(user){me.hidden=false;me.innerHTML='Signed in as <b></b>';me.querySelector('b').textContent=user}
+    else{me.hidden=true}
+    if(!rows.length){list.innerHTML='<div class="empty"><b>No one is on the board yet.</b><span>Sign in in Settings with only a name, then use My Browser to get on the list.</span></div>';return}
+    list.replaceChildren();
+    rows.forEach(function(r){
+      var row=document.createElement('div');row.className='row'+(user&&r.name.toLowerCase()===user.toLowerCase()?' you':'');
+      var rank=document.createElement('span');rank.className='rank';rank.textContent='#'+r.rank;
+      var av=document.createElement('span');av.className='av';av.textContent=(r.name[0]||'?').toUpperCase();
+      var nm=document.createElement('span');nm.className='nm';var b=document.createElement('b');b.textContent=r.name;var sm=document.createElement('small');sm.textContent=r.rank===1?'Top of the board':'Time on My Browser';nm.append(b,sm);
+      var tm=document.createElement('span');tm.className='time';tm.textContent=fmt(r.seconds);
+      row.append(rank,av,nm,tm);list.appendChild(row);
+    });
+    if(data&&data.me){hint.textContent='Your time: '+fmt(data.me.seconds)+' · Rank #'+data.me.rank+' of '+data.total}
+    else if(user){hint.textContent='Your time will show after you use My Browser for a few seconds.'}
+    else{hint.textContent='Sign in with only a name in Settings to join the leaderboard.'}
+  }
+  function load(){
+    var url='/api/leaderboard'+(user?'?name='+encodeURIComponent(user):'');
+    fetch(url,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)render(j);else throw 0}).catch(function(){list.innerHTML='<div class="empty"><b>Could not load the leaderboard.</b><span>Check your connection and try Refresh.</span></div>'});
+  }
+  refresh.addEventListener('click',load);
+  load();setInterval(load,20000);
+  /* On its own, use the saved theme and accent color too. */
+  if(window.parent===window){
+    document.documentElement.classList.add('solo');
+    try{
+      var th=localStorage.getItem('fern.theme');if(th&&th!=='forest')document.documentElement.setAttribute('data-theme',th);
+      var ACCS={Red:['#ff5b5b','#f43f5e'],Ocean:['#6ad1ff','#3b82f6'],Violet:['#c4a8ff','#8b5cf6'],Rose:['#ff9ac1','#f43f5e'],Amber:['#ffd166','#f59e0b'],'My Browser':['#b6f26b','#3fd0b4']};
+      var a=ACCS[localStorage.getItem('fern.acc')||'']||null;
+      if(a){var st=document.documentElement.style;st.setProperty('--acc',a[0]);st.setProperty('--acc2',a[1]);st.setProperty('--acc-rgb',rgb(a[0]));st.setProperty('--acc2-rgb',rgb(a[1]))}
+    }catch(e){}
+  }
+  function rgb(h){var m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return '182,242,107';var n=parseInt(m[1],16);return ((n>>16)&255)+','+((n>>8)&255)+','+(n&255)}
+})();
+</script>
+</body>
+</html>

@@ -12,6 +12,7 @@ import { registerManga } from "./manga.js";
 import { registerMovies } from "./movies/routes.js";
 import { registerMusic } from "./music.js";
 import { mountRelay } from "./relay/server.js";
+import { registerLeaderboard } from "./leaderboard.js";
 
 // Epoxy ships a single browser bundle; its folder is the folder of the entry file.
 const epoxyPath = dirname(
@@ -28,8 +29,11 @@ app.use(compression());
 // small JSON limit below, because chat messages with images are larger.
 mountRelay(app, "/api/ai");
 
-// JSON bodies for the manga library.
+// JSON bodies for the manga library and the time leaderboard.
 app.use(express.json({ limit: "64kb" }));
+
+// Name-only sign in time leaderboard: /api/leaderboard.
+registerLeaderboard(app);
 
 // Our own files must never be stale. Vendor files change only on a deploy.
 const freshPolicy = {

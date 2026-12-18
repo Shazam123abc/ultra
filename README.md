@@ -164,9 +164,9 @@ and the AI writes it. The widget is added as a card on the home page. Use the
 Settings > Appearance has a **Theme** card. It changes the whole look: the
 background, glow, mist, glass and accent color. The themes are Forest
 (default), Black & Red, Black & Pink, Black & Violet, Black & Gold, Black &
-Blue and Black & White. The AI, Playground, Wallpapers and Soundboard pages,
-the Chat app, the Games app and the Minecraft launcher use the same theme and
-accent colors. The games player bar shows the launcher name (for example
+Blue and Black & White. The AI, Playground, Wallpapers, Soundboard and
+Leaderboard pages, the Chat app, the Games app and the Minecraft launcher use
+the same theme and accent colors. The games player bar shows the launcher name (for example
 **Automatic**, **GN-Math** or **CKV**) instead of a blank button.
 
 Settings > Appearance also has these cards:
@@ -221,6 +221,26 @@ repo by Aarav Raut. Tap a sound to play it, tap it again to stop it. There is a
 volume slider and a **Stop** button. The sound files are in `public/sounds/`
 with the license in `public/sounds/LICENSE`.
 
+## Chat servers
+
+The **Chat** app has servers like Discord. The **Servers** list at the top of
+the left sidebar has **SIFT Hub** (the original channels), **Gaming**, **Music**
+and **Study**. Click a server to see its channels. Click **+** to create a new
+server with a name (2–20 letters); it gets **#general** and **#chat** channels
+and appears for everyone. Server names are saved in Firebase under
+`serverList`, and messages for new servers are saved under
+`servers/<server>/<channel>`. Chat still asks for only a name.
+
+## Sign in and leaderboard
+
+The top bar avatar button (or Settings > You and My Browser > **Sign in**) signs
+you in with only a name. There is no email and no password. The name is saved
+in `fern.user` on this device. While you are signed in and the page is visible,
+My Browser sends your time to `/api/leaderboard` every 15 seconds. The
+**Leaderboard** app in the sidebar shows the top 50 names by total time and
+highlights you. The server keeps totals in `data/leaderboard.json` (ignored by
+git). Sign out clears `fern.user` and stops the timer.
+
 ## History and bookmarks
 
 The **three-dot menu** at the top right of the top bar has **New private tab**, **History**, **Bookmarks**, **Wallpapers** and **Settings**.
@@ -260,6 +280,8 @@ Open Settings from the three-dot menu at the top right. The panels are **You and
 | `public/wallpapers/*.svg` | Theme wallpapers (forest, red, pink, violet, gold, ice, mono) |
 | `public/soundboard.html` | Soundboard app page |
 | `public/sounds/*.mp3`, `public/sounds/LICENSE` | Soundboard sounds (MIT, memeboard-fdroid) and license |
+| `leaderboard.js` | Name-only time leaderboard API (`/api/leaderboard`) |
+| `public/leaderboard.html` | Leaderboard app page |
 | `26.3-fixed.html` | Minecraft game page (85 MB, repo root) |
 | `Dockerfile` | Image for the host |
 
