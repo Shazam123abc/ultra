@@ -175,7 +175,12 @@ Settings > Appearance also has these cards:
   and turn on **Reduce animations** (`fern.reduceMotion`) to stop moving
   backgrounds and transitions.
 
-Settings > You and My Browser has the **AI API key** card and a **Privacy and
+Settings > You and My Browser has the **Search engine** card. You can pick
+DuckDuckGo (default), Google, Brave Search, Bing, Yahoo, Startpage or
+DuckDuckGo Lite. The choice is saved in `fern.engine` and is used when you type
+words in the address bar or the home search box.
+
+Settings > You and My Browser also has the **AI API key** card and a **Privacy and
 history** card. That card has the **Save visited pages to History** switch
 (`fern.recordHist`) and the **Clear history** and **Clear bookmarks** buttons.
 
