@@ -657,6 +657,53 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
 .menu-it.on{background:var(--glass2)}
 .menu-it.on::after{content:"";margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--acc)}
 @media(max-width:760px){.hl-time{display:none}.hl{padding:16px 12px 24px}.hl-search{min-width:0;flex:1}}
+/* Private tab */
+#addr.priv{border-style:dashed;border-color:rgba(var(--acc-rgb),.6)}
+.priv-ico{font-size:13px;color:var(--acc);flex:none}
+/* Home page dialogs (links editor, AI widgets) */
+.qm{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(2,8,6,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.qm[hidden]{display:none!important}
+.qm-box{width:min(520px,100%);max-height:86vh;overflow:auto;padding:18px 18px 14px;border-radius:22px;display:flex;flex-direction:column;gap:12px;background:rgba(10,24,19,.94);border:1px solid var(--line);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.qm-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.qm-head h3{margin:0;font-size:17px;font-weight:700}
+.qm-head p{margin:4px 0 0;color:var(--mute);font-size:12.5px;line-height:1.4}
+.qm-form{display:flex;gap:8px;flex-wrap:wrap}
+.qm-form input,.qm textarea{flex:1;min-width:130px;height:38px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--ink);font:inherit;font-size:13px;outline:none}
+.qm textarea{width:100%;height:auto;padding:10px 12px;resize:vertical;min-height:84px;line-height:1.45}
+.qm-form input:focus,.qm textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.18)}
+.qm-list{display:flex;flex-direction:column;gap:6px;max-height:36vh;overflow:auto}
+.qm-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.qm-row .ic{font-size:14px;color:var(--acc);width:20px;text-align:center;flex:none}
+.qm-row b{font-size:13px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qm-row small{font-size:11.5px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qm-row .qm-info{flex:1;min-width:0}
+.qm-row .qm-del{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--mute);flex:none}
+.qm-row .qm-del:hover{background:rgba(255,255,255,.12);color:var(--ink)}
+.qm-err{margin:0;font-size:12.5px;color:#ffb4a2}
+.qm-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.qm-note{margin-right:auto;font-size:11.5px;color:var(--mute);line-height:1.35}
+.qm-box .ib[disabled]{opacity:.6;cursor:default}
+.qt.qedit{border-style:dashed;color:var(--mute);padding:0 13px}
+.qt.qedit:hover{color:var(--ink)}
+/* AI widgets on the home page */
+.awrap{width:min(920px,100%);display:flex;flex-direction:column;gap:10px}
+.aw-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.aw-head h3{margin:0;font-size:13px;color:var(--mute);font-weight:600;display:flex;gap:8px;align-items:center}
+.aw-head h3 i{color:var(--acc)}
+.awgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.aw{padding:10px 12px 12px;border-radius:20px;min-height:150px;display:flex;flex-direction:column;gap:8px}
+.aw-top{display:flex;align-items:center;gap:8px}
+.aw-top b{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aw-tag{font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:2px 6px;border-radius:6px;background:rgba(var(--acc-rgb),.16);color:var(--acc);flex:none}
+.aw-x{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:var(--mute);flex:none;font-size:11px}
+.aw-x:hover{background:rgba(255,255,255,.12);color:var(--ink)}
+.aw iframe{width:100%;height:190px;border:0;border-radius:12px;background:transparent;display:block}
+.aw-empty{padding:22px 16px;border-radius:20px;border:1px dashed var(--line);color:var(--mute);font-size:12.5px;text-align:center;line-height:1.5;background:rgba(255,255,255,.03)}
+/* Custom site logo */
+.brand img.site-logo{width:34px;height:34px;border-radius:9px;object-fit:cover;flex:none;filter:drop-shadow(0 0 10px rgba(var(--acc-rgb),.45))}
+.hero img.site-logo{width:clamp(60px,8vw,96px);height:clamp(60px,8vw,96px);border-radius:20px;object-fit:cover;flex:none;filter:drop-shadow(0 0 22px rgba(var(--acc-rgb),.5))}
+.menu-sep{height:1px;margin:4px 6px;background:var(--line)}
+html.reduce-motion *,html.reduce-motion *::before,html.reduce-motion *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -690,7 +737,7 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
         <button class="tbtn" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="tbtn" aria-label="Forward"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="tbtn" id="reload" aria-label="Reload"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button>
-        <form class="addr" id="addr"><input id="aq" type="text" placeholder="Search DuckDuckGo or enter address" aria-label="Address bar" autocomplete="off"></form>
+        <form class="addr" id="addr"><i class="fa-solid fa-user-secret priv-ico" id="privIco" hidden aria-hidden="true"></i><input id="aq" type="text" placeholder="Search DuckDuckGo or enter address" aria-label="Address bar" autocomplete="off"></form>
         <button class="tbtn" id="bBm" type="button" aria-label="Bookmark this page" title="Bookmark this page" hidden><i class="fa-solid fa-star"></i></button>
         <div class="mini" id="miniPlayer" title="Music">
           <i class="fa-solid fa-music mi"></i>
@@ -699,8 +746,8 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
           <button class="mini-b pv" id="miniPlay" aria-label="Play or pause" title="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
           <button class="mini-b" id="miniNext" aria-label="Next song" title="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5v14l9.5-7z"/></svg></button>
         </div>
-        <button class="tbtn" id="bCc" aria-label="Control Center" title="Control Center"><i class="fa-solid fa-sliders"></i></button><button class="tbtn" id="bSet" aria-label="Settings" title="Settings"><i class="fa-solid fa-gear"></i></button><span class="me">M</span>
-        <div class="menu-wrap" id="menuWrap"><button class="tbtn" id="bMenu" type="button" aria-label="Menu" title="Menu" aria-haspopup="true" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button><div class="menu-pop" id="menuPop" role="menu" aria-label="Menu" hidden><button type="button" class="menu-it" role="menuitem" data-menu="history"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>History</span></button><button type="button" class="menu-it" role="menuitem" data-menu="bookmarks"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Bookmarks</span></button><button type="button" class="menu-it" role="menuitem" data-menu="wallpapers"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Wallpapers</span></button></div></div>
+        <button class="tbtn" id="bCc" aria-label="Control Center" title="Control Center"><i class="fa-solid fa-sliders"></i></button><span class="me">M</span>
+        <div class="menu-wrap" id="menuWrap"><button class="tbtn" id="bMenu" type="button" aria-label="Menu" title="Menu" aria-haspopup="true" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button><div class="menu-pop" id="menuPop" role="menu" aria-label="Menu" hidden><button type="button" class="menu-it" role="menuitem" data-menu="private"><i class="fa-solid fa-user-secret" aria-hidden="true"></i><span>New private tab</span></button><div class="menu-sep" role="separator"></div><button type="button" class="menu-it" role="menuitem" data-menu="history"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>History</span></button><button type="button" class="menu-it" role="menuitem" data-menu="bookmarks"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Bookmarks</span></button><button type="button" class="menu-it" role="menuitem" data-menu="wallpapers"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Wallpapers</span></button><div class="menu-sep" role="separator"></div><button type="button" class="menu-it" role="menuitem" data-menu="settings"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></button></div></div>
       </div>
     </header>
 
@@ -714,6 +761,10 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
         <div class="wgrid" id="wg">
           <section class="wc glass" id="wGame"></section>
           <section class="wc glass" id="wMusic"></section>
+        </div>
+        <div class="awrap" id="awrap">
+          <div class="aw-head"><h3><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>AI widgets</h3><button class="ib" id="awNew" type="button"><i class="fa-solid fa-plus"></i> Make a widget</button></div>
+          <div class="awgrid" id="awgrid"></div>
         </div>
         <div class="rn glass" id="rn"></div>
       </main>
@@ -788,6 +839,23 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
 
 <div id="warm"></div><div id="dim"></div>
 <div id="toast"><i class="fa-solid fa-circle-check" style="color:var(--acc)"></i><span id="toastTxt"></span></div>
+<div id="qlModal" class="qm" hidden>
+  <div class="qm-box glass" role="dialog" aria-modal="true" aria-labelledby="qlTitle">
+    <header class="qm-head"><div><h3 id="qlTitle">Home page links</h3><p>Add or remove the shortcut buttons on your home page.</p></div><button class="tbtn" id="qlX" type="button" aria-label="Close links editor" title="Close"><i class="fa-solid fa-xmark"></i></button></header>
+    <div class="qm-form"><input id="qlName" type="text" placeholder="Name (for example: Khan Academy)" maxlength="26" autocomplete="off" aria-label="Link name"><input id="qlUrl" type="text" placeholder="Address (for example: khanacademy.org)" autocomplete="off" aria-label="Link address"><button class="ib primary" id="qlAdd" type="button"><i class="fa-solid fa-plus"></i> Add link</button></div>
+    <p class="qm-err" id="qlErr" hidden></p>
+    <div class="qm-list" id="qlList"></div>
+    <footer class="qm-foot"><button class="ib" id="qlReset" type="button">Reset to defaults</button><button class="ib primary" id="qlDone" type="button">Done</button></footer>
+  </div>
+</div>
+<div id="awModal" class="qm" hidden>
+  <div class="qm-box glass" role="dialog" aria-modal="true" aria-labelledby="awTitle">
+    <header class="qm-head"><div><h3 id="awTitle">Make a widget with AI</h3><p>Describe a small helper for your home page. The AI writes the code. You can remove it any time.</p></div><button class="tbtn" id="awX" type="button" aria-label="Close widget maker" title="Close"><i class="fa-solid fa-xmark"></i></button></header>
+    <textarea id="awPrompt" rows="3" maxlength="400" placeholder="For example: a 25-minute study timer with start, pause and reset buttons" aria-label="Describe the widget"></textarea>
+    <p class="qm-err" id="awErr" hidden></p>
+    <footer class="qm-foot"><span class="qm-note">Uses the AI relay. Add your own API key in Settings if the relay has no key.</span><button class="ib" id="awCancel" type="button">Cancel</button><button class="ib primary" id="awGo" type="button"><i class="fa-solid fa-wand-magic-sparkles"></i> Create widget</button></footer>
+  </div>
+</div>
 <div id="cc" class="glass" role="dialog" aria-label="Control Center">
   <button class="cc-t" id="ccDnd"><i class="fa-solid fa-moon"></i><span><b>Do Not Disturb</b><small>Off</small></span></button>
   <button class="cc-t" id="ccNight"><i class="fa-solid fa-sun"></i><span><b>Night Shift</b><small>Off</small></span></button>
@@ -820,6 +888,8 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
           <p class="st-intro">Manage My Browser on this device.</p>
           <article class="st-card"><div class="st-card-head"><div><h3>Your browser</h3><p>My Browser keeps your preferences in this browser on this device.</p></div><span class="st-profile-icon"><i class="fa-solid fa-leaf"></i></span></div><div class="st-info-row"><span>Browser</span><b>My Browser</b></div><div class="st-info-row"><span>Appearance</span><button class="st-inline" type="button" data-st-go="appearance">Customize <i class="fa-solid fa-chevron-right"></i></button></div></article>
           <article class="st-card"><div class="st-card-head"><div><h3>Search engine</h3><p>Used when you type words, not an address.</p></div><span class="st-card-icon"><i class="fa-solid fa-magnifying-glass"></i></span></div><label class="st-field">Search engine<select id="stEngine"><option value="ddg">DuckDuckGo</option><option value="bing">Bing</option><option value="lite">DuckDuckGo Lite</option></select></label><p class="st-note" style="margin:8px 0 0;font-size:12px;opacity:.72">DuckDuckGo Lite is a plain page. Pick it if a search page feels slow.</p></article>
+          <article class="st-card"><div class="st-card-head"><div><h3>AI API key</h3><p>Use your own OpenRouter key for the AI app and AI widgets. It is stored only in this browser on this device.</p></div><span class="st-card-icon"><i class="fa-solid fa-key"></i></span></div><label class="st-field">OpenRouter API key<input id="stAiKey" type="password" placeholder="sk-or-v1-..." autocomplete="off" spellcheck="false"></label><div class="st-actions"><button class="ib primary" id="stAiSave" type="button">Save key</button><button class="ib" id="stAiClear" type="button">Remove key</button><a class="ib" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">Get a key</a></div></article>
+          <article class="st-card"><div class="st-card-head"><div><h3>Privacy and history</h3><p>Control what My Browser saves on this device.</p></div><span class="st-card-icon"><i class="fa-solid fa-user-shield"></i></span></div><label class="st-check"><input type="checkbox" id="stHist"><span><b>Save visited pages to History</b><small>Turn off to stop saving web pages in History. Private tabs are never saved.</small></span></label><div class="st-actions"><button class="ib" id="stHistClear" type="button">Clear history</button><button class="ib" id="stBmClear" type="button">Clear bookmarks</button></div></article>
         </section>
         <section class="st-panel" data-st-panel="appearance">
           <p class="st-intro">Customize how My Browser looks on your device.</p>
@@ -827,6 +897,8 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
           <article class="st-card"><div class="st-card-head"><div><h3>Accent color</h3><p>Choose the color used for highlights and controls.</p></div></div><div class="sw" id="stSw"></div></article>
           <article class="st-card"><div class="st-card-head"><div><h3>Background</h3><p>Use an image or GIF as your browser background, or pick a themed wallpaper in the Wallpapers app.</p></div></div><input id="stBg" type="text" placeholder="Paste an image or GIF link (https://...)" aria-label="Background image or GIF link"><div class="st-actions"><button class="ib primary" id="stBgSet">Apply background</button><button class="ib" id="stBgUp">Upload image</button><button class="ib" id="stBgRst">Reset background</button></div><input type="file" id="stBgFile" accept="image/*" hidden></article>
           <article class="st-card"><div class="st-card-head"><div><h3>Tab appearance</h3><p>Change the browser tab title and icon.</p></div></div><label class="st-field">Tab title<input id="stTitle" type="text" placeholder="My Browser"></label><label class="st-field">Favicon URL<input id="stIcon" type="text" placeholder="https://example.com/favicon.ico"></label><div class="st-actions"><button class="ib primary" id="stCl">Apply tab appearance</button><button class="ib" id="stClRst">Restore default</button></div></article>
+          <article class="st-card"><div class="st-card-head"><div><h3>Site logo</h3><p>Replace the My Browser logo. Paste an image link or upload a small image.</p></div><span class="st-card-icon"><i class="fa-solid fa-image"></i></span></div><input id="stLogo" type="text" placeholder="Paste an image link (https://...)" aria-label="Logo image link"><div class="st-actions"><button class="ib primary" id="stLogoSet" type="button">Apply logo</button><button class="ib" id="stLogoUp" type="button">Upload image</button><button class="ib" id="stLogoRst" type="button">Restore default</button></div><input type="file" id="stLogoFile" accept="image/*" hidden></article>
+          <article class="st-card"><div class="st-card-head"><div><h3>Home page and motion</h3><p>Choose what the home page shows and how it moves.</p></div><span class="st-card-icon"><i class="fa-solid fa-house"></i></span></div><label class="st-check"><input type="checkbox" id="stDate"><span><b>Show date and clock</b><small>Show the day, date and time above the search box.</small></span></label><label class="st-check"><input type="checkbox" id="stMotion"><span><b>Reduce animations</b><small>Turn off moving backgrounds and transitions.</small></span></label></article>
         </section>
         <section class="st-panel" data-st-panel="startup" hidden>
           <p class="st-intro">Choose how My Browser opens when you launch it.</p>
@@ -838,7 +910,7 @@ html[data-theme="mono"]{--acc:#f4f4f5;--acc2:#a1a1aa;--acc-rgb:244,244,245;--acc
         </section>
         <section class="st-panel" data-st-panel="reset" hidden>
           <p class="st-intro">Restore My Browser's browser preferences to their defaults.</p>
-          <article class="st-card st-danger-card"><div class="st-card-head"><div><h3>Reset settings</h3><p>This resets appearance, background, and launch preferences. Your music library is kept.</p></div><span class="st-card-icon danger"><i class="fa-solid fa-triangle-exclamation"></i></span></div><div class="st-actions"><button class="ib danger-button" id="stReset">Reset My Browser settings</button></div></article>
+          <article class="st-card st-danger-card"><div class="st-card-head"><div><h3>Reset settings</h3><p>This resets appearance, logo, background, privacy and launch preferences. Your music library, history, bookmarks, home links, widgets and AI key are kept.</p></div><span class="st-card-icon danger"><i class="fa-solid fa-triangle-exclamation"></i></span></div><div class="st-actions"><button class="ib danger-button" id="stReset">Reset My Browser settings</button></div></article>
         </section>
       </div>
     </main>
@@ -2983,7 +3055,7 @@ const ANIME_SITE='/go?url='+encodeURIComponent('https://www.aniraku.tech/');
 const TABS=[{key:'home',title:VIEWS.home[0],icon:VIEWS.home[1]},{key:'games',title:VIEWS.games[0],icon:VIEWS.games[1]}];
 let curTab='home';
 function renderTabs(){const box=$('tabs');box.innerHTML='';
- TABS.forEach(t=>{const b=h('div',{className:'tab'+(t.key===curTab?' on':'')});b.tabIndex=0;b.title=t.title;
+ TABS.forEach(t=>{const b=h('div',{className:'tab'+(t.key===curTab?' on':'')});  b.tabIndex=0;b.title=t.private?t.title+' (Private)':t.title;
   b.innerHTML='<span class="ti">'+t.icon+'</span><span class="tn"></span><button class="tx" aria-label="Close tab"><i class="fa-solid fa-xmark"></i></button>';
   b.querySelector('.tn').textContent=t.title;
   b.onclick=e=>{if(e.target.closest('.tx'))closeTab(t.key);else activate(t.key)};
@@ -3002,7 +3074,7 @@ function activate(key){curTab=key;
  document.querySelectorAll('.nv[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===key));
  document.querySelectorAll('.menu-it').forEach(b=>b.classList.toggle('on',b.dataset.menu===key));
  document.querySelectorAll('[data-app]').forEach(b=>b.classList.toggle('cur',b.dataset.app===key));
- renderTabs();setAddr(key);paintBookmarkBtn();const t=$('tabs').querySelector('.tab.on');if(t)t.scrollIntoView({block:'nearest',inline:'nearest'})}
+ renderTabs();setAddr(key);paintPriv();paintBookmarkBtn();const t=$('tabs').querySelector('.tab.on');if(t)t.scrollIntoView({block:'nearest',inline:'nearest'})}
 function openView(key){const v=VIEWS[key];if(!v)return;if(!TABS.some(t=>t.key===key))TABS.push({key,title:v[0],icon:v[1]});activate(key)}
 
 /* ===== In-app web view ===== */
@@ -3044,13 +3116,13 @@ function pollWebUrl(){
   paintBookmarkBtn();
  }else if(title&&title!==t.pageTitle){
   t.pageTitle=title;
-  updateVisitTitle(u,title);
+  if(!t.private)updateVisitTitle(u,title);
  }
  const aq=$('aq');
  if(aq&&document.activeElement!==aq&&aq.value!==t.url)aq.value=t.url;
 }
 setInterval(pollWebUrl,500);
-function openWeb(u,fresh){
+function openWeb(u,fresh,priv){
  if(!u)return;u=String(u);
  const side=$('side');if(side)side.classList.add('c');
  const cur=fresh?null:activeWeb();
@@ -3066,8 +3138,17 @@ function openWeb(u,fresh){
  f.setAttribute('allow','clipboard-read; clipboard-write; fullscreen');
  f.src='/go?url='+encodeURIComponent(u);
  sec.append(f);stage.append(sec);
- const t={key,title:hostOf(u),icon:VIEWS.web[1],url:u,pageTitle:''};TABS.push(t);noteVisit(t);
+ const t={key,title:hostOf(u),icon:priv?'<i class="fa-solid fa-user-secret"></i>':VIEWS.web[1],url:u,pageTitle:'',private:!!priv};TABS.push(t);noteVisit(t);
  activate(key);
+}
+function openPrivateTab(){openWeb('https://duckduckgo.com/',true,true);notify('Private tab: pages are not saved to History')}
+function paintPriv(){
+ const t=TABS.find(t=>t.key===curTab);
+ const priv=!!(t&&t.private&&curTab&&curTab.indexOf('web:')===0);
+ const ic=$('privIco'),aq=$('aq'),f=$('addr');
+ if(ic)ic.hidden=!priv;
+ if(f)f.classList.toggle('priv',priv);
+ if(aq)aq.placeholder=priv?'Private tab — search or enter address':'Search DuckDuckGo or enter address';
 }
 window.openWeb=openWeb;
 function showView(v){openView(v)}
@@ -3092,7 +3173,7 @@ function addHistory(u,title){
  if(curTab==='history')renderHistory();
 }
 function noteVisit(t){
- if(!t||!t.url)return;clearTimeout(t._vt);
+ if(!t||!t.url||t.private||ls.get('fern.recordHist','1')==='0')return;clearTimeout(t._vt);
  const u=t.url;
  t._vt=setTimeout(()=>{if(t.url===u)addHistory(u,t.pageTitle||hostOf(u))},900);
 }
@@ -3168,10 +3249,80 @@ const menuBtn=$('bMenu'),menuPop=$('menuPop');
 function closeMenu(){if(!menuPop||menuPop.hidden)return;menuPop.hidden=true;menuBtn.setAttribute('aria-expanded','false')}
 if(menuBtn&&menuPop){
  menuBtn.onclick=e=>{e.stopPropagation();const open=menuPop.hidden;menuPop.hidden=!open;menuBtn.setAttribute('aria-expanded',open?'true':'false')};
- menuPop.querySelectorAll('.menu-it').forEach(b=>b.onclick=()=>{const act=b.dataset.menu;closeMenu();if(act==='wallpapers')openApp('wallpapers');else openView(act)});
+ menuPop.querySelectorAll('.menu-it').forEach(b=>b.onclick=()=>{const act=b.dataset.menu;closeMenu();if(act==='wallpapers')openApp('wallpapers');else if(act==='settings')openSt();else if(act==='private')openPrivateTab();else openView(act)});
  document.addEventListener('click',e=>{if(!menuPop.hidden&&e.target&&e.target.closest&&!e.target.closest('#menuWrap'))closeMenu()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 }
+
+/* ===== AI widgets on the home page ===== */
+const WIDGET_KEY='fern.widgets';
+let WIDGETS=(()=>{try{const v=JSON.parse(ls.get(WIDGET_KEY,'[]'));return Array.isArray(v)?v.filter(w=>w&&typeof w.html==='string'):[]}catch(e){return []}})();
+const saveWidgets=()=>ls.set(WIDGET_KEY,JSON.stringify(WIDGETS));
+const aiUserKey=()=>String(ls.get('fern.aiKey','')||'').trim();
+const WIDGET_SYSTEM='You build one small, self-contained HTML widget for a browser home page. Reply with ONLY the raw HTML document (start with <!doctype html>). Use inline CSS and inline JavaScript. No markdown, no code fences, no explanations outside the code. Do not load external scripts, fonts, styles, images, or make network requests: everything must work offline inside a sandboxed iframe. Make the body background transparent, text color #eaf7ee, accent color #b6f26b, and font system-ui, sans-serif. It sits in a card that is about 280 to 420 pixels wide and 190 pixels tall, so keep the widget compact and make sure it fits without page scrollbars. Build exactly what the user asks for, keep it simple and make sure it works.';
+function cleanWidgetHtml(raw){
+ let out=String(raw||'').trim();
+ const f=/^```[a-zA-Z]*\s*([\s\S]*?)\s*```$/.exec(out);if(f)out=f[1].trim();
+ let m=/<!doctype html[\s\S]*<\/html>/i.exec(out);if(!m)m=/<html[\s>][\s\S]*<\/html>/i.exec(out);
+ return m?m[0]:out;
+}
+function widgetDoc(html){
+ const out=String(html||'');
+ if(/<html[\s>]/i.test(out))return out;
+ return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent;color:#eaf7ee;font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}</style></head><body>'+out+'</body></html>';
+}
+function renderWidgets(){
+ const box=$('awgrid');if(!box)return;
+ if(!WIDGETS.length){const e=h('div',{className:'aw-empty'});e.textContent='No widgets yet. Click "Make a widget", describe what you need (a study timer, a calculator, a flashcard helper) and the AI builds it for your home page.';box.replaceChildren(e);return}
+ box.replaceChildren(...WIDGETS.map((w,i)=>{
+  const card=h('section',{className:'aw glass'});
+  const top=h('div',{className:'aw-top'});
+  const b=h('b');b.textContent=w.title||'AI widget';b.title=w.prompt||w.title||'';
+  const tag=h('span',{className:'aw-tag'});tag.textContent='AI';
+  const x=h('button',{className:'aw-x',type:'button',title:'Remove widget'});x.setAttribute('aria-label','Remove '+(w.title||'widget'));x.innerHTML='<i class="fa-solid fa-xmark"></i>';
+  x.onclick=()=>{WIDGETS.splice(i,1);saveWidgets();renderWidgets();notify('Widget removed')};
+  top.append(b,tag,x);
+  const frame=h('iframe',{title:'AI widget: '+(w.title||'widget')});
+  frame.setAttribute('sandbox','allow-scripts');frame.srcdoc=widgetDoc(w.html);
+  card.append(top,frame);return card;
+ }));
+}
+function openWidgetModal(){$('awModal').hidden=false;$('awErr').hidden=true;$('awGo').disabled=false;$('awGo').innerHTML='<i class="fa-solid fa-wand-magic-sparkles"></i> Create widget';setTimeout(()=>{try{$('awPrompt').focus()}catch(e){}},30)}
+function closeWidgetModal(){const m=$('awModal');if(m)m.hidden=true}
+async function createWidget(){
+ const promptEl=$('awPrompt'),err=$('awErr'),btn=$('awGo');
+ const prompt=promptEl.value.trim();
+ if(!prompt){err.textContent='Describe what the widget should do.';err.hidden=false;promptEl.focus();return}
+ err.hidden=true;btn.disabled=true;btn.textContent='Creating…';
+ const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),60000);
+ try{
+  const headers={'Content-Type':'application/json'};const k=aiUserKey();if(k)headers['x-user-key']=k;
+  const res=await fetch('/api/ai/chat',{method:'POST',headers,body:JSON.stringify({messages:[{role:'system',content:WIDGET_SYSTEM},{role:'user',content:prompt}],stream:false,max_tokens:3000}),signal:ctrl.signal});
+  const raw=await res.text();let data={};try{data=JSON.parse(raw)}catch(e){}
+  if(!res.ok)throw new Error((data&&data.error)||'The AI did not answer. Try again in a moment.');
+  const content=data&&data.choices&&data.choices[0]&&data.choices[0].message?String(data.choices[0].message.content||''):'';
+  const html=cleanWidgetHtml(content);
+  if(!html||html.indexOf('<')<0)throw new Error('The AI did not send a usable widget. Try a clearer description.');
+  const flat=prompt.replace(/\s+/g,' ');
+  const title=flat.slice(0,44)+(flat.length>44?'…':'');
+  WIDGETS.unshift({id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),prompt,title,html,t:Date.now()});
+  if(WIDGETS.length>12)WIDGETS.length=12;
+  saveWidgets();renderWidgets();promptEl.value='';closeWidgetModal();notify('Widget added to your home page');
+ }catch(e){
+  err.textContent=e&&e.name==='AbortError'?'The AI took too long. Try again.':(e&&e.message?e.message:'Could not reach the AI.');
+  err.hidden=false;
+ }finally{
+  clearTimeout(tm);btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-wand-magic-sparkles"></i> Create widget';
+ }
+}
+$('awNew').onclick=openWidgetModal;
+$('awX').onclick=closeWidgetModal;
+$('awCancel').onclick=closeWidgetModal;
+$('awGo').onclick=createWidget;
+$('awPrompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();createWidget()}});
+$('awModal').addEventListener('click',e=>{if(e.target===$('awModal'))closeWidgetModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWidgetModal()});
+renderWidgets();
 function openApp(key){const app=apps.get(key);if(!app)return;if(!wins.has(key))openAppRaw(key,false);
  if(wins.has(key)){if(!TABS.some(t=>t.key===key))TABS.push({key,title:app.name,icon:ico(app.icon)});activate(key)}}
 
@@ -3554,8 +3705,8 @@ function showStPanel(key){
  document.querySelectorAll('[data-st-tab]').forEach(b=>b.classList.toggle('active',b.dataset.stTab===key));
  $('stHeading').textContent=ST_LABELS[key];$('stCrumb').textContent=ST_LABELS[key];
 }
-function openSt(){st.classList.add('open');setEngUI();$('stTitle').value=ls.get('sh0zy.title','');$('stIcon').value=ls.get('sh0zy.icon','');$('stAutoAb').checked=ls.get('sh0zy.autoab')==='1';$('stAutoBlob').checked=ls.get('sh0zy.autoblob')==='1';$('stSearch').value='';document.querySelectorAll('[data-st-tab]').forEach(b=>b.hidden=false);$('stNoMatch').hidden=true;showStPanel('appearance')}
-$('bSet').onclick=openSt;$('stX').onclick=()=>st.classList.remove('open');st.onclick=e=>{if(e.target===st)st.classList.remove('open')};
+function openSt(){st.classList.add('open');setEngUI();$('stTitle').value=ls.get('sh0zy.title','');$('stIcon').value=ls.get('sh0zy.icon','');$('stAutoAb').checked=ls.get('sh0zy.autoab')==='1';$('stAutoBlob').checked=ls.get('sh0zy.autoblob')==='1';$('stSearch').value='';$('stAiKey').value=ls.get('fern.aiKey','');$('stHist').checked=ls.get('fern.recordHist','1')!=='0';$('stDate').checked=ls.get('fern.showDate','1')!=='0';$('stMotion').checked=ls.get('fern.reduceMotion')==='1';{const u=ls.get('fern.logo','');$('stLogo').value=/^data:/i.test(u)?'':u}document.querySelectorAll('[data-st-tab]').forEach(b=>b.hidden=false);$('stNoMatch').hidden=true;showStPanel('appearance')}
+$('stX').onclick=()=>st.classList.remove('open');st.onclick=e=>{if(e.target===st)st.classList.remove('open')};
 document.querySelectorAll('[data-st-tab]').forEach(b=>b.onclick=()=>showStPanel(b.dataset.stTab));
 document.querySelectorAll('[data-st-go]').forEach(b=>b.onclick=()=>showStPanel(b.dataset.stGo));
 $('stSearch').oninput=e=>{
@@ -3632,7 +3783,32 @@ $('stCache').onclick=()=>{cache.clear();notify('App cache cleared')};
 const stEngEl=$('stEngine');
 function setEngUI(){if(stEngEl){try{stEngEl.value=localStorage.getItem('fern.engine')||'ddg'}catch(e){stEngEl.value='ddg'}}}
 if(stEngEl)stEngEl.onchange=e=>{try{localStorage.setItem('fern.engine',e.target.value)}catch(x){};notify('Search engine saved')};
-$('stReset').onclick=()=>{if(confirm('Reset My Browser settings?')){['fern.acc','fern.theme','fern.bg','fern.wp','fern.wpauto','fern.engine','sh0zy.title','sh0zy.icon','sh0zy.autoab','sh0zy.autoblob'].forEach(k=>ls.del(k));location.reload()}};
+$('stAiSave').onclick=()=>{const k=$('stAiKey').value.trim();if(!k){ls.del('fern.aiKey');notify('AI key removed');return}ls.set('fern.aiKey',k);notify('AI key saved on this device')};
+$('stAiClear').onclick=()=>{ls.del('fern.aiKey');$('stAiKey').value='';notify('AI key removed')};
+$('stHist').onchange=e=>{ls.set('fern.recordHist',e.target.checked?'1':'0');notify(e.target.checked?'History saving is on':'History saving is off')};
+$('stDate').onchange=e=>{ls.set('fern.showDate',e.target.checked?'1':'0');applyDatePref();notify(e.target.checked?'Date and clock shown':'Date and clock hidden')};
+$('stMotion').onchange=e=>{ls.set('fern.reduceMotion',e.target.checked?'1':'0');applyMotionPref();notify(e.target.checked?'Animations reduced':'Animations on')};
+$('stHistClear').onclick=()=>{if(!HIST.length){notify('History is already empty');return}if(confirm('Clear all history?')){HIST=[];saveHist();renderHistory();notify('History cleared')}};
+$('stBmClear').onclick=()=>{if(!BOOKMARKS.length){notify('Bookmarks are already empty');return}if(confirm('Clear all bookmarks?')){BOOKMARKS=[];saveBM();renderBookmarks();paintBookmarkBtn();notify('Bookmarks cleared')}};
+function applySiteLogo(){
+ const u=ls.get('fern.logo','');
+ document.querySelectorAll('.brand, .hero').forEach(box=>{
+  const svg=box.querySelector('svg');if(!svg)return;
+  let img=box.querySelector('img.site-logo');
+  if(u){if(!img){img=h('img',{className:'site-logo',alt:''});box.insertBefore(img,svg)}if(img.getAttribute('src')!==u)img.src=u;svg.style.display='none';img.hidden=false}
+  else{if(img)img.remove();svg.style.display=''}
+ });
+}
+function applyMotionPref(){document.documentElement.classList.toggle('reduce-motion',ls.get('fern.reduceMotion')==='1')}
+function applyDatePref(){const d=$('date');if(d)d.style.display=ls.get('fern.showDate','1')==='0'?'none':''}
+function saveLogo(u){try{localStorage.setItem('fern.logo',u);return true}catch(e){return false}}
+function setSiteLogo(u){if(u&&!saveLogo(u)){notify('That image is too big to save. Use a link or a smaller image.');return false}if(!u)ls.del('fern.logo');applySiteLogo();$('stLogo').value=u&&!/^data:/i.test(u)?u:'';return true}
+$('stLogoSet').onclick=()=>{const u=$('stLogo').value.trim();if(!u){notify('Paste an image link first');return}if(setSiteLogo(u))notify('Logo updated')};
+$('stLogoUp').onclick=()=>$('stLogoFile').click();
+$('stLogoFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>1.5*1024*1024){notify('That image is too big. Use an image under 1.5 MB or paste a link.');e.target.value='';return}const r=new FileReader();r.onload=()=>{if(setSiteLogo(String(r.result)))notify('Logo updated')};r.readAsDataURL(f);e.target.value=''};
+$('stLogoRst').onclick=()=>{ls.del('fern.logo');applySiteLogo();$('stLogo').value='';$('stLogoFile').value='';notify('Default logo restored')};
+applySiteLogo();applyMotionPref();applyDatePref();
+$('stReset').onclick=()=>{if(confirm('Reset My Browser settings?')){['fern.acc','fern.theme','fern.bg','fern.wp','fern.wpauto','fern.engine','fern.logo','fern.showDate','fern.reduceMotion','fern.recordHist','sh0zy.title','sh0zy.icon','sh0zy.autoab','sh0zy.autoblob'].forEach(k=>ls.del(k));location.reload()}};
 
 /* ===== Home: date + release notes ===== */
 const UP=[{date:'2026-12-12',tag:'My Browser',title:'My Browser',text:'Forest glass UI, DuckDuckGo search, an app sidebar, windows for Paint, Music and Clock, plus Spotlight, Control Center and Settings.'}].concat(UPDATES);
@@ -3667,8 +3843,8 @@ $('addr').onsubmit=e=>{e.preventDefault();const v=$('aq').value;go(v);$('aq').bl
 $('aq').addEventListener('focus',()=>{try{$('aq').select()}catch(e){}});
 $('sform').onsubmit=e=>{e.preventDefault();go($('sq').value);$('sq').value=''};
 
-// Preset sites on the home page
-const QUICK_SITES=[
+// Home page quick links (saved on this device; add, remove and reset below)
+const DEFAULT_QUICK_SITES=[
  {n:'Roblox',u:'https://nowgg.fun/',i:'fa-solid fa-cube'},
  {n:'TikTok',u:'https://www.tiktok.com/',i:'fa-brands fa-tiktok'},
  {n:'YouTube',u:'https://www.youtube.com/',i:'fa-brands fa-youtube'},
@@ -3679,15 +3855,60 @@ const QUICK_SITES=[
  {n:'X',u:'https://x.com/',i:'fa-brands fa-x-twitter'},
  {n:'Wikipedia',u:'https://www.wikipedia.org/',i:'fa-brands fa-wikipedia-w'}
 ];
+const QUICK_KEY='fern.quick';
+function loadQuickSites(){
+ let v=null;try{v=JSON.parse(localStorage.getItem(QUICK_KEY)||'null')}catch(e){}
+ if(!Array.isArray(v))return DEFAULT_QUICK_SITES.map(s=>Object.assign({},s));
+ return v.filter(s=>s&&typeof s.u==='string'&&typeof s.n==='string').map(s=>({n:s.n,u:s.u,i:typeof s.i==='string'&&s.i?s.i:'fa-solid fa-globe'}));
+}
+let quickSites=loadQuickSites();
+function saveQuickSites(){try{localStorage.setItem(QUICK_KEY,JSON.stringify(quickSites))}catch(e){notify('Could not save links on this device')}}
 function renderQuick(){
  const box=$('quick');if(!box)return;
- box.replaceChildren(...QUICK_SITES.map(s=>{
+ const nodes=quickSites.map(s=>{
   const b=h('button',{className:'qt',type:'button',title:'Open '+s.n});
-  const a=h('i',{className:'ic '+s.i});a.setAttribute('aria-hidden','true');
+  const a=h('i',{className:'ic '+(s.i||'fa-solid fa-globe')});a.setAttribute('aria-hidden','true');
   const nm=h('span',{className:'qn'});nm.textContent=s.n;
   b.append(a,nm);b.onclick=()=>{if(window.openWeb)openWeb(s.u);else go(s.u)};
-  return b}))
+  return b;
+ });
+ const ed=h('button',{className:'qt qedit',type:'button',title:'Add or remove home page links'});
+ ed.innerHTML='<i class="ic fa-solid fa-pen" aria-hidden="true"></i><span class="qn">Edit</span>';
+ ed.onclick=openQuickEditor;nodes.push(ed);
+ box.replaceChildren(...nodes);
 }
+function openQuickEditor(){$('qlModal').hidden=false;$('qlErr').hidden=true;$('qlName').value='';$('qlUrl').value='';renderQuickList();setTimeout(()=>{try{$('qlName').focus()}catch(e){}},30)}
+function closeQuickEditor(){$('qlModal').hidden=true;renderQuick()}
+function renderQuickList(){
+ const box=$('qlList');if(!box)return;
+ if(!quickSites.length){const e=h('div',{className:'aw-empty'});e.textContent='No links yet. Add one above.';box.replaceChildren(e);return}
+ box.replaceChildren(...quickSites.map((s,i)=>{
+  const row=h('div',{className:'qm-row'});
+  const ic=h('i',{className:'ic '+(s.i||'fa-solid fa-globe')});ic.setAttribute('aria-hidden','true');
+  const info=h('div',{className:'qm-info'});const b=h('b');b.textContent=s.n;const sm=h('small');sm.textContent=s.u;info.append(b,sm);
+  const del=h('button',{className:'qm-del',type:'button',title:'Remove '+s.n});del.setAttribute('aria-label','Remove '+s.n);del.innerHTML='<i class="fa-solid fa-xmark"></i>';
+  del.onclick=()=>{quickSites.splice(i,1);saveQuickSites();renderQuick();renderQuickList()};
+  row.append(ic,info,del);return row;
+ }));
+}
+function normalizeLinkUrl(raw){
+ let v=String(raw||'').trim();if(!v)return '';
+ if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v))v='https://'+v;
+ try{const u=new URL(v);if(u.protocol!=='http:'&&u.protocol!=='https:')return '';return u.href}catch(e){return ''}
+}
+$('qlAdd').onclick=()=>{
+ const err=$('qlErr');const name=$('qlName').value.trim();const url=normalizeLinkUrl($('qlUrl').value);
+ if(!url){err.textContent='Type a web address, for example khanacademy.org';err.hidden=false;return}
+ let host='';try{host=new URL(url).hostname.replace(/^www\./,'')}catch(e){}
+ quickSites.push({n:(name||host||'Link').slice(0,26),u:url,i:'fa-solid fa-globe'});saveQuickSites();renderQuick();renderQuickList();
+ $('qlName').value='';$('qlUrl').value='';err.hidden=true;$('qlName').focus();notify('Link added');
+};
+$('qlName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('qlAdd').click()}});
+$('qlUrl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('qlAdd').click()}});
+$('qlReset').onclick=()=>{quickSites=DEFAULT_QUICK_SITES.map(s=>Object.assign({},s));saveQuickSites();renderQuick();renderQuickList();notify('Links reset to defaults')};
+$('qlDone').onclick=closeQuickEditor;$('qlX').onclick=closeQuickEditor;
+$('qlModal').addEventListener('click',e=>{if(e.target===$('qlModal'))closeQuickEditor()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('qlModal')&&!$('qlModal').hidden)closeQuickEditor()});
 renderQuick();
 $('reload').onclick=()=>location.reload();
 

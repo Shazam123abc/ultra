@@ -139,6 +139,25 @@ The AI page does not hold an API key. It sends chat requests to the relay in
 - Image making is not part of this app any more. The image button attaches a
   picture to your question instead.
 - Chats stay in the browser, on this device.
+- A visitor can use their own OpenRouter key: open **Settings > You and My
+  Browser > AI API key** and save it. The key stays in that browser on that
+  device (`fern.aiKey` in localStorage). The AI page and the home page widgets
+  send it to the relay as the `x-user-key` header. The relay uses it for that
+  request only and never saves it. A rejected key shows a clear message.
+
+## AI widgets on the home page
+
+The home page has an **AI widgets** row. Click **Make a widget**, describe a
+small helper (for example a study timer, a calculator or a flashcard helper)
+and the AI writes it. The widget is added as a card on the home page. Use the
+**×** on a card to remove it.
+
+- Widgets are saved in the browser (`fern.widgets` in localStorage). Up to 12
+  widgets are kept.
+- Each widget runs in an iframe with `sandbox="allow-scripts"` and no
+  same-origin access, so its code cannot read browser data.
+- Widget creation calls `/api/ai/chat` with `stream: false`. It uses the
+  server key when it is set, or the visitor's own key from Settings.
 
 ## Themes
 
@@ -146,6 +165,19 @@ Settings > Appearance has a **Theme** card. It changes the whole look: the
 background, glow, mist, glass and accent color. The themes are Forest
 (default), Black & Red, Black & Pink, Black & Violet, Black & Gold, Black &
 Blue and Black & White. The AI and Playground pages use the same accent colors.
+
+Settings > Appearance also has these cards:
+
+- **Site logo**: paste an image link or upload a small image (under 1.5 MB) to
+  replace the fern logo in the sidebar and on the home page. **Restore default**
+  brings the fern logo back. The logo is saved in `fern.logo`.
+- **Home page and motion**: turn the date and clock on or off (`fern.showDate`),
+  and turn on **Reduce animations** (`fern.reduceMotion`) to stop moving
+  backgrounds and transitions.
+
+Settings > You and My Browser has the **AI API key** card and a **Privacy and
+history** card. That card has the **Save visited pages to History** switch
+(`fern.recordHist`) and the **Clear history** and **Clear bookmarks** buttons.
 
 The **Anime** button opens `https://www.aniraku.tech/` in an app view through
 the `/go` proxy.
@@ -174,11 +206,21 @@ wallpaper card to replace it. The wallpaper files are SVGs in
 
 ## History and bookmarks
 
-The **three-dot menu** at the top right of the top bar has **History**, **Bookmarks** and **Wallpapers**.
+The **three-dot menu** at the top right of the top bar has **New private tab**, **History**, **Bookmarks**, **Wallpapers** and **Settings**.
 
 - **History** opens a tab with the pages you open through the proxy, newest first. It shows the page title, the address and the time. You can search it, remove one page, or clear all.
 - **Bookmarks**: when a web page is open, click the star beside the address bar to save it. Click the star again to remove it.
-- Both pages are saved in the browser on this device (`fern.history` and `fern.bookmarks` in localStorage). History keeps the last 300 pages.
+- **New private tab** opens a web tab that starts on DuckDuckGo. Its tab has a secret icon and its address bar is dashed with the same icon. Pages opened in a private tab are never saved to History.
+- **Settings** opens the settings box. The Settings gear button in the top bar is gone; use the menu instead.
+- Both lists are saved in the browser on this device (`fern.history` and `fern.bookmarks` in localStorage). History keeps the last 300 pages. Turn off **Save visited pages to History** in Settings to stop saving pages to History.
+
+## Home page links
+
+The row of shortcut buttons under the search box has an **Edit** button. Click it to add a link (name and address), remove any link, or **Reset to defaults**. Changes show on the home page at once and are saved in the browser (`fern.quick` in localStorage). If the list is empty, only the **Edit** button stays.
+
+## Settings
+
+Open Settings from the three-dot menu at the top right. The panels are **You and My Browser**, **Appearance**, **On startup**, **System** and **Reset settings**. **Reset settings** clears appearance, logo, background, privacy and launch preferences, but keeps music, history, bookmarks, home links, widgets and the AI key.
 
 ## Files
 

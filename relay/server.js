@@ -25,7 +25,7 @@ export function createRelayRouter() {
 	router.use((req, res, next) => {
 		res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
 		res.setHeader("Vary", "Origin");
-		res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+		res.setHeader("Access-Control-Allow-Headers", "Content-Type, x-user-key");
 		res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
 		if (req.method === "OPTIONS") return res.sendStatus(204);
 		next();
@@ -63,8 +63,12 @@ export function createRelayRouter() {
 		if (limited(ip)) {
 			return res.status(429).json({ error: "Too many requests. Wait a minute and try again." });
 		}
-		if (!KEY()) {
-			return res.status(503).json({ error: "AI is waking up, try again in a few seconds." });
+		// A visitor can bring their own OpenRouter key from Settings (x-user-key).
+		// It is used only for this request and is never saved by the relay.
+		const userKey = String(req.headers["x-user-key"] || "").trim().slice(0, 300);
+		const key = userKey || KEY();
+		if (!key) {
+			return res.status(503).json({ error: "AI is waking up, try again in a few seconds. You can also add your own API key in Settings." });
 		}
 		const body = req.body || {};
 		const messages = Array.isArray(body.messages) ? body.messages : null;
@@ -79,7 +83,7 @@ export function createRelayRouter() {
 		}
 
 		const headers = {
-			Authorization: `Bearer ${KEY()}`,
+			Authorization: `Bearer ${key}`,
 			"Content-Type": "application/json",
 			"HTTP-Referer": process.env.SITE_URL || "https://fern.enzonic.dev",
 			"X-Title": "My Browser AI",
@@ -113,6 +117,9 @@ export function createRelayRouter() {
 				const data = await upstream.json();
 				detail = data?.error?.message || data?.message || "";
 			} catch {}
+			if (upstream.status === 401 || upstream.status === 403) {
+				return res.status(401).json({ ok: false, error: "The AI key was rejected. Check the key in Settings." });
+			}
 			const status = upstream.status === 429 ? 429 : upstream.status === 400 ? 400 : 502;
 			const friendly =
 				status === 429

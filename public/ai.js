@@ -71,6 +71,22 @@ function relayReady() {
 	return /^https?:\/\//i.test(u) && !/YOUR-RELAY/i.test(u);
 }
 
+/* The user's own OpenRouter key, saved from Settings > You and My Browser. */
+function userKey() {
+	try {
+		return String(localStorage.getItem("fern.aiKey") || "").trim();
+	} catch {
+		return "";
+	}
+}
+
+function chatHeaders() {
+	const headers = { "Content-Type": "application/json" };
+	const k = userKey();
+	if (k) headers["x-user-key"] = k;
+	return headers;
+}
+
 function currentChat() {
 	return chats.find((c) => c.id === currentId) || null;
 }
@@ -366,7 +382,7 @@ async function requestChat(apiMessages, userSignal) {
 		try {
 			const res = await fetch(relayBase() + "/chat", {
 				method: "POST",
-				headers: { "Content-Type": "application/json" },
+				headers: chatHeaders(),
 				body: JSON.stringify({ messages: apiMessages, stream: true }),
 				signal: ctrl.signal,
 			});
@@ -605,14 +621,14 @@ async function checkRelay() {
 	try {
 		const res = await fetch(relayBase() + "/health", { signal: ctrl.signal });
 		const data = await res.json().catch(() => ({}));
-		if (res.ok && data.ok && data.key === false) {
+		if (res.ok && data.ok && data.key === false && !userKey()) {
 			badge.textContent = "OFFLINE";
 			badge.classList.add("off");
-			foot.textContent = "The server has no AI key yet";
+			foot.textContent = "Add your own API key in Settings";
 		} else if (res.ok && data.ok) {
 			badge.textContent = "READY";
 			badge.classList.remove("off");
-			foot.textContent = "Connected";
+			foot.textContent = userKey() ? "Connected with your key" : "Connected";
 		} else throw new Error("bad health");
 	} catch {
 		badge.textContent = "OFFLINE";
